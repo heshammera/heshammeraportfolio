@@ -7,4 +7,123 @@ var Nt=Object.defineProperty;var Pt=(t,e,n)=>e in t?Nt(t,e,{enumerable:!0,config
         translate(-50%, -50%) 
         rotate(${i}deg) 
         scale(${o}, ${a})
-    `,requestAnimationFrame(Mt)};Mt();const j=document.getElementById("particles-canvas"),it=j.getContext("2d");let st=[];j.width=window.innerWidth;j.height=window.innerHeight;class Kt{constructor(){this.reset(),this.y=Math.random()*j.height}reset(){this.x=Math.random()*j.width,this.y=j.height+Math.random()*100,this.z=Math.random()*3+.5,this.size=Math.random()*1.5,this.opacity=Math.random()*.5+.1,this.speed=Math.random()*.5+.1,this.twinkleSpeed=Math.random()*.02+.005,this.twinkleDir=1}update(){this.y-=this.speed*this.z;const e=lt-j.width/2;this.x-=e*5e-5*this.z,this.y<0&&this.reset(),this.x<0&&(this.x=j.width),this.x>j.width&&(this.x=0),this.opacity+=this.twinkleSpeed*this.twinkleDir,(this.opacity>.8||this.opacity<.1)&&(this.twinkleDir*=-1)}draw(){it.fillStyle=`rgba(255, 255, 255, ${this.opacity})`,it.beginPath(),it.arc(this.x,this.y,this.size,0,Math.PI*2),it.fill()}}function kt(){st=[];const t=j.width*j.height/6e3;for(let e=0;e<t;e++)st.push(new Kt)}function zt(){it.clearRect(0,0,j.width,j.height);for(let t=0;t<st.length;t++)st[t].update(),st[t].draw();requestAnimationFrame(zt)}window.addEventListener("resize",()=>{j.width=window.innerWidth,j.height=window.innerHeight,kt()});kt();zt();Ut.forEach(t=>{t.addEventListener("mouseenter",()=>{document.body.classList.add("hovering")}),t.addEventListener("mouseleave",()=>{document.body.classList.remove("hovering")})});console.log("Premium Portfolio Loaded");const Qt={"social-media":{title:"Social Media Designs",category:"Graphic Design & Digital Art",description:"A collection of high-impact social media designs crafted to capture attention and drive engagement. <br><br>Utilizing professional tools like <strong>Adobe Photoshop, Illustrator, and InDesign</strong>, these designs follow modern aesthetic trends while maintaining brand consistency. Focus areas include color theory, typography, and visual hierarchy to ensure the best possible user reach.",images:["../images/social-1.jpg","../images/social-2.jpg","../images/social-3.jpg","../images/social-4.jpg","../images/social-5.jpg"]},"web-apps":{title:"Secure Scalable Web Apps",category:"Full Stack Development",description:"Building robust, high-performance web applications that scale with your business. <br><br>Built using the power of <strong>Laravel, Vue.js, and MySQL</strong>, these applications emphasize security and efficiency. Features include advanced authentication systems, real-time data updates, and optimized database queries for millisecond response times.",images:["../images/social-media-dashboard.png"]},"admin-panels":{title:"Custom Admin Panels",category:"Enterprise Systems",description:"Custom-built administration dashboards designed for speed and clarity. <br><br>These panels provide a clean, fast UI for managing complex data easily. Powered by <strong>Laravel and MySQL</strong>, they feature real-time analytics, user management, and automated reporting tools to streamline business operations.",images:["../images/admin-panel-dashboard.png"]},"3d-art":{title:"3D Modeling & Rendering",category:"CGI & Visual Arts",description:"A comprehensive showcase of 3D craftsmanship, ranging from complex hard-surface machinery to stylized interior dioramas. <br><br>Demonstrating a full production pipeline: from high-precision topology and <strong>Wireframe Architecture</strong> to final <strong>Photorealistic Material Rendering</strong>. These projects use <strong>Autodesk Maya</strong> for modeling and <strong>Arnold</strong> for light transport and shader development.",images:["../images/3d-1.jpg","../images/3d-2.jpg","../images/3d-3.jpg","../images/3d-4.jpg","../images/3d-5.jpg"]}},ut=document.getElementById("projectModal"),Jt=document.getElementById("modalOverlay"),Zt=document.getElementById("modalClose"),te=document.getElementById("modalTitle"),ee=document.getElementById("modalDesc"),ie=document.getElementById("modalTag"),wt=document.getElementById("modalGallery"),se=t=>{const e=Qt[t];e&&(te.textContent=e.title,ie.textContent=e.category,ee.innerHTML=e.description,wt.innerHTML="",e.images.forEach(n=>{const s=document.createElement("img");s.className="modal-img",s.src=n,s.alt=e.title,s.loading="lazy",wt.appendChild(s)}),ut.classList.add("active"),document.body.style.overflow="hidden",dt.stop())},ft=()=>{ut.classList.remove("active"),document.body.style.overflow="",dt.start()};document.querySelectorAll(".project-card").forEach(t=>{t.addEventListener("click",()=>{const e=t.getAttribute("data-id");se(e)})});Zt.addEventListener("click",ft);Jt.addEventListener("click",ft);document.addEventListener("keydown",t=>{t.key==="Escape"&&ut.classList.contains("active")&&ft()});const mt=document.getElementById("imageLightbox"),ne=document.getElementById("lightboxOverlay"),oe=document.getElementById("lightboxClose"),re=document.getElementById("lightboxImage"),Tt=document.getElementById("lightboxPrev"),Ot=document.getElementById("lightboxNext"),ae=document.getElementById("lightboxCounter");let nt=[],$=0;const le=(t,e=0)=>{nt=t,$=e,gt(),mt.classList.add("active"),document.body.style.overflow="hidden"},pt=()=>{mt.classList.remove("active"),document.body.style.overflow=""},gt=()=>{re.src=nt[$],ae.textContent=`${$+1} / ${nt.length}`,Tt.disabled=$===0,Ot.disabled=$===nt.length-1},jt=()=>{$>0&&($--,gt())},At=()=>{$<nt.length-1&&($++,gt())};oe.addEventListener("click",pt);ne.addEventListener("click",pt);Tt.addEventListener("click",jt);Ot.addEventListener("click",At);document.addEventListener("keydown",t=>{mt.classList.contains("active")&&(t.key==="Escape"&&pt(),t.key==="ArrowLeft"&&jt(),t.key==="ArrowRight"&&At())});document.addEventListener("click",t=>{if(t.target.classList.contains("modal-img")){const e=Array.from(document.querySelectorAll(".modal-img")).map(s=>s.src),n=e.indexOf(t.target.src);le(e,n)}});
+    `,requestAnimationFrame(Mt)};Mt();const j=document.getElementById("particles-canvas"),it=j.getContext("2d");let st=[];j.width=window.innerWidth;j.height=window.innerHeight;class Kt{constructor(){this.reset(),this.y=Math.random()*j.height}reset(){this.x=Math.random()*j.width,this.y=j.height+Math.random()*100,this.z=Math.random()*3+.5,this.size=Math.random()*1.5,this.opacity=Math.random()*.5+.1,this.speed=Math.random()*.5+.1,this.twinkleSpeed=Math.random()*.02+.005,this.twinkleDir=1}update(){this.y-=this.speed*this.z;const e=lt-j.width/2;this.x-=e*5e-5*this.z,this.y<0&&this.reset(),this.x<0&&(this.x=j.width),this.x>j.width&&(this.x=0),this.opacity+=this.twinkleSpeed*this.twinkleDir,(this.opacity>.8||this.opacity<.1)&&(this.twinkleDir*=-1)}draw(){it.fillStyle=`rgba(255, 255, 255, ${this.opacity})`,it.beginPath(),it.arc(this.x,this.y,this.size,0,Math.PI*2),it.fill()}}function kt(){st=[];const t=j.width*j.height/6e3;for(let e=0;e<t;e++)st.push(new Kt)}function zt(){it.clearRect(0,0,j.width,j.height);for(let t=0;t<st.length;t++)st[t].update(),st[t].draw();requestAnimationFrame(zt)}window.addEventListener("resize",()=>{j.width=window.innerWidth,j.height=window.innerHeight,kt()});kt();zt();Ut.forEach(t=>{t.addEventListener("mouseenter",()=>{document.body.classList.add("hovering")}),t.addEventListener("mouseleave",()=>{document.body.classList.remove("hovering")})});console.log("Premium Portfolio Loaded");const Qt={
+    "social-media":{
+        title:"Graphic & Advertising Design",
+        category:"Graphic Design & Print Media Suite",
+        description:"A premier showcase of comprehensive advertising and graphic design craftsmanship across digital, large-format, and print mediums. <br><br>Crafted with industry-leading precision using <strong>Adobe Photoshop, Illustrator, InDesign, and Prepress Production</strong> workflows. Filter through the specialized divisions below:",
+        categories:[
+            {id:"all",label:"All Works"},
+            {id:"social",label:"Social Media"},
+            {id:"outdoor",label:"Outdoor Billboards"},
+            {id:"offset",label:"Offset & Print"},
+            {id:"magazine",label:"Magazine & Editorial"}
+        ],
+        items:[
+            {src:"./images/social-1.jpg",cat:"social",title:"Social Media Campaign 01"},
+            {src:"./images/social-2.jpg",cat:"social",title:"Social Media Campaign 02"},
+            {src:"./images/social-3.jpg",cat:"social",title:"Social Media Campaign 03"},
+            {src:"./images/social-4.jpg",cat:"social",title:"Social Media Campaign 04"},
+            {src:"./images/social-5.jpg",cat:"social",title:"Social Media Campaign 05"},
+            {src:"./images/outdoor/683b9365958167.5b05cafa0a5a5.webp",cat:"outdoor",title:"Outdoor Billboard 01"},
+            {src:"./images/outdoor/930cce59130057.5a162057b0f82.webp",cat:"outdoor",title:"Outdoor Billboard 02"},
+            {src:"./images/outdoor/94c97761785563.5a79e6dbecdd1.webp",cat:"outdoor",title:"Outdoor Billboard 03"},
+            {src:"./images/outdoor/c8a4ab61785563.5a79e6dbec98b.webp",cat:"outdoor",title:"Outdoor Billboard 04"},
+            {src:"./images/offset/5636a665402267.5af302df31952.webp",cat:"offset",title:"Offset Printing & Packaging"},
+            {src:"./images/magazine/7b5f4659725493.5a2d60e7a825b.jpg",cat:"magazine",title:"Magazine Editorial 01"},
+            {src:"./images/magazine/7eb4b259725493.5a2d5d7c06e9a.webp",cat:"magazine",title:"Magazine Editorial 02"},
+            {src:"./images/magazine/a8198659725493.5a2d5d7c068eb.webp",cat:"magazine",title:"Magazine Editorial 03"},
+            {src:"./images/magazine/b3890a59725493.5a2d5d7c0548b.jpg",cat:"magazine",title:"Magazine Editorial 04"},
+            {src:"./images/magazine/e3772559725493.5a2d5d7c04719.webp",cat:"magazine",title:"Magazine Editorial 05"},
+            {src:"./images/magazine/e6812259725493.5a2d5d7c05e45.jpg",cat:"magazine",title:"Magazine Editorial 06"},
+            {src:"./images/magazine/ef2e4c59725493.5a2d5d7c07165.webp",cat:"magazine",title:"Magazine Editorial 07"},
+            {src:"./images/magazine/f5c3b059725493.5a2d60e7a9002.jpg",cat:"magazine",title:"Magazine Editorial 08"},
+            {src:"./images/magazine/f9de1c59725493.5a2d60e7a7d73.jpg",cat:"magazine",title:"Magazine Editorial 09"}
+        ]
+    },
+    "web-apps":{
+        title:"Secure Scalable Web Apps",
+        category:"Full Stack Development",
+        description:"Building robust, high-performance web applications that scale with your business. <br><br>Built using the power of <strong>Laravel, Vue.js, and MySQL</strong>, these applications emphasize security and efficiency. Features include advanced authentication systems, real-time data updates, and optimized database queries for millisecond response times.",
+        images:["./images/social-media-dashboard.png"]
+    },
+    "admin-panels":{
+        title:"Custom Admin Panels",
+        category:"Enterprise Systems",
+        description:"Custom-built administration dashboards designed for speed and clarity. <br><br>These panels provide a clean, fast UI for managing complex data easily. Powered by <strong>Laravel and MySQL</strong>, they feature real-time analytics, user management, and automated reporting tools to streamline business operations.",
+        images:["./images/admin-panel-dashboard.png"]
+    },
+    "3d-art":{
+        title:"3D Modeling & Rendering",
+        category:"CGI & Visual Arts",
+        description:"A comprehensive showcase of 3D craftsmanship, ranging from complex hard-surface machinery to stylized interior dioramas. <br><br>Demonstrating a full production pipeline: from high-precision topology and <strong>Wireframe Architecture</strong> to final <strong>Photorealistic Material Rendering</strong>. These projects use <strong>Autodesk Maya</strong> for modeling and <strong>Arnold</strong> for light transport and shader development.",
+        images:["./images/3d-1.jpg","./images/3d-2.jpg","./images/3d-3.jpg","./images/3d-4.jpg","./images/3d-5.jpg"]
+    }
+};
+
+const ut=document.getElementById("projectModal"),
+Jt=document.getElementById("modalOverlay"),
+Zt=document.getElementById("modalClose"),
+te=document.getElementById("modalTitle"),
+ee=document.getElementById("modalDesc"),
+ie=document.getElementById("modalTag"),
+wt=document.getElementById("modalGallery"),
+modalTabs=document.getElementById("modalTabs");
+
+const renderGalleryImages=(items,title)=>{
+    wt.innerHTML="";
+    items.forEach(item=>{
+        const src=typeof item==="string"?item:item.src;
+        const imgTitle=typeof item==="string"?title:(item.title||title);
+        const s=document.createElement("img");
+        s.className="modal-img";
+        s.src=src;
+        s.alt=imgTitle;
+        s.loading="lazy";
+        wt.appendChild(s);
+    });
+};
+
+const se=t=>{
+    const e=Qt[t];
+    if(!e)return;
+    te.textContent=e.title;
+    ie.textContent=e.category;
+    ee.innerHTML=e.description;
+    
+    if(modalTabs){
+        modalTabs.innerHTML="";
+        if(e.categories&&e.categories.length>0){
+            modalTabs.style.display="flex";
+            e.categories.forEach(cat=>{
+                const btn=document.createElement("button");
+                btn.className="modal-tab-btn"+(cat.id==="all"?" active":"");
+                btn.textContent=cat.label;
+                btn.onclick=()=>{
+                    document.querySelectorAll(".modal-tab-btn").forEach(b=>b.classList.remove("active"));
+                    btn.classList.add("active");
+                    const filtered=cat.id==="all"?e.items:e.items.filter(it=>it.cat===cat.id);
+                    renderGalleryImages(filtered,e.title);
+                };
+                modalTabs.appendChild(btn);
+            });
+            renderGalleryImages(e.items,e.title);
+        } else {
+            modalTabs.style.display="none";
+            renderGalleryImages(e.images||[],e.title);
+        }
+    } else {
+        renderGalleryImages(e.items||e.images||[],e.title);
+    }
+    
+    ut.classList.add("active");
+    document.body.style.overflow="hidden";
+    dt.stop();
+};
+
+const ft=()=>{
+    ut.classList.remove("active");
+    document.body.style.overflow="";
+    dt.start();
+};
+document.querySelectorAll(".project-card").forEach(t=>{t.addEventListener("click",()=>{const e=t.getAttribute("data-id");se(e)})});Zt.addEventListener("click",ft);Jt.addEventListener("click",ft);document.addEventListener("keydown",t=>{t.key==="Escape"&&ut.classList.contains("active")&&ft()});const mt=document.getElementById("imageLightbox"),ne=document.getElementById("lightboxOverlay"),oe=document.getElementById("lightboxClose"),re=document.getElementById("lightboxImage"),Tt=document.getElementById("lightboxPrev"),Ot=document.getElementById("lightboxNext"),ae=document.getElementById("lightboxCounter");let nt=[],$=0;const le=(t,e=0)=>{nt=t,$=e,gt(),mt.classList.add("active"),document.body.style.overflow="hidden"},pt=()=>{mt.classList.remove("active"),document.body.style.overflow=""},gt=()=>{re.src=nt[$],ae.textContent=`${$+1} / ${nt.length}`,Tt.disabled=$===0,Ot.disabled=$===nt.length-1},jt=()=>{$>0&&($--,gt())},At=()=>{$<nt.length-1&&($++,gt())};oe.addEventListener("click",pt);ne.addEventListener("click",pt);Tt.addEventListener("click",jt);Ot.addEventListener("click",At);document.addEventListener("keydown",t=>{mt.classList.contains("active")&&(t.key==="Escape"&&pt(),t.key==="ArrowLeft"&&jt(),t.key==="ArrowRight"&&At())});document.addEventListener("click",t=>{if(t.target.classList.contains("modal-img")){const e=Array.from(document.querySelectorAll(".modal-img")).map(s=>s.src),n=e.indexOf(t.target.src);le(e,n)}});
