@@ -5,3 +5,10 @@
 .modal-tab-btn.active{background:linear-gradient(135deg,rgba(255,215,0,.25),rgba(178,75,243,.25));border-color:var(--accent-gold);color:var(--accent-gold);box-shadow:0 0 20px rgba(255,215,0,.25);font-weight:700}
 .modal-img{animation:modalImgFade .4s ease forwards}
 @keyframes modalImgFade{from{opacity:0;transform:scale(.95)}to{opacity:1;transform:scale(1)}}
+
+.cards-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:1.5rem;align-items:stretch}
+.card{display:flex!important;flex-direction:column!important;height:100%!important;justify-content:flex-start}
+.card-desc{margin-top:auto}
+@media (min-width: 1200px){
+#projects .cards-grid{grid-template-columns:repeat(3,1fr)!important;gap:1.5rem}
+}
