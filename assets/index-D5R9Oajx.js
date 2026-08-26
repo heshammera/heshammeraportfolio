@@ -41,6 +41,42 @@ var Nt=Object.defineProperty;var Pt=(t,e,n)=>e in t?Nt(t,e,{enumerable:!0,config
             {src:"./images/magazine/f9de1c59725493.5a2d60e7a7d73.jpg",cat:"magazine",title:"Magazine Editorial 09"}
         ]
     },
+    "ui-ux":{
+        title:"UI/UX & Product Design",
+        category:"Product Design, Web & Mobile Apps",
+        description:"Designing intuitive, user-centric digital experiences and high-fidelity interfaces. Featuring comprehensive design systems, interactive prototypes, and modern visual hierarchy for enterprise and mobile solutions. Filter through featured case studies below:",
+        categories:[
+            {id:"all",label:"All Projects"},
+            {id:"tayseer",label:"El Tayseer Hospital"},
+            {id:"ezz",label:"Ezz Steel"},
+            {id:"rocket",label:"Rocket App"}
+        ],
+        items:[
+            {src:"./images/ui-ux/tayseer/13e1b2174332227.64a09ad9ce130.webp",cat:"tayseer",title:"El Tayseer Hospital UI/UX"},
+            {src:"./images/ui-ux/tayseer/2dfdde174332227.64a09ad9c6562.jpg",cat:"tayseer",title:"El Tayseer Hospital UI/UX"},
+            {src:"./images/ui-ux/tayseer/5d90ee174332227.64a067e99aa11.webp",cat:"tayseer",title:"El Tayseer Hospital UI/UX"},
+            {src:"./images/ui-ux/tayseer/6e0641174332227.64a09ad9c9f32.jpg",cat:"tayseer",title:"El Tayseer Hospital UI/UX"},
+            {src:"./images/ui-ux/tayseer/aadfde174332227.64a09ad9d0102.jpg",cat:"tayseer",title:"El Tayseer Hospital UI/UX"},
+            {src:"./images/ui-ux/tayseer/cc27fd174332227.64a09ad9cab1c.jpg",cat:"tayseer",title:"El Tayseer Hospital UI/UX"},
+            {src:"./images/ui-ux/tayseer/d14e2a174332227.64a09ad9cd0c4.jpg",cat:"tayseer",title:"El Tayseer Hospital UI/UX"},
+            {src:"./images/ui-ux/tayseer/d8861c174332227.64a09ad9c55f0.webp",cat:"tayseer",title:"El Tayseer Hospital UI/UX"},
+            {src:"./images/ui-ux/tayseer/e395e3174332227.64a067e99b8af.jpg",cat:"tayseer",title:"El Tayseer Hospital UI/UX"},
+            {src:"./images/ui-ux/tayseer/f915f3174332227.64a09ad9ceeae.webp",cat:"tayseer",title:"El Tayseer Hospital UI/UX"},
+            {src:"./images/ui-ux/ezz-steel/0722b3174333125.64a06c25e825e.webp",cat:"ezz",title:"Ezz Steel Enterprise UI/UX"},
+            {src:"./images/ui-ux/ezz-steel/3b7aa3174333125.64a099b5c0aa3.webp",cat:"ezz",title:"Ezz Steel Enterprise UI/UX"},
+            {src:"./images/ui-ux/ezz-steel/56a450174333125.64a099b5c1b57.webp",cat:"ezz",title:"Ezz Steel Enterprise UI/UX"},
+            {src:"./images/ui-ux/ezz-steel/cece2d174333125.64a099b5c2851.webp",cat:"ezz",title:"Ezz Steel Enterprise UI/UX"},
+            {src:"./images/ui-ux/rocket-app/27635b174336589.64a08125d419e.webp",cat:"rocket",title:"Rocket Mobile App UI/UX"},
+            {src:"./images/ui-ux/rocket-app/450fe5174336589.64a0812557096.webp",cat:"rocket",title:"Rocket Mobile App UI/UX"},
+            {src:"./images/ui-ux/rocket-app/494ac0174336589.64a0812552e09.webp",cat:"rocket",title:"Rocket Mobile App UI/UX"},
+            {src:"./images/ui-ux/rocket-app/5187c4174336589.64a09a31d703f.webp",cat:"rocket",title:"Rocket Mobile App UI/UX"},
+            {src:"./images/ui-ux/rocket-app/982a42174336589.64a08125d2c39.webp",cat:"rocket",title:"Rocket Mobile App UI/UX"},
+            {src:"./images/ui-ux/rocket-app/9e62e0174336589.64a0812555ada.jpg",cat:"rocket",title:"Rocket Mobile App UI/UX"},
+            {src:"./images/ui-ux/rocket-app/bbc592174336589.64a0812553723.webp",cat:"rocket",title:"Rocket Mobile App UI/UX"},
+            {src:"./images/ui-ux/rocket-app/c4aca4174336589.64a08125552b4.webp",cat:"rocket",title:"Rocket Mobile App UI/UX"},
+            {src:"./images/ui-ux/rocket-app/f23166174336589.64a081255479a.webp",cat:"rocket",title:"Rocket Mobile App UI/UX"}
+        ]
+    },
     "web-apps":{
         title:"Secure Scalable Web Apps",
         category:"Full Stack Development",
