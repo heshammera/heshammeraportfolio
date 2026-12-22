@@ -1,3 +1,5 @@
+import { Specialties } from "./specialties";
+import "./hero.css";
 import { Arrow } from "./arrow";
 import { notFound } from "next/navigation";
 import { visible, cloud } from "./store";
@@ -93,32 +95,78 @@ export async function SitePage({
               }}
             />
             <div className="hero">
-              <img
-                className="portrait"
-                src="/generated/portrait-0.webp"
-                fetchPriority="high"
-                alt="Hesham Mera"
-              />
-              <div>
-                <div className="eyebrow">
-                  <b /> {t("Based in Giza, Egypt", "الجيزة، مصر")}
+              <div className="sky" aria-hidden="true">
+                <div className="stars" />
+                <div className="star-grid" />
+              </div>
+              <div className="hero-art">
+                <img
+                  className="portrait"
+                  width="1024"
+                  height="1024"
+                  src="/generated/portrait-0.webp"
+                  alt={t("Hesham Mera", "هشام ميرة")}
+                  fetchPriority="high"
+                />
+                <div className="location">
+                  <svg
+                    width="15"
+                    height="15"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="1.6"
+                    aria-hidden="true"
+                  >
+                    <path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z" />
+                    <circle cx="12" cy="10" r="2.5" />
+                  </svg>
+                  {t("Giza, Egypt", "الجيزة، مصر")}
                 </div>
+              </div>
+              <div className="identity">
                 <h1>
-                  {t("Hesham", "هشام")} <em>{t("Mera", "ميرة")}</em>
+                  <span>{t("Hesham", "هشام")}</span>{" "}
+                  <em>
+                    {t("Mera", "ميرة")}
+                    <i aria-hidden="true" />
+                  </em>
                 </h1>
                 <strong>
                   {t(
-                    "Graphic Designer & Full-Stack Developer",
-                    "مصمم جرافيك ومطوّر ويب متكامل",
+                    "Senior Graphic Designer & Full-Stack Developer",
+                    "مصمم جرافيك أول ومطوّر ويب متكامل",
                   )}
                 </strong>
+                <Specialties l={l} />
                 <p>{s.intro[i]}</p>
                 <div className="actions">
                   <a className="primary" href="#projects">
                     {t("Explore work", "تصفح الأعمال")}{" "}
                     <Arrow direction="down" />
                   </a>
-                  {resume}
+                  <a
+                    className="download"
+                    data-event="cv"
+                    download
+                    href={"/Hesham-Mera-" + l + ".pdf"}
+                  >
+                    {t("Download CV", "تحميل السيرة")}
+                    <svg
+                      width="18"
+                      height="18"
+                      fill="none"
+                      viewBox="0 0 20 20"
+                      stroke="currentColor"
+                      strokeWidth="1.6"
+                      aria-hidden="true"
+                    >
+                      <path d="M10 2v11m-4-4 4 4 4-4M3 13v4h14v-4" />
+                    </svg>
+                  </a>
+                  <a className="talk-link" href="#contact">
+                    {t("Let’s talk", "تواصل معي")} <Arrow />
+                  </a>
                 </div>
               </div>
             </div>
@@ -135,7 +183,7 @@ export async function SitePage({
                 ],
               ].map(([a, b]) => (
                 <div key={b}>
-                  <strong>{a}</strong> {b}
+                  <strong dir="ltr">{a}</strong> {b}
                 </div>
               ))}
             </div>
