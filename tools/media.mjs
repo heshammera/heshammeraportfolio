@@ -21,3 +21,10 @@ for (const [slug, group] of Object.entries({
         .toFile(base + "-cover.webp");
   }
 }
+
+// Preserve the full vertical composition for the film poster.
+await sharp(sources.outdoor[3])
+  .rotate()
+  .resize({ height: 860, withoutEnlargement: true })
+  .webp({ quality: 86 })
+  .toFile("public/generated/gedo-nahnooh-cover.webp");

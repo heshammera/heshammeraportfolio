@@ -152,7 +152,20 @@ export function Grid({
           const url = root(l) + "/projects/" + p.slug;
           return (
             <article key={p.slug}>
-              <a href={url} className="cover" aria-label={p[l].title}>
+              <a
+                href={url}
+                className="cover"
+                data-format={p.slug === "gedo-nahnooh" ? "poster" : undefined}
+                aria-label={p[l].title}
+              >
+                {p.slug === "gedo-nahnooh" && (
+                  <img
+                    alt=""
+                    aria-hidden="true"
+                    className="backdrop"
+                    src={p.cover}
+                  />
+                )}
                 <img
                   loading={i < 2 ? "eager" : "lazy"}
                   src={p.cover}

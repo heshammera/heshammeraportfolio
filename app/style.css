@@ -745,3 +745,24 @@ body:has(dialog[open]) {
     display: none;
   }
 }
+.cover[data-format="poster"] {
+  position: relative;
+  display: grid;
+  place-items: center;
+  isolation: isolate;
+  background: #101d32;
+}
+.cover[data-format="poster"] .backdrop {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  filter: blur(24px) brightness(0.55);
+  object-position: center 60%;
+  transform: scale(1.25);
+}
+.cover[data-format="poster"] img:last-child {
+  position: absolute;
+  width: auto;
+  height: 92%;
+  box-shadow: 0 10px 32px #0009;
+}

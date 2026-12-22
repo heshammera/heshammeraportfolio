@@ -1,5 +1,41 @@
 [
   {
+    "slug": "gedo-nahnooh",
+    "category": "graphic",
+    "cover": "/generated/gedo-nahnooh-cover.webp",
+    "images": ["/generated/outdoor-3.webp"],
+    "url": "",
+    "stack": "",
+    "status": "design",
+    "featured": true,
+    "published": true,
+    "year": "",
+    "github": "",
+    "video": "",
+    "figma": "",
+    "demo": "",
+    "en": {
+      "title": "Gedo Nahnooh",
+      "summary": "A comedy film poster that brings the ensemble cast together in a single hospital scene.",
+      "challenge": "How can each character stand out in a crowded cast while keeping the film title readable at thumbnail size?",
+      "solution": "The cast forms a series of overlapping rows around the central figure. Blue scrubs tie the foreground together, while small flashes of red draw the eye to the expressions behind it. White Arabic lettering stands out against the darker lower third, with the credits arranged underneath.",
+      "features": "Film poster design · Photo compositing · Arabic typography",
+      "role": "Poster design",
+      "results": "",
+      "seo": ""
+    },
+    "ar": {
+      "title": "جدو نحنوح",
+      "summary": "بوستر فيلم كوميدي يجمع أبطال الفيلم في مشهد واحد داخل المستشفى.",
+      "challenge": "إزاي ندي لكل شخصية حضورها وسط العدد الكبير من الأبطال، ونخلّي اسم الفيلم واضح حتى لما البوستر يظهر بحجم صغير؟",
+      "solution": "تتوزع الوجوه على مستويات مختلفة حول الشخصية الرئيسية في المنتصف. يربط الأزرق بين ملابس الأطباء في المقدمة، وتلفت التفاصيل الحمراء النظر إلى تعبيرات الشخصيات في الخلف. يظهر اسم الفيلم بالأبيض على الجزء الداكن من البوستر، وتحته أسماء فريق العمل.",
+      "features": "تصميم بوستر سينمائي · دمج الصور · تنسيق العنوان العربي",
+      "role": "تصميم البوستر",
+      "results": "",
+      "seo": ""
+    }
+  },
+  {
     "slug": "quraa",
     "category": "web",
     "cover": "/work/quraa.webp",
@@ -202,7 +238,7 @@
     "url": "https://abu-salah.vercel.app",
     "stack": "",
     "status": "live",
-    "featured": true,
+    "featured": false,
     "published": true,
     "year": "",
     "github": "",
@@ -362,8 +398,7 @@
     "images": [
       "/generated/outdoor-0.webp",
       "/generated/outdoor-1.webp",
-      "/generated/outdoor-2.webp",
-      "/generated/outdoor-3.webp"
+      "/generated/outdoor-2.webp"
     ],
     "url": "",
     "stack": "",
