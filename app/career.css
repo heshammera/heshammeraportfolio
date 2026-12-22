@@ -145,3 +145,50 @@
     gap: 8px 16px;
   }
 }
+.facts,
+.credentials ul {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px 5vw;
+}
+.credentials h3 {
+  color: var(--gold);
+  font-size: 22px;
+}
+.credentials ul {
+  padding-inline-start: 20px;
+  color: var(--muted);
+}
+.credentials li::marker {
+  color: var(--gold);
+}
+@media screen and (max-width: 760px) {
+  .facts,
+  .credentials ul {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+}
+@media print {
+  .cv .cv-more {
+    break-before: page;
+  }
+  .cv .facts,
+  .cv .credentials ul {
+    gap: 8px 18px;
+  }
+  .cv .credentials li {
+    font-size: 12px;
+  }
+  .cv #experience .line {
+    grid-template-columns: 1fr 1.4fr 3.5fr;
+  }
+  .cv #experience small {
+    font-size: 10px;
+    letter-spacing: normal;
+  }
+  .cv .line p,
+  .cv .credentials p {
+    line-height: 1.55;
+  }
+}

@@ -13,7 +13,7 @@ try {
     assert.equal(await button.isVisible(), false);
     assert.equal(
       await page.locator(".hero .download").getAttribute("href"),
-      "/Hesham-Mera-" + lang + ".pdf",
+      "/Hesham-Mera-Graphic-Designer-CV.docx",
     );
     assert.equal(
       await page.locator(".hero .primary").getAttribute("href"),

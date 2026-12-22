@@ -133,7 +133,7 @@
       "challenge": "The interface needs a consistent visual identity across wide industrial photography and compact mobile layouts.",
       "solution": "The dark blue navigation and yellow accents create stable visual cues across breakpoints. The presentation pairs the desktop composition with phone views so spacing and hierarchy can be compared directly.",
       "features": "Responsive layouts · Visual hierarchy · Interface system",
-      "role": "",
+      "role": "Corporate website UI/UX design",
       "results": "",
       "seo": ""
     },
@@ -143,7 +143,7 @@
       "challenge": "التحدي هو الحفاظ على الهوية مع الانتقال من صور المصانع العريضة إلى شاشات الهاتف المحدودة.",
       "solution": "تربط درجات الأزرق الداكن واللمسات الصفراء بين الشاشات. ويعرض المشروع واجهة الكمبيوتر بجانب الهاتف لمقارنة ترتيب المعلومات وتوزيع المساحات.",
       "features": "تخطيطات متجاوبة · تسلسل بصري · نظام واجهات",
-      "role": "",
+      "role": "تصميم واجهة وتجربة مستخدم لموقع الشركة",
       "results": "",
       "seo": ""
     }
@@ -215,7 +215,7 @@
       "challenge": "The expressive onboarding illustrations need to give way to focused shopping forms without losing visual continuity.",
       "solution": "A recurring blue surface and orange action colour tie the introductory screens to form controls. The gallery compares the introductory story with denser product and account views.",
       "features": "Onboarding · Mobile UI · Shopping flows",
-      "role": "",
+      "role": "End-to-end shopping app UI/UX design",
       "results": "",
       "seo": ""
     },
@@ -225,7 +225,7 @@
       "challenge": "تحتاج الرحلة للانتقال من رسومات الترحيب الغنية إلى نماذج بسيطة دون فقدان الهوية.",
       "solution": "تتكرر الخلفيات الزرقاء والأزرار البرتقالية لتربط شاشات الترحيب بعناصر النماذج. ويعرض المعرض الانتقال إلى شاشات المنتجات والحساب الأكثر كثافة.",
       "features": "الترحيب · واجهات الهاتف · مسارات التسوق",
-      "role": "",
+      "role": "تصميم واجهة وتجربة مستخدم تطبيق التسوق بالكامل",
       "results": "",
       "seo": ""
     }
@@ -334,7 +334,7 @@
       "challenge": "Medical directories can make visitors scan long lists before reaching a relevant doctor.",
       "solution": "The design uses specialty icons and a consistent format for doctor profiles. Generous white space separates navigation from detailed information on Arabic screens.",
       "features": "Arabic UI · Doctor directory · Specialties",
-      "role": "",
+      "role": "Healthcare website UI/UX design",
       "results": "",
       "seo": ""
     },
@@ -344,7 +344,7 @@
       "challenge": "قد تتطلب أدلة الأطباء قراءة قوائم طويلة للعثور على التخصص المطلوب.",
       "solution": "تستخدم الواجهات أيقونات للتخصصات وبطاقات موحدة للأطباء. وتفصل المساحات البيضاء بين عناصر التصفح والتفاصيل الطبية في التخطيط العربي.",
       "features": "واجهات عربية · دليل الأطباء · التخصصات",
-      "role": "",
+      "role": "تصميم واجهة وتجربة مستخدم لموقع المستشفى",
       "results": "",
       "seo": ""
     }

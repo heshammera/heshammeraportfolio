@@ -12,14 +12,14 @@ export function metadataFor(
   const title =
     (name ? name + " · " : "") +
     t(
-      "Hesham Mera | Full-Stack Developer & Graphic Designer",
-      "هشام ميرة | مطوّر ويب ومصمم جرافيك",
+      "Hesham Ashraf Mera | Freelance Senior Graphic Designer",
+      "هشام أشرف ميرة | مصمم جرافيك أول مستقل",
     );
   const desc =
     description ||
     t(
-      "Explore web applications, Arabic interfaces, packaging and advertising by Hesham Mera in Giza, Egypt.",
-      "تصفح تطبيقات الويب والواجهات العربية والتغليف والإعلانات من أعمال هشام ميرة في الجيزة، مصر.",
+      "Explore brand identities, packaging, bilingual UI/UX and front-end work by Hesham Ashraf Mera, a freelance designer in Giza, Egypt.",
+      "تصفح الهويات البصرية والتغليف وتصميم الواجهات وتطويرها بالعربية والإنجليزية من أعمال هشام أشرف ميرة، مصمم مستقل بالجيزة، مصر.",
     );
   const url = base + root(l) + path;
   return {

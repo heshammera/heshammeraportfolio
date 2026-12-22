@@ -1,3 +1,4 @@
+import { readFile } from "node:fs/promises";
 import { chromium } from "@playwright/test";
 import assert from "node:assert/strict";
 import projects from "../content/projects.json" with { type: "json" };
@@ -111,6 +112,23 @@ try {
     for (const path of [p.cover, ...p.images])
       if (path.startsWith("/"))
         assert.equal((await page.request.get(base + path)).status(), 200, path);
+  }
+  const official = "/Hesham-Mera-Graphic-Designer-CV.docx";
+  const source = await readFile("public" + official);
+  for (const path of ["/", "/ar", "/cv", "/ar/cv"]) {
+    await page.goto(base + path);
+    const link = page.locator("a[download]");
+    assert.equal(await link.getAttribute("href"), official);
+    const first = await page.locator("#experience .line").first().innerText();
+    assert.match(first, /Freelance|عمل حر/);
+    const past = await page.locator("#experience .line").nth(1).innerText();
+    assert.match(past, /2019 — 2026/);
+    assert.match(past, /New Cairo Pack/);
+    const pending = page.waitForEvent("download");
+    await link.click();
+    const download = await pending;
+    assert.equal(download.suggestedFilename(), official.slice(1));
+    assert.deepEqual(await readFile(await download.path()), source);
   }
   for (const path of [
     "/robots.txt",

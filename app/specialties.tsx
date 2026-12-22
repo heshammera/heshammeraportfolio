@@ -6,9 +6,9 @@ const roles = [
   ["UI/UX Designer", "مصمم واجهات وتجربة مستخدم"],
   ["Packaging Designer", "مصمم عبوات وتغليف"],
   ["3D Artist", "فنان ثلاثي الأبعاد"],
-  ["Software Developer", "مطوّر برمجيات"],
-  ["Senior Graphic Designer", "مصمم جرافيك أول"],
-  ["Full-Stack Developer", "مطوّر ويب متكامل"],
+  ["Brand Identity Designer", "مصمم هويات بصرية"],
+  ["Print Designer", "مصمم مطبوعات"],
+  ["Front-End Developer", "مطوّر واجهات أمامية"],
 ];
 export function Specialties({ l }: { l: Lang }) {
   const t = tx(l),

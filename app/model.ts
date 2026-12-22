@@ -67,6 +67,8 @@ export const profileSchema = z.object({
   about: pair,
   experience: z.array(row),
   skills: z.array(row),
+  qualifications: z.array(row).optional(),
+  clientWork: z.array(pair).optional(),
   services: z.array(service).min(1),
   socials: z.array(z.tuple([text, link])),
   testimonials: z.array(service),

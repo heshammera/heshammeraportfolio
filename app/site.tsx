@@ -16,6 +16,7 @@ import {
   Print,
 } from "./interactive";
 import { base } from "./meta";
+const cvDownload = "/Hesham-Mera-Graphic-Designer-CV.docx";
 export async function SitePage({
   l,
   path = "",
@@ -56,7 +57,7 @@ export async function SitePage({
             {l === "ar" ? date.replace("Present", "الآن") : date}
           </small>
           <h3 dir="auto">
-            {name === "Freelance" && !cv ? t("Freelance", "عمل حر") : name}
+            {name === "Freelance" ? t("Freelance", "عمل حر") : name}
           </h3>
           <p>{t(en, ar)}</p>
         </div>
@@ -88,6 +89,38 @@ export async function SitePage({
       </div>
     </section>
   );
+  const background = (
+    <>
+      {!!s.qualifications?.length && (
+        <section className="credentials">
+          <h2>
+            {t(
+              "Education, languages & availability",
+              "التعليم واللغات والتفرّغ",
+            )}
+          </h2>
+          <div className="facts">
+            {s.qualifications.map(([en, ar, bodyEn, bodyAr]) => (
+              <div key={en}>
+                <h3>{t(en, ar)}</h3>
+                <p>{t(bodyEn, bodyAr)}</p>
+              </div>
+            ))}
+          </div>
+        </section>
+      )}
+      {!!s.clientWork?.length && (
+        <section className="credentials">
+          <h2>{t("Selected client projects", "أعمال مختارة للعملاء")}</h2>
+          <ul>
+            {s.clientWork.map((item) => (
+              <li key={item[0]}>{item[i]}</li>
+            ))}
+          </ul>
+        </section>
+      )}
+    </>
+  );
   return (
     <>
       <Header lang={l} path={path} />
@@ -101,10 +134,11 @@ export async function SitePage({
                 __html: JSON.stringify({
                   "@context": "https://schema.org",
                   "@type": "Person",
-                  name: "Hesham Mera",
+                  name: "Hesham Ashraf Mera",
+                  alternateName: "Hesham Mera",
                   url: base,
                   sameAs: s.socials.map((a) => a[1]),
-                  jobTitle: "Graphic Designer & Full-Stack Developer",
+                  jobTitle: "Freelance Senior Graphic Designer",
                 }).replace(/</g, "\\u003c"),
               }}
             />
@@ -148,8 +182,8 @@ export async function SitePage({
                 </h1>
                 <strong>
                   {t(
-                    "Senior Graphic Designer & Full-Stack Developer",
-                    "مصمم جرافيك أول ومطوّر ويب متكامل",
+                    "Freelance Senior Graphic Designer",
+                    "مصمم جرافيك أول مستقل",
                   )}
                 </strong>
                 <Specialties l={l} />
@@ -163,7 +197,7 @@ export async function SitePage({
                     className="download"
                     data-event="cv"
                     download
-                    href={"/Hesham-Mera-" + l + ".pdf"}
+                    href={cvDownload}
                   >
                     {t("Download CV", "تحميل السيرة")}
                     <svg
@@ -186,10 +220,7 @@ export async function SitePage({
             </div>
             <div className="stats">
               {[
-                [
-                  new Date().getFullYear() - 2013 + "+",
-                  t("Years in design", "سنة في التصميم"),
-                ],
+                ["15", t("Years in design", "سنة في التصميم")],
                 [projects.length, t("Project collections", "مجموعة أعمال")],
                 [
                   projects.filter((x) => x.status === "live").length,
@@ -251,6 +282,7 @@ export async function SitePage({
             </section>
             {years}
             {skills}
+            {background}
             <section id="services">
               <h2>{t("Services", "الخدمات")}</h2>
               <div className="cols">
@@ -388,15 +420,15 @@ export async function SitePage({
           <>
             <section>
               <div className="row">
-                <h1>Hesham Mera</h1>
+                <h1>{t("Hesham Ashraf Mera", "هشام أشرف ميرة")}</h1>
                 <div className="actions print-controls">
                   <a
                     className="detail"
                     download
-                    href={"/Hesham-Mera-" + l + ".pdf"}
+                    href={cvDownload}
                     data-event="cv"
                   >
-                    {t("Download CV · PDF", "تحميل السيرة PDF")}{" "}
+                    {t("Download CV · Word", "تحميل السيرة · Word بالإنجليزية")}{" "}
                     <Arrow direction="down" />
                   </a>
                   <Print l={l} />
@@ -404,18 +436,32 @@ export async function SitePage({
               </div>
               <strong>
                 {t(
-                  "Graphic Designer & Full-Stack Developer",
-                  "مصمم جرافيك ومطور ويب",
+                  "Freelance Senior Graphic Designer · Brand Identity · Packaging · UI/UX",
+                  "مصمم جرافيك أول مستقل · الهوية البصرية · التغليف · تصميم واجهات وتجربة المستخدم",
                 )}
               </strong>
               <p>
-                {s.email} · <bdi>+{s.phone}</bdi> ·{" "}
-                {t("Giza, Egypt", "الجيزة، مصر")}
+                {s.email} · <bdi>+{s.phone}</bdi> (WhatsApp) ·{" "}
+                <bdi>+{s.second}</bdi> · {t("Giza, Egypt", "الجيزة، مصر")}
               </p>
               <p>{s.about[i]}</p>
+              <div className="actions">
+                {s.socials
+                  .filter(([label]) =>
+                    ["LinkedIn", "Behance", "GitHub"].includes(label),
+                  )
+                  .map(([label, href]) => (
+                    <a key={label} href={href}>
+                      {label} <Arrow />
+                    </a>
+                  ))}
+              </div>
             </section>
             {years}
-            {skills}
+            <div className="cv-more">
+              {skills}
+              {background}
+            </div>
             <section>
               <h2>{t("Selected work", "أعمال مختارة")}</h2>
               {projects
