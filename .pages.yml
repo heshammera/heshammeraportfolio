@@ -1,0 +1,47 @@
+media:
+  input: public/work
+  output: /work
+content:
+  - name: projects
+    label: Portfolio projects
+    type: file
+    path: content/projects.json
+    format: json
+    list: true
+    fields:
+      - {name: slug, type: string, required: true}
+      - {name: published, type: boolean, default: false}
+      - {name: featured, type: boolean, default: false}
+      - {name: category, type: select, required: true, options: {values: [web, ui, graphic, systems, print, 3d, branding, packaging]}}
+      - {name: status, type: select, required: true, options: {values: [live, design, private, demo]}}
+      - {name: cover, type: image, required: true}
+      - {name: images, type: image, list: true, required: true}
+      - {name: year, type: string}
+      - {name: stack, type: string}
+      - {name: url, type: string}
+      - {name: github, type: string}
+      - {name: figma, type: string}
+      - {name: video, type: string}
+      - {name: demo, type: string}
+      - name: en
+        type: object
+        fields:
+          - {name: title, type: string, required: true}
+          - {name: summary, type: text, required: true}
+          - {name: challenge, type: text, required: true}
+          - {name: solution, type: text, required: true}
+          - {name: features, type: text, required: true}
+          - {name: role, type: text}
+          - {name: results, type: text}
+          - {name: seo, type: text}
+      - name: ar
+        type: object
+        fields:
+          - {name: title, type: string, required: true}
+          - {name: summary, type: text, required: true}
+          - {name: challenge, type: text, required: true}
+          - {name: solution, type: text, required: true}
+          - {name: features, type: text, required: true}
+          - {name: role, type: text}
+          - {name: results, type: text}
+          - {name: seo, type: text}

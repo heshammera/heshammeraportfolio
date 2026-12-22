@@ -1,0 +1,65 @@
+{
+  "social": [
+    "images/social-1.jpg",
+    "images/social-2.jpg",
+    "images/social-3.jpg",
+    "images/social-4.jpg",
+    "images/social-5.jpg"
+  ],
+  "outdoor": [
+    "images/outdoor/683b9365958167.5b05cafa0a5a5.webp",
+    "images/outdoor/930cce59130057.5a162057b0f82.webp",
+    "images/outdoor/94c97761785563.5a79e6dbecdd1.webp",
+    "images/outdoor/c8a4ab61785563.5a79e6dbec98b.webp"
+  ],
+  "offset": ["images/offset/5636a665402267.5af302df31952.webp"],
+  "magazine": [
+    "images/magazine/7b5f4659725493.5a2d60e7a825b.jpg",
+    "images/magazine/7eb4b259725493.5a2d5d7c06e9a.webp",
+    "images/magazine/a8198659725493.5a2d5d7c068eb.webp",
+    "images/magazine/b3890a59725493.5a2d5d7c0548b.jpg",
+    "images/magazine/e3772559725493.5a2d5d7c04719.webp",
+    "images/magazine/e6812259725493.5a2d5d7c05e45.jpg",
+    "images/magazine/ef2e4c59725493.5a2d5d7c07165.webp",
+    "images/magazine/f5c3b059725493.5a2d60e7a9002.jpg",
+    "images/magazine/f9de1c59725493.5a2d60e7a7d73.jpg"
+  ],
+  "tayseer": [
+    "images/ui-ux/tayseer/13e1b2174332227.64a09ad9ce130.webp",
+    "images/ui-ux/tayseer/2dfdde174332227.64a09ad9c6562.jpg",
+    "images/ui-ux/tayseer/5d90ee174332227.64a067e99aa11.webp",
+    "images/ui-ux/tayseer/6e0641174332227.64a09ad9c9f32.jpg",
+    "images/ui-ux/tayseer/aadfde174332227.64a09ad9d0102.jpg",
+    "images/ui-ux/tayseer/cc27fd174332227.64a09ad9cab1c.jpg",
+    "images/ui-ux/tayseer/d14e2a174332227.64a09ad9cd0c4.jpg",
+    "images/ui-ux/tayseer/d8861c174332227.64a09ad9c55f0.webp",
+    "images/ui-ux/tayseer/e395e3174332227.64a067e99b8af.jpg",
+    "images/ui-ux/tayseer/f915f3174332227.64a09ad9ceeae.webp"
+  ],
+  "ezz": [
+    "images/ui-ux/ezz-steel/0722b3174333125.64a06c25e825e.webp",
+    "images/ui-ux/ezz-steel/3b7aa3174333125.64a099b5c0aa3.webp",
+    "images/ui-ux/ezz-steel/56a450174333125.64a099b5c1b57.webp",
+    "images/ui-ux/ezz-steel/cece2d174333125.64a099b5c2851.webp"
+  ],
+  "rocket": [
+    "images/ui-ux/rocket-app/5187c4174336589.64a09a31d703f.webp",
+    "images/ui-ux/rocket-app/27635b174336589.64a08125d419e.webp",
+    "images/ui-ux/rocket-app/450fe5174336589.64a0812557096.webp",
+    "images/ui-ux/rocket-app/494ac0174336589.64a0812552e09.webp",
+    "images/ui-ux/rocket-app/982a42174336589.64a08125d2c39.webp",
+    "images/ui-ux/rocket-app/9e62e0174336589.64a0812555ada.jpg",
+    "images/ui-ux/rocket-app/bbc592174336589.64a0812553723.webp",
+    "images/ui-ux/rocket-app/c4aca4174336589.64a08125552b4.webp",
+    "images/ui-ux/rocket-app/f23166174336589.64a081255479a.webp"
+  ],
+  "3d": [
+    "images/3d-1.jpg",
+    "images/3d-2.jpg",
+    "images/3d-3.jpg",
+    "images/3d-4.jpg",
+    "images/3d-5.jpg"
+  ],
+  "analytics": ["images/social-media-dashboard.png"],
+  "admin": ["images/admin-panel-dashboard.png"]
+}

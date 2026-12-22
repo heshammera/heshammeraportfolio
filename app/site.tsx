@@ -1,0 +1,424 @@
+import { Arrow } from "./arrow";
+import { notFound } from "next/navigation";
+import { visible, cloud } from "./store";
+import { Lang, root, tx, categories } from "./model";
+import {
+  Header,
+  Grid,
+  Events,
+  Live,
+  Gallery,
+  Contact,
+  Print,
+} from "./interactive";
+import { base } from "./meta";
+export async function SitePage({
+  l,
+  path = "",
+  initial = "",
+}: {
+  l: Lang;
+  path?: string;
+  initial?: string;
+}) {
+  const t = tx(l),
+    i = l === "ar" ? 1 : 0,
+    r = root(l),
+    { projects, profile: s } = await visible();
+  const work = r + "/projects",
+    home = r + "/",
+    cv = path === "/cv",
+    list = path === "/projects";
+  const index = projects.findIndex((p) => path === "/projects/" + p.slug);
+  const p = projects[index],
+    next = projects[(index + 1) % projects.length];
+  if (path && !cv && !list && !p) notFound();
+  const contact = (
+    <a className="primary" href={home + "#contact"}>
+      {t("Discuss a project", "ناقش مشروعك معي")} <Arrow />
+    </a>
+  );
+  const resume = (
+    <a className="detail" href={r + "/cv"} data-event="cv">
+      {t("View CV", "السيرة الذاتية")} <Arrow />
+    </a>
+  );
+  const years = (
+    <section id="experience">
+      <h2>{t("Experience", "الخبرات")}</h2>
+      {s.experience.map(([date, name, en, ar]) => (
+        <div className="line" key={name}>
+          <small dir="ltr">
+            {l === "ar" ? date.replace("Present", "الآن") : date}
+          </small>
+          <h3>{name}</h3>
+          <p>{t(en, ar)}</p>
+        </div>
+      ))}
+    </section>
+  );
+  const skills = (
+    <section>
+      <h2>{t("Tools & skills", "الأدوات والمهارات")}</h2>
+      <div className="cols">
+        {s.skills.map(([en, ar, tools, c]) => (
+          <a href={work + "?category=" + c} key={en}>
+            <strong>
+              {t(en, ar)} <Arrow />
+            </strong>
+            <p dir="ltr">{tools}</p>
+          </a>
+        ))}
+      </div>
+    </section>
+  );
+  return (
+    <>
+      <Header lang={l} path={path} />
+      <Events page={p?.slug || path.slice(1) || "home"} />
+      <main id="main" className={"wrap " + (cv ? "cv" : "")}>
+        {!path && (
+          <>
+            <script
+              type="application/ld+json"
+              dangerouslySetInnerHTML={{
+                __html: JSON.stringify({
+                  "@context": "https://schema.org",
+                  "@type": "Person",
+                  name: "Hesham Mera",
+                  url: base,
+                  sameAs: s.socials.map((a) => a[1]),
+                  jobTitle: "Graphic Designer & Full-Stack Developer",
+                }).replace(/</g, "\\u003c"),
+              }}
+            />
+            <div className="hero">
+              <img
+                className="portrait"
+                src="/generated/portrait-0.webp"
+                fetchPriority="high"
+                alt="Hesham Mera"
+              />
+              <div>
+                <div className="eyebrow">
+                  <b /> {t("Based in Giza, Egypt", "الجيزة، مصر")}
+                </div>
+                <h1>
+                  {t("Hesham", "هشام")} <em>{t("Mera", "ميرة")}</em>
+                </h1>
+                <strong>
+                  {t(
+                    "Graphic Designer & Full-Stack Developer",
+                    "مصمم جرافيك ومطوّر ويب متكامل",
+                  )}
+                </strong>
+                <p>{s.intro[i]}</p>
+                <div className="actions">
+                  <a className="primary" href="#projects">
+                    {t("Explore work", "تصفح الأعمال")}{" "}
+                    <Arrow direction="down" />
+                  </a>
+                  {resume}
+                </div>
+              </div>
+            </div>
+            <div className="stats">
+              {[
+                [
+                  new Date().getFullYear() - 2013 + "+",
+                  t("Years in design", "سنة في التصميم"),
+                ],
+                [projects.length, t("Project collections", "مجموعة أعمال")],
+                [
+                  projects.filter((x) => x.status === "live").length,
+                  t("Live websites", "مواقع مباشرة"),
+                ],
+              ].map(([a, b]) => (
+                <div key={b}>
+                  <strong>{a}</strong> {b}
+                </div>
+              ))}
+            </div>
+            <section id="projects">
+              <div className="row">
+                <h2>{t("Selected work", "أعمال مختارة")}</h2>
+                <a href={work}>
+                  {t("All projects", "كل المشاريع")} ({projects.length}){" "}
+                  <Arrow />
+                </a>
+              </div>
+              <Grid projects={projects.filter((p) => p.featured)} l={l} />
+              <a className="outline" href={work}>
+                {t("Browse all projects", "تصفح كل المشاريع")} <Arrow />
+              </a>
+            </section>
+            <section id="about" className="split">
+              <h2>{t("From print to code", "من الطباعة إلى البرمجة")}</h2>
+              <div>
+                <p className="lead">{s.about[i]}</p>
+                {resume}
+              </div>
+            </section>
+            <section id="services">
+              <h2>{t("Services", "الخدمات")}</h2>
+              <div className="cols">
+                {s.services.map((a, j) => (
+                  <a key={a[0]} href={work + "?category=" + a[2]}>
+                    <small>{String(j + 1).padStart(2, "0")}</small> {a[i]}{" "}
+                    <Arrow />
+                  </a>
+                ))}
+              </div>
+            </section>
+            {years}
+            {skills}
+            <section>
+              <h2>{t("How I work", "طريقة العمل")}</h2>
+              <div className="cols">
+                {[
+                  [
+                    "Discover",
+                    "فهم الاحتياج",
+                    "Agree on the audience, constraints and definition of success.",
+                    "نحدد الجمهور والقيود ومعيار نجاح المشروع.",
+                  ],
+                  [
+                    "Design",
+                    "التصميم",
+                    "Review the visual direction and prototype the main journey.",
+                    "نراجع الاتجاه البصري ونجرب المسار الرئيسي.",
+                  ],
+                  [
+                    "Deliver",
+                    "التسليم",
+                    "Test the details and hand over the agreed files or working site.",
+                    "نختبر التفاصيل ونسلّم الملفات أو الموقع المتفق عليه.",
+                  ],
+                ].map((a) => (
+                  <div key={a[0]}>
+                    <h3>{a[i]}</h3>
+                    <p>{a[i + 2]}</p>
+                  </div>
+                ))}
+              </div>
+            </section>
+            {!!s.clients.length && (
+              <section>
+                <h2>{t("Clients", "العملاء")}</h2>
+                {s.clients.join(" · ")}
+              </section>
+            )}
+            {!!s.testimonials.length && (
+              <section>
+                <h2>{t("Client feedback", "آراء العملاء")}</h2>
+                {s.testimonials.map((a) => (
+                  <blockquote key={a[2]}>
+                    {a[i]} — {a[2]}
+                  </blockquote>
+                ))}
+              </section>
+            )}
+            {!!s.certificates.length && (
+              <section>
+                <h2>{t("Certificates", "الشهادات")}</h2>
+                {s.certificates.map(([name, url]) => (
+                  <a href={url} key={url}>
+                    {name} <Arrow />{" "}
+                  </a>
+                ))}
+              </section>
+            )}
+            {!!s.articles.length && (
+              <section>
+                <h2>{t("Notes", "مقالات")}</h2>
+                {s.articles.map((a) => (
+                  <details key={a[0]}>
+                    <summary>{a[i]}</summary>
+                    <p>{a[i + 2]}</p>
+                  </details>
+                ))}
+              </section>
+            )}
+            <section>
+              <h2>{t("Common questions", "أسئلة شائعة")}</h2>
+              {[
+                [
+                  "What should I send first?",
+                  "ماذا أرسل في البداية؟",
+                  "Share your goal, target audience, timing and any examples you like.",
+                  "أرسل هدف المشروع والجمهور والموعد وأمثلة قريبة من ذوقك.",
+                ],
+                [
+                  "Can you handle both design and development?",
+                  "هل يمكن الجمع بين التصميم والتطوير؟",
+                  "Yes. We can plan the identity, interface and implementation together or focus on a single stage.",
+                  "نعم، يمكن التخطيط للهوية والواجهات والتنفيذ معًا أو التركيز على مرحلة واحدة.",
+                ],
+              ].map((a) => (
+                <details key={a[0]}>
+                  <summary>{a[i]}</summary>
+                  <p>{a[i + 2]}</p>
+                </details>
+              ))}
+            </section>
+            <section id="contact" className="split">
+              <div>
+                <h2>{t("Let’s talk", "تواصل معي")}</h2>
+                <a href={"mailto:" + s.email}>{s.email}</a>
+                {[s.phone, s.second].map((n) => (
+                  <p key={n}>
+                    <a dir="ltr" href={"tel:+" + n}>
+                      +{n}
+                    </a>{" "}
+                    ·{" "}
+                    <a data-event="whatsapp" href={"https://wa.me/" + n}>
+                      WhatsApp <Arrow />
+                    </a>
+                  </p>
+                ))}
+                <div className="actions">
+                  {s.socials.map(([name, url]) => (
+                    <a key={name} href={url}>
+                      {name} <Arrow />
+                    </a>
+                  ))}
+                </div>
+              </div>
+              <Contact cloud={cloud} l={l} s={s} />
+            </section>
+          </>
+        )}
+        {list && (
+          <section>
+            <h1>{t("Project archive", "معرض الأعمال")}</h1>
+            <Grid projects={projects} l={l} filter initial={initial} />
+          </section>
+        )}
+        {cv && (
+          <>
+            <section>
+              <div className="row">
+                <h1>Hesham Mera</h1>
+                <Print l={l} />
+              </div>
+              <strong>
+                {t(
+                  "Graphic Designer & Full-Stack Developer",
+                  "مصمم جرافيك ومطور ويب",
+                )}
+              </strong>
+              <p>
+                {s.email} · <bdi>+{s.phone}</bdi> ·{" "}
+                {t("Giza, Egypt", "الجيزة، مصر")}
+              </p>
+              <p>{s.about[i]}</p>
+            </section>
+            {years}
+            {skills}
+            <section>
+              <h2>{t("Selected work", "أعمال مختارة")}</h2>
+              {projects
+                .filter((a) => a.featured)
+                .map((a) => (
+                  <a key={a.slug} href={work + "/" + a.slug}>
+                    {a[l].title} <Arrow />　
+                  </a>
+                ))}
+            </section>
+          </>
+        )}
+        {p && (
+          <>
+            <section className="case">
+              <a href={work}>
+                <Arrow direction="back" /> {t("All projects", "كل المشاريع")}
+              </a>
+              <h1>{p[l].title}</h1>
+              <div className="eyebrow">
+                {[
+                  categories[p.category][i],
+                  p.stack,
+                  p.year,
+                  p.status === "design" ? t("Design study", "دراسة تصميم") : "",
+                ]
+                  .filter(Boolean)
+                  .join(" / ")}
+              </div>
+              <p className="lead">{p[l].summary}</p>
+              <div className="actions">
+                <Live p={p} l={l} />
+                {[
+                  ["GitHub", p.github],
+                  ["Figma", p.figma],
+                  [t("Video", "فيديو"), p.video],
+                  [t("Try demo", "نسخة تجريبية"), p.demo],
+                ].map(
+                  ([name, url]) =>
+                    url && (
+                      <a
+                        href={url}
+                        key={name}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                      >
+                        {name} <Arrow />
+                      </a>
+                    ),
+                )}
+              </div>
+              <Gallery p={p} l={l} />
+            </section>
+            {[
+              [t("Challenge", "التحدي"), p[l].challenge],
+              [t("Approach", "الحل"), p[l].solution],
+              [t("Highlights", "المميزات"), p[l].features],
+              [t("My role", "دوري"), p[l].role],
+              [t("Impact", "النتائج"), p[l].results],
+            ].map(
+              ([name, value]) =>
+                value && (
+                  <section className="split" key={name}>
+                    <h2>{name}</h2>
+                    <p className="lead">{value}</p>
+                  </section>
+                ),
+            )}
+            <section className="row">
+              {contact}
+              {next !== p && (
+                <a href={work + "/" + next.slug}>
+                  {t("Next", "التالي")} · {next[l].title} <Arrow />
+                </a>
+              )}
+            </section>
+          </>
+        )}
+      </main>
+      <footer className="wrap row">
+        © {new Date().getFullYear()} Hesham Mera{" "}
+        <a href="#main">
+          {t("Back to top", "للأعلى")} <Arrow direction="up" />
+        </a>
+      </footer>
+      {!cv && (
+        <a
+          className="wa"
+          aria-label="WhatsApp"
+          href={"https://wa.me/" + s.phone}
+          data-event="whatsapp"
+        >
+          <svg
+            viewBox="0 0 24 24"
+            width="25"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="1.6"
+          >
+            <path d="M4 17a10 10 0 1 1 4 4l-6 1z" />
+            <path d="M8 7q1 8 9 10l1-3-3-1-1 1q-3-1-4-4l1-1-1-3z" />
+          </svg>
+        </a>
+      )}
+    </>
+  );
+}

@@ -1,0 +1,8 @@
+# Continuity for future contributors
+
+1. Read README.md, docs/HANDOFF.md, docs/OPERATIONS.md and the current user request. Inspect git status, remote main and the latest deployed URL before assuming any checklist item is still true.
+2. The owner wants active development on main and the original static design kept at archive/original-80956e1. Preserve that branch exactly. No force pushes, unrelated service changes, paid infrastructure or shipping database reuse. Protect collaborators' changes.
+3. Preserve the original monochrome photograph, restrained dark/gold typography, real project imagery, English and Arabic parity, responsive layouts and native keyboard interactions. Check widths 320, 390, 768, 1366. Keep reduced motion and print styles. No invented testimonials, credits, metrics, years or client permissions.
+4. Determine the content source before editing. A saved PostgreSQL row supersedes both JSON files. Never commit admin credentials, connection strings, personal inquiries, private screenshots or private demos. Never put a secret in NEXT_PUBLIC variables. Keep validation and editor fields aligned with translations, seed JSON and .pages.yml.
+5. Run the README checks, inspect browser screenshots and test any changed endpoints. Only run destructive fixture tests on a fresh local test database. Never point test fixtures at hosted environments. Check sitemap, project links and 404 responses after a route change.
+6. Update docs/HANDOFF.md after each change with goal, decisions, files, checks, deployment evidence, open owner inputs and next action. Report local tests separately from remote results. Communicate with the owner in Egyptian Arabic. A handoff should work without chat history.

@@ -1,0 +1,68 @@
+{
+  "email": "hesham.mera@gmail.com",
+  "phone": "201124116368",
+  "second": "201003705046",
+  "intro": [
+    "I design brands and build web applications, from the first sketch to the working product.",
+    "أصمّم الهويات البصرية وأطوّر تطبيقات الويب، من أول رسم للفكرة حتى إطلاق المنتج."
+  ],
+  "about": [
+    "I started in advertising and print in 2013. Working on packaging taught me to ask what someone needs to notice first. I bring that question to every screen I design and every business tool I build in Giza, Egypt.",
+    "بدأت رحلتي في الإعلان والطباعة عام ٢٠١٣. علّمني تصميم العبوات أن أسأل دائمًا ما أول شيء يحتاج الشخص أن يراه؟ أحمل هذا السؤال معي في كل واجهة أصمّمها وكل نظام أعمال أطوّره من الجيزة، مصر."
+  ],
+  "experience": [
+    [
+      "2020 — Present",
+      "Freelance",
+      "Full-stack development & visual identities for web clients.",
+      "تطوير تطبيقات الويب وتصميم الهويات البصرية للعملاء."
+    ],
+    [
+      "2019 — 2024",
+      "New Cairo Pack",
+      "Senior graphic designer working on packaging and brand strategy.",
+      "مصمم جرافيك أول لتطوير العبوات واستراتيجية الهوية البصرية."
+    ],
+    [
+      "2016 — 2019",
+      "Ayoshah",
+      "Advertising campaigns and design for print.",
+      "تصميم الحملات الإعلانية والمطبوعات."
+    ],
+    [
+      "2013 — 2016",
+      "El-Tony",
+      "Creative graphic design for advertising.",
+      "التصميم الإبداعي للإعلانات."
+    ]
+  ],
+  "services": [
+    ["Web development", "تطوير المواقع", "web"],
+    ["Online stores", "المتاجر الإلكترونية", "web"],
+    ["Business software", "برامج الأعمال", "systems"],
+    ["Dashboards", "لوحات التحكم", "systems"],
+    ["UI/UX design", "تصميم الواجهات", "ui"],
+    ["Brand identity", "الهوية البصرية", "graphic"],
+    ["Advertising", "الإعلانات", "graphic"],
+    ["Packaging & print", "التغليف والطباعة", "print"],
+    ["3D visualisation", "النمذجة ثلاثية الأبعاد", "3d"]
+  ],
+  "skills": [
+    ["Front end", "الواجهات", "React, Vue.js, HTML, CSS, Sass", "web"],
+    ["Back end", "الخوادم", "Laravel, PHP, Node.js, VB.NET", "systems"],
+    ["Databases", "قواعد البيانات", "MySQL, SQL Server", "systems"],
+    ["Visual design", "التصميم", "Photoshop, Illustrator, InDesign", "graphic"],
+    ["3D", "المجسمات", "Maya, Arnold, ZBrush", "3d"],
+    ["Product design", "تصميم المنتجات", "UI/UX, Visual hierarchy", "ui"]
+  ],
+  "socials": [
+    ["GitHub", "https://github.com/heshammera"],
+    ["Behance", "https://www.behance.net/heshammera"],
+    ["LinkedIn", "https://www.linkedin.com/in/hesham-mera-202871a6/"],
+    ["Facebook", "https://www.facebook.com/hesham.mera163425"]
+  ],
+  "testimonials": [],
+  "certificates": [],
+  "clients": [],
+  "articles": []
+}

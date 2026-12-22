@@ -1,0 +1,6 @@
+{
+  "framework": "nextjs",
+  "buildCommand": "npm run build",
+  "installCommand": "npm ci",
+  "git": { "deploymentEnabled": { "archive/original-80956e1": false } }
+}
