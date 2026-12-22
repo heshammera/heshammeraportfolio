@@ -1,5 +1,6 @@
 import { Specialties } from "./specialties";
 import "./hero.css";
+import "./work.css";
 import { Arrow } from "./arrow";
 import { notFound } from "next/navigation";
 import { visible, cloud } from "./store";
@@ -396,7 +397,6 @@ export async function SitePage({
               <div className="eyebrow">
                 {[
                   categories[p.category][i],
-                  p.stack,
                   p.year,
                   p.status === "design" ? t("Design study", "دراسة تصميم") : "",
                 ]
@@ -404,6 +404,22 @@ export async function SitePage({
                   .join(" / ")}
               </div>
               <p className="lead">{p[l].summary}</p>
+              {(p[l].role || p.stack) && (
+                <dl className="credits">
+                  {[
+                    [t("My role", "دوري"), p[l].role],
+                    [t("Tools & technology", "الأدوات والتقنيات"), p.stack],
+                  ].map(
+                    ([key, val]) =>
+                      val && (
+                        <div key={key}>
+                          <dt>{key}</dt>
+                          <dd>{val}</dd>
+                        </div>
+                      ),
+                  )}
+                </dl>
+              )}
               <div className="actions">
                 <Live p={p} l={l} />
                 {[
@@ -427,21 +443,32 @@ export async function SitePage({
               </div>
               <Gallery p={p} l={l} />
             </section>
-            {[
-              [t("Challenge", "التحدي"), p[l].challenge],
-              [t("Approach", "الحل"), p[l].solution],
-              [t("Highlights", "المميزات"), p[l].features],
-              [t("My role", "دوري"), p[l].role],
-              [t("Impact", "النتائج"), p[l].results],
-            ].map(
-              ([name, value]) =>
-                value && (
-                  <section className="split" key={name}>
-                    <h2>{name}</h2>
-                    <p className="lead">{value}</p>
+            <div className="story">
+              {[
+                [t("Challenge", "التحدي"), p[l].challenge],
+                [t("Approach", "الحل"), p[l].solution],
+                [t("Highlights", "أبرز التفاصيل"), p[l].features, "list"],
+                [t("Impact", "النتائج"), p[l].results],
+              ]
+                .filter(([, value]) => value)
+                .map(([name, value, kind], k) => (
+                  <section key={name}>
+                    <h2>
+                      <span>{String(k + 1).padStart(2, "0")}</span>
+                      {name}
+                    </h2>
+                    {kind === "list" ? (
+                      <ul className="tags">
+                        {value.split("·").map((part, j) => (
+                          <li key={j}>{part.trim()}</li>
+                        ))}
+                      </ul>
+                    ) : (
+                      <p>{value}</p>
+                    )}
                   </section>
-                ),
-            )}
+                ))}
+            </div>
             <section className="row">
               {contact}
               {next !== p && (

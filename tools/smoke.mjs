@@ -69,6 +69,38 @@ try {
   await page.keyboard.press("ArrowRight");
   await page.keyboard.press("Escape");
   assert.equal(await page.locator("dialog").isVisible(), false);
+  await page.getByRole("button", { name: "Mobile" }).click();
+  assert.equal(await page.locator("iframe").count(), 0);
+  await page.route("https://semsema-store-sable.vercel.app/**", (route) =>
+    route.fulfill({ contentType: "text/html", body: "<p>Preview</p>" }),
+  );
+  await page.getByRole("button", { name: "Live preview" }).click();
+  await page.frameLocator("iframe").getByText("Preview").waitFor();
+  assert.ok((await page.locator("iframe").boundingBox()).width <= 360);
+  await page.getByRole("button", { name: "Desktop" }).click();
+  assert.ok((await page.locator("iframe").boundingBox()).width > 700);
+  await page.setViewportSize({ width: 390, height: 844 });
+  assert.ok((await page.locator("iframe").boundingBox()).width >= 1024);
+  assert.ok(
+    await page.evaluate(
+      () => document.documentElement.scrollWidth <= innerWidth,
+    ),
+  );
+  await page.getByRole("button", { name: "Show screenshots" }).click();
+  assert.equal(await page.locator("iframe").count(), 0);
+  await page.setViewportSize({ width: 320, height: 700 });
+  await page.goto(base + "/ar/projects/social");
+  await page.locator(".thumbs button").nth(2).click();
+  assert.match(
+    await page.locator(".frame img").getAttribute("src"),
+    /social-2/,
+  );
+  assert.equal(await page.locator("iframe").count(), 0);
+  assert.ok(
+    await page.evaluate(
+      () => document.documentElement.scrollWidth <= innerWidth,
+    ),
+  );
   for (const p of projects.filter((p) => p.published)) {
     for (const l of ["", "/ar"])
       assert.equal(

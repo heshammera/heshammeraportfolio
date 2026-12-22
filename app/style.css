@@ -229,10 +229,6 @@ article {
   height: 100%;
   object-fit: cover;
   object-position: top;
-  transition: transform 0.55s;
-}
-.cover:hover img {
-  transform: scale(1.035);
 }
 article .row {
   margin: 20px 0 10px;

@@ -158,6 +158,11 @@ export function Grid({
                 data-format={p.slug === "gedo-nahnooh" ? "poster" : undefined}
                 aria-label={p[l].title}
               >
+                {p.images.length > 1 && (
+                  <span className="media-count">
+                    {p.images.length} {t("views", "لقطات")}
+                  </span>
+                )}
                 {p.slug === "gedo-nahnooh" && (
                   <img
                     alt=""
@@ -183,6 +188,16 @@ export function Grid({
                 <a href={url}>{p[l].title}</a>
               </h3>
               <p>{p[l].summary}</p>
+              {p[l].features && (
+                <ul className="tags">
+                  {p[l].features
+                    .split("·")
+                    .slice(0, 3)
+                    .map((v, i) => (
+                      <li key={i}>{v.trim()}</li>
+                    ))}
+                </ul>
+              )}
               <a href={url} className="detail">
                 {t("View case study", "تفاصيل المشروع")}{" "}
                 <span>
@@ -204,11 +219,22 @@ export function Grid({
     </>
   );
 }
+// Only public, reviewed destinations. Never embed login or admin pages.
+const previewSites = new Set([
+  "https://semsema-store-sable.vercel.app",
+  "https://huda-quran-academy.vercel.app",
+  "https://abu-salah.vercel.app",
+  "https://pos.orderlyshops.com",
+]);
 export function Gallery({ p, l }: { p: Project; l: Lang }) {
   const dialog = useRef<HTMLDialogElement>(null),
     t = tx(l);
   const [index, set] = useState(0),
     n = p.images.length;
+  const [interactive, setInteractive] = useState(false);
+  const web = p.status === "live" && p.category === "web";
+  const canPreview = web && previewSites.has(p.url);
+  const device = web && index < 2 ? (index ? "phone" : "browser") : undefined;
   const next = (step: number) => {
     set((i) => (i + step + n) % n);
     dialog.current?.scrollTo(0, 0);
@@ -217,22 +243,90 @@ export function Gallery({ p, l }: { p: Project; l: Lang }) {
   return (
     <div className="gallery">
       <div className="filters">
-        {p.images.map((src, i) => (
-          <button key={i} aria-pressed={index === i} onClick={() => set(i)}>
-            {p.status === "live" && i < 2
-              ? i
-                ? t("Mobile", "الموبايل")
-                : t("Desktop", "الكمبيوتر")
-              : String(i + 1).padStart(2, "0")}
+        {n > 1 &&
+          web &&
+          p.images.map((src, i) => (
+            <button key={src} aria-pressed={index === i} onClick={() => set(i)}>
+              {i === 0
+                ? t("Desktop", "الكمبيوتر")
+                : i === 1
+                  ? t("Mobile", "الموبايل")
+                  : String(i + 1)}
+            </button>
+          ))}
+        {canPreview && (
+          <button
+            aria-pressed={interactive}
+            onClick={() => setInteractive(!interactive)}
+          >
+            {interactive
+              ? t("Show screenshots", "عرض الصور")
+              : t("Live preview", "معاينة حية")}
           </button>
-        ))}
-        <button onClick={() => dialog.current?.showModal()}>
-          {t("Enlarge", "تكبير")} <Arrow />
-        </button>
+        )}
+        {!interactive && (
+          <button onClick={() => dialog.current?.showModal()}>
+            {t("Enlarge", "تكبير")} <Arrow />
+          </button>
+        )}
       </div>
-      <button className="frame" onClick={() => dialog.current?.showModal()}>
-        <img src={p.images[index]} alt={alt} />
-      </button>
+      {interactive && canPreview && (
+        <p role="status">
+          {t(
+            "This is the live website. If it doesn't load, ",
+            "دي نسخة الموقع الفعلية. لو المعاينة ما ظهرتش، ",
+          )}
+          <a href={p.url} target="_blank" rel="noopener noreferrer">
+            {t("open in a new tab", "افتح الموقع في تبويب جديد")} <Arrow />
+          </a>
+        </p>
+      )}
+      {interactive && device === "browser" && (
+        <p className="pan-note">
+          {t(
+            "Scroll sideways inside the preview to explore the desktop layout.",
+            "مرّر أفقيًا داخل المعاينة لاستكشاف عرض الكمبيوتر.",
+          )}
+        </p>
+      )}
+      <div className="stage" data-device={device}>
+        <div className="device-shell">
+          {device && (
+            <div className="device-bar" dir="ltr" aria-hidden="true">
+              {device === "browser" && p.url.replace(/^https?:\/\//, "")}
+            </div>
+          )}
+          {interactive && canPreview ? (
+            <iframe
+              title={p[l].title}
+              sandbox="allow-scripts allow-same-origin"
+              referrerPolicy="no-referrer"
+              src={p.url}
+            />
+          ) : (
+            <button
+              className="frame"
+              onClick={() => dialog.current?.showModal()}
+            >
+              <img src={p.images[index]} alt={alt} />
+            </button>
+          )}
+        </div>
+      </div>
+      {!web && n > 1 && (
+        <div className="thumbs">
+          {p.images.map((src, i) => (
+            <button
+              key={i}
+              aria-label={t("Image ", "صورة ") + (i + 1)}
+              aria-pressed={index === i}
+              onClick={() => set(i)}
+            >
+              <img loading="lazy" src={src} alt="" />
+            </button>
+          ))}
+        </div>
+      )}
       <dialog
         ref={dialog}
         aria-label={alt}
