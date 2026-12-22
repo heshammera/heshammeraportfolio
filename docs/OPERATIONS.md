@@ -41,3 +41,5 @@ TEST_ORIGIN=http://127.0.0.1:3000 DISPOSABLE_DATABASE=yes node tools/database.mj
 الأرشيف محفوظ في archive/original-80956e1. لاستعادة نشر متعطل يفضّل استخدام آخر نشر سليم في Vercel. لاستعادة المصدر أنشئ فرع استعادة من main في نسخة عمل نظيفة، ثم استخدم git restore --source=origin/archive/original-80956e1 --staged --worktree -- . وراجع التغييرات قبل إنشاء التزام جديد. افحص إعدادات استضافة الموقع الثابت قبل نشره. لا تعِد كتابة تاريخ main ولا تغيّر فرع الأرشيف. استعادة ملفات Git لا تستعيد قاعدة البيانات.
 
 [Neon on Vercel](https://neon.com/docs/guides/vercel-managed-integration) · [Pages CMS](https://pagescms.org/docs/reference.md)
+
+المشروع الصحيح هو [heshammeraportfolio ضمن orderlyshops-projects](https://vercel.com/orderlyshops-projects/heshammeraportfolio). افحص حالة النشر على تبويب Deployments وتأكد أن رابط الموقع هو https://heshammeraportfolio.vercel.app. لا تغيّر إعدادات المشاريع المشابهة في فرق أخرى.

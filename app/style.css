@@ -748,3 +748,8 @@ body:has(dialog[open]) {
     font-size: 9px;
   }
 }
+@media print {
+  .print-controls {
+    display: none;
+  }
+}

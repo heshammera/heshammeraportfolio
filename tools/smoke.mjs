@@ -65,7 +65,14 @@ try {
       if (path.startsWith("/"))
         assert.equal((await page.request.get(base + path)).status(), 200, path);
   }
-  for (const path of ["/robots.txt", "/sitemap.xml", "/admin", "/share.jpg"])
+  for (const path of [
+    "/robots.txt",
+    "/sitemap.xml",
+    "/admin",
+    "/share.jpg",
+    "/Hesham-Mera-en.pdf",
+    "/Hesham-Mera-ar.pdf",
+  ])
     assert.equal((await page.request.get(base + path)).status(), 200, path);
   assert.equal(
     (await page.request.get(base + "/projects/does-not-exist")).status(),

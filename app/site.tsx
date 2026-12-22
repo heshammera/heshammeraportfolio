@@ -299,7 +299,18 @@ export async function SitePage({
             <section>
               <div className="row">
                 <h1>Hesham Mera</h1>
-                <Print l={l} />
+                <div className="actions print-controls">
+                  <a
+                    className="detail"
+                    download
+                    href={"/Hesham-Mera-" + l + ".pdf"}
+                    data-event="cv"
+                  >
+                    {t("Download CV · PDF", "تحميل السيرة PDF")}{" "}
+                    <Arrow direction="down" />
+                  </a>
+                  <Print l={l} />
+                </div>
               </div>
               <strong>
                 {t(
