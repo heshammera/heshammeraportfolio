@@ -1,6 +1,7 @@
 import { Specialties } from "./specialties";
 import "./hero.css";
 import "./work.css";
+import "./career.css";
 import { Arrow } from "./arrow";
 import { notFound } from "next/navigation";
 import { visible, cloud } from "./store";
@@ -47,21 +48,23 @@ export async function SitePage({
     </a>
   );
   const years = (
-    <section id="experience">
+    <section id="experience" className={cv ? undefined : "timeline"}>
       <h2>{t("Experience", "الخبرات")}</h2>
       {s.experience.map(([date, name, en, ar]) => (
         <div className="line" key={name}>
           <small dir="ltr">
             {l === "ar" ? date.replace("Present", "الآن") : date}
           </small>
-          <h3>{name}</h3>
+          <h3 dir="auto">
+            {name === "Freelance" && !cv ? t("Freelance", "عمل حر") : name}
+          </h3>
           <p>{t(en, ar)}</p>
         </div>
       ))}
     </section>
   );
   const skills = (
-    <section>
+    <section id="skills" className={cv ? undefined : "expertise"}>
       <h2>{t("Tools & skills", "الأدوات والمهارات")}</h2>
       <div className="cols">
         {s.skills.map(([en, ar, tools, c]) => (
@@ -69,7 +72,17 @@ export async function SitePage({
             <strong>
               {t(en, ar)} <Arrow />
             </strong>
-            <p dir="ltr">{tools}</p>
+            {cv ? (
+              <p dir="ltr">{tools}</p>
+            ) : (
+              <ul>
+                {tools.split(",").map((tool, j) => (
+                  <li dir="auto" key={j}>
+                    {tool.trim()}
+                  </li>
+                ))}
+              </ul>
+            )}
           </a>
         ))}
       </div>
@@ -201,13 +214,43 @@ export async function SitePage({
                 {t("Browse all projects", "تصفح كل المشاريع")} <Arrow />
               </a>
             </section>
-            <section id="about" className="split">
-              <h2>{t("From print to code", "من الطباعة إلى البرمجة")}</h2>
+            <section id="about" className="bio">
               <div>
+                <small>{t("About me", "عنّي")}</small>
+                <h2>{t("From print to code", "من الطباعة إلى البرمجة")}</h2>
                 <p className="lead">{s.about[i]}</p>
-                {resume}
+                <div className="actions">
+                  {resume}
+                  <a className="detail" href="#experience">
+                    {t("Experience", "الخبرات")} <Arrow direction="down" />
+                  </a>
+                  <a className="detail" href="#skills">
+                    {t("Skills", "المهارات")} <Arrow direction="down" />
+                  </a>
+                </div>
+              </div>
+              <div className="samples">
+                {(["print", "ui", "web"] as const).map((category) => {
+                  const sample = projects.find(
+                    (item) => item.category === category,
+                  );
+                  return (
+                    sample && (
+                      <a key={category} href={work + "/" + sample.slug}>
+                        <img src={sample.cover} loading="lazy" alt="" />
+                        <span>
+                          <small>{categories[category][i]}</small>
+                          <strong>{sample[l].title}</strong>
+                        </span>
+                        <Arrow />
+                      </a>
+                    )
+                  );
+                })}
               </div>
             </section>
+            {years}
+            {skills}
             <section id="services">
               <h2>{t("Services", "الخدمات")}</h2>
               <div className="cols">
@@ -219,8 +262,6 @@ export async function SitePage({
                 ))}
               </div>
             </section>
-            {years}
-            {skills}
             <section>
               <h2>{t("How I work", "طريقة العمل")}</h2>
               <div className="cols">

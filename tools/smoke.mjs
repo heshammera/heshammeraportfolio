@@ -126,6 +126,21 @@ try {
     404,
   );
   assert.equal((await page.request.get(base + "/api/admin")).status(), 401);
+  for (const lang of ["", "/ar"]) {
+    await page.goto(base + lang + "/");
+    for (const id of ["experience", "skills"]) {
+      await page.locator('#about a[href="#' + id + '"]').click();
+      await page.waitForURL((url) => url.hash === "#" + id);
+      assert.equal(await page.locator("#" + id).count(), 1);
+    }
+    assert.ok(await page.locator(".timeline .line").count());
+    assert.ok(await page.locator(".expertise li").count());
+    for (const link of await page.locator(".samples a, .expertise a").all()) {
+      const path = await link.getAttribute("href");
+      assert.ok(path.startsWith(lang + "/projects"));
+      assert.equal((await page.request.get(base + path)).status(), 200);
+    }
+  }
   assert.deepEqual(errors, []);
   console.log(
     "Passed responsive layouts, bilingual routes, assets, filters, modal, API guard and SEO routes.",
