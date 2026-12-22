@@ -1,8 +1,4 @@
-import "@fontsource/manrope/latin-400.css";
-import "@fontsource/manrope/latin-700.css";
-import "@fontsource/prata/latin-400.css";
-import "@fontsource/noto-sans-arabic/arabic-400.css";
-import "@fontsource/noto-sans-arabic/arabic-700.css";
+import "@fontsource-variable/cairo/index.css";
 import "./style.css";
 import { headers } from "next/headers";
 export default async function Layout({

@@ -1,7 +1,7 @@
 import { chromium } from "@playwright/test";
 const origin = process.env.TEST_ORIGIN || "http://127.0.0.1:3000";
 const canonical =
-  process.env.SITE_URL || "https://heshammeraportfolio.vercel.app";
+  process.env.SITE_URL || "https://hesham-mera-portfolio.vercel.app";
 const browser = await chromium.launch({
   executablePath: process.env.CHROME_PATH,
 });
@@ -21,7 +21,7 @@ try {
       path: "public/Hesham-Mera-" + lang + ".pdf",
       format: "A4",
       margin: { left: "15mm", right: "15mm", top: "18mm", bottom: "18mm" },
-      scale: 1.13,
+      scale: 1,
     });
   }
 } finally {

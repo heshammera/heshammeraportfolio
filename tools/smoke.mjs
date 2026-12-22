@@ -26,6 +26,21 @@ try {
       const res = await page.goto(base + path);
       assert.equal(res.status(), 200, path);
       await page.evaluate(() => document.fonts.ready);
+      const cairo = await page.evaluate(() => {
+        const family = "Cairo Variable";
+        const loaded = [...document.fonts].some(
+          (face) => face.family.includes(family) && face.status === "loaded",
+        );
+        return (
+          loaded &&
+          [
+            ...document.querySelectorAll(
+              "body,h1,h2,h3,nav a,button,input,textarea,select",
+            ),
+          ].every((el) => getComputedStyle(el).fontFamily.includes(family))
+        );
+      });
+      assert.ok(cairo, "Cairo typography on " + path);
       assert.equal(
         await page.locator("html").getAttribute("dir"),
         path.startsWith("/ar") ? "rtl" : "ltr",

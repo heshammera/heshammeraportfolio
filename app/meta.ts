@@ -1,6 +1,6 @@
 import { root, tx, Lang } from "./model";
 export const base =
-  process.env.SITE_URL || "https://heshammeraportfolio.vercel.app";
+  process.env.SITE_URL || "https://hesham-mera-portfolio.vercel.app";
 export function metadataFor(
   l: Lang,
   path = "",
