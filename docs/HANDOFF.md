@@ -40,3 +40,9 @@
 نجح نشر 476e715 على [فريق Vercel الصحيح](https://vercel.com/orderlyshops-projects/heshammeraportfolio/3brKP9LXuF7m28zDB1f29ZgDqs6u) باسم orderlyshops-projects. تم اختبار / و/ar و/projects و/ar/projects/quraa و/projects/semsema و/admin على الدومين العام بنجاح. ظهرت 36 وصلة في sitemap.xml ورفض /api/admin الطلب غير المصرح بـ401. عند الاختبار كان التحرير السحابي معطلا. لا تستنتج من نجاح النشر تفعيل Neon. متغيرات البيئة تخص مشروع البورتفوليو في هذا الفريق تحديدًا.
 
 أُضيفت لقطات PDF للسيرة باللغتين في المراجعة التالية. بعد تغيير الخبرات أو بيانات الاتصال، أعد إنتاج الملفين بأمر node tools/cv.mjs مع خادم قيد التشغيل. TEST_ORIGIN يحدد الخادم المراد القراءة منه. راجع روابط PDF والمظهر قبل الرفع. زر الطباعة ينتج دومًا نسخة من المحتوى الحالي.
+
+## نسخة Vercel الثانية · 22 ديسمبر 2026
+
+طلب المالك إبقاء النشر الأصلي وربط نفس المستودع بحساب hesham's projects أيضًا. تم إنشاء مشروع hesham-mera-portfolio ضمن heshams-projects-44342904 وربطه مباشرة بمستودع GitHub رقم 1123432185. نجح [النشر الأول على الحساب الثاني](https://vercel.com/heshams-projects-44342904/hesham-mera-portfolio/5cAkqf4rCTkJL9DrGWyEcoxgHAJS) من main عند 107ba1b. تم الحفاظ على ربط orderlyshops-projects وفرع الأرشيف. لم نضف GitHub Actions أو رموز وصول ولم ننقل إعدادات قاعدة البيانات. راجع جدول الفريقين في docs/OPERATIONS.md.
+
+أعيد تشغيل اختبارات المحتوى والأنواع والبناء وChromium محليًا بنجاح. استجاب الدومينان على / و/ar و/projects/semsema و/sitemap.xml بنجاح، مع 36 رابطًا ورفض الطلب غير المصرح به على /api/admin بالحالة 401. الدومين الأصلي هو canonical. يُستخدم التزام تحديث هذين المستندين لاختبار النشر التلقائي بعد الربط. راجع حالتي Vercel في سجل GitHub قبل افتراض نجاح أي نشر لاحق. القرار المفتوح هو إعداد Neon لكل مشروع إن أراد المالك تفعيل الإدارة.

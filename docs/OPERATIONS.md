@@ -43,3 +43,14 @@ TEST_ORIGIN=http://127.0.0.1:3000 DISPOSABLE_DATABASE=yes node tools/database.mj
 [Neon on Vercel](https://neon.com/docs/guides/vercel-managed-integration) · [Pages CMS](https://pagescms.org/docs/reference.md)
 
 المشروع الصحيح هو [heshammeraportfolio ضمن orderlyshops-projects](https://vercel.com/orderlyshops-projects/heshammeraportfolio). افحص حالة النشر على تبويب Deployments وتأكد أن رابط الموقع هو https://heshammeraportfolio.vercel.app. لا تغيّر إعدادات المشاريع المشابهة في فرق أخرى.
+
+## نشر نفس المستودع في فريقين
+
+|الاستخدام|فريق Vercel والمشروع|رابط الإنتاج|
+|---|---|---|
+|الموقع الأصلي|[orderlyshops-projects / heshammeraportfolio](https://vercel.com/orderlyshops-projects/heshammeraportfolio)|https://heshammeraportfolio.vercel.app|
+|النسخة الثانية|[heshams-projects-44342904 / hesham-mera-portfolio](https://vercel.com/heshams-projects-44342904/hesham-mera-portfolio)|https://hesham-mera-portfolio.vercel.app|
+
+كلا المشروعين يستخدم مستودع heshammera/heshammeraportfolio وفرع main عبر تكامل GitHub المباشر. لا تنقل المشروع الأصلي ولا تفصل Git ولا تنقل دومينه. مع كل تغيير افحص رابطَي فحص Vercel للالتزام في GitHub وتأكد من نجاحهما، ثم اختبر الدومينين. فشل أحد النشرين لا يستدعي إلغاء المشروع الآخر. إذا لزم التراجع في موقع واحد استخدم سجل نشر ذلك المشروع فقط، لأن التراجع عن التزام على main يؤثر على الموقعين.
+
+الذي يتزامن هو ملفات المستودع. متغيرات البيئة وكلمات المرور وقواعد البيانات وطلبات العملاء مستقلة. لا تنسخ أسرارًا من فريق لآخر. لا تضبط DATABASE_URL على قاعدة مشتركة دون طلب صريح، لأن حفظ المحتوى سيؤثر وقتها على الموقعين. بدون قاعدة مخصصة تُقرأ ملفات المستودع. تُبقي النسخة الثانية روابط canonical وخرائط الموقع وملفات السيرة على الدومين الأصلي بقصد إبقائه مرجع البحث. لا تغيّر SITE_URL إلا عند اختيار هوية مستقلة للنسخة الثانية.
