@@ -685,3 +685,19 @@ nav .language {
     animation-duration: 160ms;
   }
 }
+.brief-fields { display: contents; }
+#contact form input, #contact form textarea, #contact form select {
+  scroll-margin-top: 105px;
+}
+#contact form output:not(:empty) {
+  padding: 14px;
+  border-inline-start: 3px solid var(--gold);
+  background: #171511;
+  color: var(--gold);
+  font-weight: 700;
+}
+@media (max-width: 950px) {
+  #contact form output:not(:empty), #contact form small {
+    margin-right: 50px;
+  }
+}

@@ -15,6 +15,11 @@ const get = async () => {
 };
 const data = await get();
 assert.equal(data.cloud, true);
+assert.equal(
+  data.telegram,
+  false,
+  "Disable Telegram on the disposable server before testing",
+);
 const record = JSON.stringify(data);
 assert.equal((await api("PUT", record)).status, 200);
 assert.equal((await api("PUT", record)).status, 409);
@@ -35,8 +40,30 @@ const response = await fetch(base + "/api/brief", {
   body: JSON.stringify(brief),
 });
 assert.equal(response.status, 201);
+const duplicate = await fetch(base + "/api/brief", {
+  method: "POST",
+  headers: { "Sec-Fetch-Site": "same-origin" },
+  body: JSON.stringify(brief),
+});
+assert.equal(duplicate.status, 200);
+assert.deepEqual(await duplicate.json(), await response.json());
 const request = (await get()).requests.find(
   (r) => r.brief.brief === brief.brief,
+);
+assert.equal(request.status, "new");
+assert.equal(
+  (
+    await fetch(base + "/api/admin?inbox", {
+      method: "PATCH",
+      headers,
+      body: JSON.stringify({ id: request.id, status: "progress" }),
+    })
+  ).status,
+  204,
+);
+assert.equal(
+  (await get()).requests.find((r) => r.id === request.id).status,
+  "progress",
 );
 assert.equal(
   (await api("DELETE", JSON.stringify({ id: request.id }))).status,

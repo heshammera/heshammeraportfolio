@@ -13,7 +13,18 @@ type Payload = {
   assets: { path: string }[];
   daily: Day[];
   counts: { path: string; event: string; amount: string }[];
-  requests: { id: string; created: string; brief: Record<string, string> }[];
+  telegram: boolean;
+  requests: {
+    status: string;
+    id: string;
+    created: string;
+    brief: Record<string, string>;
+  }[];
+};
+const stages: Record<string, string> = {
+  new: "جديد",
+  progress: "قيد المتابعة",
+  done: "مكتمل",
 };
 const labels: Record<string, string> = {
   years: "سنوات الخبرة",
@@ -96,6 +107,9 @@ const fresh: Project = {
 };
 export default function Editor() {
   const key = useRef("");
+  const [term, search] = useState(""),
+    [stage, filterStage] = useState("");
+
   const [view, display] = useState<React.ReactNode>(null),
     [lang, language] = useState("ar"),
     [route, choose] = useState("");
@@ -258,6 +272,14 @@ export default function Editor() {
     .filter((x) => x.event === "visit" && items.some((p) => p.slug === x.path))
     .sort((a, b) => Number(b.amount) - Number(a.amount))
     .slice(0, 10);
+  const inbox = payload.requests.filter(
+    (r) =>
+      (!stage || r.status === stage) &&
+      [r.id.slice(0, 8), ...Object.values(r.brief)]
+        .join(" ")
+        .toLowerCase()
+        .includes(term.trim().toLowerCase()),
+  );
   return (
     <>
       <div className="row">
@@ -270,6 +292,8 @@ export default function Editor() {
           onClick={() => {
             if (dirty && !confirm("تجاهل التعديلات غير المحفوظة؟")) return;
             key.current = "";
+            search("");
+            filterStage("");
             choose("");
             display(null);
             load(undefined);
@@ -371,15 +395,136 @@ export default function Editor() {
         {tab === 3 && (
           <>
             <h2>آخر ١٠٠ رسالة</h2>
-            {!payload.requests.length && <p>لا توجد رسائل حاليًا.</p>}
-            {payload.requests.map((a) => (
+            {payload.cloud && (
+              <div className="tile">
+                <p>
+                  {payload.telegram
+                    ? "إعدادات تيليجرام موجودة. اختبر وصول الإشعار."
+                    : "إشعارات تيليجرام غير مفعّلة. أضف TELEGRAM_BOT_TOKEN و TELEGRAM_CHAT_ID في Vercel ثم أعد النشر."}
+                </p>
+                {payload.telegram && (
+                  <button
+                    onClick={() =>
+                      run(async () => {
+                        const res = await api(
+                          "PATCH",
+                          JSON.stringify({ test: true }),
+                          "?telegram",
+                        );
+                        if (res.ok)
+                          say("قبل تيليجرام إشعار الاختبار. راجع المحادثة.");
+                      })
+                    }
+                  >
+                    إرسال إشعار اختبار
+                  </button>
+                )}
+                <button
+                  onClick={() =>
+                    run(async () => {
+                      const { requests, telegram } = await (
+                        await api("GET")
+                      ).json();
+                      load({ ...payload, requests, telegram });
+                    })
+                  }
+                >
+                  تحديث الرسائل
+                </button>
+              </div>
+            )}
+            <div className="row">
+              <label>
+                بحث برقم الطلب أو بياناته
+                <input
+                  type="search"
+                  value={term}
+                  onChange={(e) => search(e.target.value)}
+                />
+              </label>
+              <label>
+                تصفية بالحالة
+                <select
+                  value={stage}
+                  onChange={(e) => filterStage(e.target.value)}
+                >
+                  <option value="">كل الحالات</option>
+                  {Object.entries(stages).map(([k, v]) => (
+                    <option key={k} value={k}>
+                      {v}
+                    </option>
+                  ))}
+                </select>
+              </label>
+            </div>
+            <p role="status">
+              {inbox.length} من {payload.requests.length} · جديد{" "}
+              {payload.requests.filter((x) => x.status === "new").length}
+            </p>
+            {!inbox.length && <p>لا توجد رسائل مطابقة.</p>}
+            {inbox.map((a) => (
               <section key={a.id}>
-                {new Date(a.created).toLocaleString()}
+                <strong>
+                  طلب <bdi>{a.id.slice(0, 8).toUpperCase()}</bdi> ·{" "}
+                  {new Date(a.created).toLocaleString("ar-EG", {
+                    timeZone: "Africa/Cairo",
+                  })}
+                </strong>
+                <label>
+                  حالة الطلب
+                  <select
+                    value={a.status}
+                    onChange={(e) => {
+                      const status = e.target.value;
+                      run(async () => {
+                        await api(
+                          "PATCH",
+                          JSON.stringify({ id: a.id, status }),
+                          "?inbox",
+                        );
+                        load({
+                          ...payload,
+                          requests: payload.requests.map((v) =>
+                            v === a ? { ...a, status } : v,
+                          ),
+                        });
+                        say("تم تحديث حالة الطلب.");
+                      });
+                    }}
+                  >
+                    {Object.entries(stages).map(([k, v]) => (
+                      <option key={k} value={k}>
+                        {v}
+                      </option>
+                    ))}
+                  </select>
+                </label>
                 {Object.entries(a.brief).map(([k, v]) => (
                   <p key={k}>
-                    {labels[k] || k} · {v}
+                    {labels[k] || k} ·{" "}
+                    <bdi
+                      style={{
+                        whiteSpace: "pre-wrap",
+                        overflowWrap: "anywhere",
+                      }}
+                    >
+                      {v || "—"}
+                    </bdi>
                   </p>
                 ))}
+                <a
+                  className="primary"
+                  href={
+                    "mailto:" +
+                    encodeURIComponent(a.brief.email).replace("%40", "@") +
+                    "?subject=" +
+                    encodeURIComponent(
+                      "طلب مشروع " + a.id.slice(0, 8).toUpperCase(),
+                    )
+                  }
+                >
+                  رد بالبريد
+                </a>{" "}
                 <button
                   onClick={() =>
                     confirm("حذف هذه الرسالة؟") &&

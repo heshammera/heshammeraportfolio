@@ -29,6 +29,11 @@ export async function db() {
     await sql`CREATE TABLE IF NOT EXISTS hm_resumes(id uuid PRIMARY KEY,ext text NOT NULL,bytes bytea NOT NULL)`;
     await sql`CREATE TABLE IF NOT EXISTS hm_images(id uuid PRIMARY KEY,bytes bytea NOT NULL)`;
     await sql`CREATE TABLE IF NOT EXISTS hm_requests(id uuid PRIMARY KEY,created timestamptz DEFAULT now(),brief jsonb NOT NULL)`;
+    const [column] =
+      await sql`select 1 from pg_attribute where attrelid='hm_requests'::regclass and attname='status' and not attisdropped`;
+    if (!column)
+      await sql`ALTER TABLE hm_requests ADD COLUMN IF NOT EXISTS status text NOT NULL DEFAULT 'new'`;
+    await sql`CREATE INDEX IF NOT EXISTS hm_requests_created_idx ON hm_requests(created DESC)`;
   })().catch((e) => {
     ready = undefined;
     throw e;

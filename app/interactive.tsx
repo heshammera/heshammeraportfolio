@@ -484,10 +484,15 @@ export function Contact({
   const t = tx(l),
     i = l === "ar" ? 1 : 0;
   const [message, setMessage] = useState("");
+  const [sending, setSending] = useState(false);
   return (
     <form
+      method="post"
+      onInput={() => setMessage("")}
+      aria-busy={sending}
       onSubmit={async (e) => {
         e.preventDefault();
+        if (sending) return;
         const form = e.currentTarget;
         const data = new FormData(form);
         if (
@@ -498,21 +503,38 @@ export function Contact({
             return setMessage(
               t("Enter an email for a reply.", "أدخل بريدك لتلقي الرد."),
             );
-          setMessage("…");
+          setSending(true);
+          setMessage(t("Sending…", "جاري الإرسال…"));
           const res = await fetch("/api/brief", {
             method: "POST",
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify(Object.fromEntries(data)),
           }).catch(() => null);
-          setMessage(
-            res?.ok
-              ? t("Request received.", "تم استلام طلبك.")
-              : t(
-                  "Unable to send. Please use WhatsApp.",
-                  "تعذر الإرسال. استخدم واتساب.",
-                ),
-          );
-          if (res?.ok) form.reset();
+          const receipt = res?.ok ? await res.json().catch(() => null) : null;
+          setSending(false);
+          if (receipt?.reference) {
+            form.reset();
+            setMessage(
+              t("Request received. Reference ", "استلمت طلبك برقم ") +
+                receipt.reference,
+            );
+          } else
+            setMessage(
+              res?.status === 429
+                ? t(
+                    "The inbox is busy. Try later or use WhatsApp.",
+                    "صندوق الطلبات مشغول. حاول لاحقًا أو استخدم واتساب.",
+                  )
+                : res?.status === 400
+                  ? t(
+                      "Check your details and email.",
+                      "راجع بياناتك والبريد الإلكتروني.",
+                    )
+                  : t(
+                      "Could not confirm delivery. Keep your text and try again.",
+                      "تعذر تأكيد الاستلام. احتفظ بالنص وحاول مرة أخرى.",
+                    ),
+            );
           return;
         }
         const msg = Array.from(data.entries())
@@ -531,50 +553,56 @@ export function Contact({
         );
       }}
     >
-      {[
-        [t("Name", "الاسم"), "text"],
-        [t("Email", "البريد الإلكتروني"), "email"],
-        [t("Phone", "الهاتف"), "tel"],
-        [t("Budget", "الميزانية"), "text"],
-      ].map(([k, v], j) => (
-        <label key={k}>
-          {k}
-          <input
-            name={["name", "email", "phone", "budget"][j]}
-            type={v}
-            required={j === 0}
-            maxLength={100}
-          />
+      <fieldset disabled={sending} className="brief-fields">
+        {[
+          [t("Name", "الاسم"), "text"],
+          [t("Email", "البريد الإلكتروني"), "email"],
+          [t("Phone", "الهاتف"), "tel"],
+          [t("Budget", "الميزانية"), "text"],
+        ].map(([k, v], j) => (
+          <label key={k}>
+            {k}
+            <input
+              name={["name", "email", "phone", "budget"][j]}
+              type={v}
+              required={j === 0}
+              maxLength={100}
+            />
+          </label>
+        ))}
+        <label className="wide">
+          {t("Service", "الخدمة")}
+          <select name="service">
+            {s.services.map((a) => (
+              <option key={a[0]}>{a[i]}</option>
+            ))}
+          </select>
         </label>
-      ))}
-      <label className="wide">
-        {t("Service", "الخدمة")}
-        <select name="service">
-          {s.services.map((a) => (
-            <option key={a[0]}>{a[i]}</option>
-          ))}
-        </select>
-      </label>
-      <label className="wide">
-        {t("Project brief", "وصف المشروع")}
-        <textarea name="brief" maxLength={900} required rows={3} />
-      </label>
-      <button className="primary wide">
-        {t("Review in WhatsApp", "مراجعة الرسالة في واتساب")} <Arrow />
-      </button>
+        <label className="wide">
+          {t("Project brief", "وصف المشروع")}
+          <textarea name="brief" maxLength={900} required rows={3} />
+        </label>
+        <button className="primary wide">
+          {t("Review in WhatsApp", "مراجعة الرسالة في واتساب")} <Arrow />
+        </button>
+        {cloud && (
+          <>
+            <button className="wide" value="inbox">
+              {t("Send to portfolio inbox", "إرسال إلى بريد الموقع")}
+            </button>
+            <small className="wide">
+              {t(
+                "Email is required for the inbox. Your details are saved for a reply.",
+                "البريد الإلكتروني مطلوب للإرسال للموقع. تُحفظ بياناتك للرد على طلبك.",
+              )}
+            </small>
+          </>
+        )}
+      </fieldset>
       {cloud && (
-        <>
-          <button className="wide" value="inbox">
-            {t("Send to portfolio inbox", "إرسال إلى بريد الموقع")}
-          </button>
-          <small className="wide">
-            {t(
-              "Sending to the inbox stores these details for a reply.",
-              "عند الإرسال للموقع تُحفظ البيانات للرد على طلبك.",
-            )}
-          </small>
-          <output className="wide">{message}</output>
-        </>
+        <output aria-live="polite" className="wide">
+          {message}
+        </output>
       )}
     </form>
   );

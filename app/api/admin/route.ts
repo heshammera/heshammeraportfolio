@@ -1,3 +1,4 @@
+import { notify, telegramReady } from "../../alerts";
 import { db, read, save, cloud } from "../../store";
 import { schema, siteSchema } from "../../model";
 import { randomUUID } from "node:crypto";
@@ -10,6 +11,21 @@ export async function PATCH(request: Request) {
   const auth = await allowed(request);
   if (!auth || !cloud) return fail(401);
   const input = await request.json().catch(() => null);
+  const mode = new URL(request.url).searchParams;
+  if (mode.has("telegram")) {
+    if (input?.test !== true || !telegramReady()) return fail(422);
+    return fail((await notify()) ? 204 : 502);
+  }
+  if (mode.has("inbox")) {
+    const data = z
+      .object({ id: z.uuid(), status: z.enum(["new", "progress", "done"]) })
+      .safeParse(input);
+    if (!data.success) return fail(422);
+    const sql = await db();
+    const rows =
+      await sql`update hm_requests set status=${data.data.status} where id=${data.data.id} returning id`;
+    return fail(rows.length ? 204 : 404);
+  }
   if (
     typeof input?.next !== "string" ||
     !/^[!-~]{24,128}$/.test(input.next) ||
@@ -68,6 +84,7 @@ export async function GET(request: Request) {
       assets,
       history,
       proposals,
+      telegram: cloud && telegramReady(),
     },
     { headers: { "Cache-Control": "no-store" } },
   );
