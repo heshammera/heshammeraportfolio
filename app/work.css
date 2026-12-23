@@ -561,3 +561,38 @@ section.case {
     font-size: 16px;
   }
 }
+
+.frame img[width] {
+  height: auto;
+}
+@media (max-width: 760px) {
+  .categories button,
+  .card-actions a,
+  .gallery .filters button,
+  .gallery dialog button {
+    min-height: 44px;
+  }
+  .gallery dialog .row {
+    flex-wrap: wrap;
+    justify-content: center;
+    z-index: 1;
+  }
+  .gallery dialog button {
+    padding: 8px 12px;
+  }
+  .gallery .thumbs {
+    gap: 8px;
+  }
+  .gallery dialog img {
+    touch-action: pan-x pan-y pinch-zoom;
+  }
+}
+@media screen and (max-width: 760px) {
+  .portfolio:has(.gallery) {
+    position: relative;
+  }
+  .portfolio:has(.gallery) > .wa {
+    position: absolute;
+    bottom: 22px;
+  }
+}

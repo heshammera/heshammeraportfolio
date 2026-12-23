@@ -23,7 +23,39 @@ function normalize(s: string) {
     .replace(/\s+/g, " ")
     .trim();
 }
-export function matches(p: Project, { category, q }: Filters) {
+export function card({
+  category,
+  slug,
+  url,
+  status,
+  stack,
+  cover,
+  images,
+  en,
+  ar,
+}: Project) {
+  const brief = ({ title, summary, features }: Project["en"]) => ({
+    title,
+    summary,
+    features,
+  });
+  return {
+    category,
+    slug,
+    url,
+    status,
+    stack,
+    cover,
+    count: images.length,
+    en: brief(en),
+    ar: brief(ar),
+  };
+}
+export type Card = ReturnType<typeof card>;
+export function matches(
+  p: Pick<Card, "category" | "stack" | "ar" | "en">,
+  { category, q }: Filters,
+) {
   if (category && category !== p.category) return false;
   const term = normalize(q);
   return (

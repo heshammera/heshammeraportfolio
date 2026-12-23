@@ -34,3 +34,15 @@ test("Archive URLs round trip without including unrelated parameters", () => {
     { category: "web", q: "test" },
   );
 });
+import { card } from "../app/archive.ts";
+test("Cards preserve search without serializing gallery and case study text", () => {
+  for (const item of live) {
+    const preview = card(item);
+    assert.equal(preview.count, item.images.length);
+    assert.equal("images" in preview, false);
+    for (const l of ["ar", "en"]) {
+      assert.equal("challenge" in preview[l], false);
+      assert(matches(preview, { category: item.category, q: item[l].title }));
+    }
+  }
+});

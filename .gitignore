@@ -7,3 +7,4 @@ next-env.d.ts
 public/generated/
 .local/
 test-results/
+app/variants.json

@@ -1,5 +1,6 @@
 "use client";
 import { Arrow } from "./arrow";
+import { cardImage, previewImage } from "./variants";
 import {
   createContext,
   useContext,
@@ -9,7 +10,7 @@ import {
   type ReactNode,
 } from "react";
 import { categories, Lang, Project, root, Site, tx } from "./model";
-import { suffix, matches, type Filters } from "./archive";
+import { suffix, matches, type Filters, type Card } from "./archive";
 const Archive = createContext<{
   filters: Filters;
   change: (value: Filters) => void;
@@ -58,7 +59,7 @@ export function Header({
   contactUrl: string;
 }) {
   const t = tx(lang),
-    home = root(lang) + "/";
+    home = root(lang) || "/";
   const [open, toggle] = useState(false);
   const { filters } = useContext(Archive),
     query = suffix(filters);
@@ -109,7 +110,7 @@ export function Header({
           onClick={() => toggle(false)}
         >
           <a
-            href={home + "projects" + query}
+            href={root(lang) + "/projects" + query}
             aria-current={path === "/projects" ? "page" : undefined}
           >
             {t("Work", "الأعمال")}
@@ -125,7 +126,7 @@ export function Header({
           )}
         </div>
         <a
-          href={(lang === "en" ? "/ar" : "") + (path || "/") + query}
+          href={((lang === "en" ? "/ar" : "") + path || "/") + query}
           className="language"
         >
           {t("عربي", "EN")}
@@ -137,7 +138,13 @@ export function Header({
     </header>
   );
 }
-export function Live({ p, l }: { p: Project; l: Lang }) {
+export function Live({
+  p,
+  l,
+}: {
+  p: Pick<Project, "slug" | "url" | "status">;
+  l: Lang;
+}) {
   return p.url && p.status === "live" ? (
     <a
       data-event="live"
@@ -156,7 +163,7 @@ export function Grid({
   l,
   filter = false,
 }: {
-  projects: Project[];
+  projects: Card[];
   l: Lang;
   filter?: boolean;
 }) {
@@ -236,7 +243,7 @@ export function Grid({
                 data-format={p.slug === "gedo-nahnooh" ? "poster" : undefined}
                 aria-label={p[l].title}
               >
-                {p.images.length > 1 && (
+                {p.count > 1 && (
                   <span className="media-count">
                     <svg
                       width="15"
@@ -250,11 +257,11 @@ export function Grid({
                       <rect x="5" y="3" width="12" height="12" rx="2" />
                       <path d="M2 6v10q0 2 2 2h10M6 12l4-4 3 3 2-2 2 2" />
                     </svg>
-                    {l === "ar" && p.images.length === 2
+                    {l === "ar" && p.count === 2
                       ? "صورتان"
-                      : p.images.length +
+                      : p.count +
                         " " +
-                        t("images", p.images.length > 10 ? "صورة" : "صور")}
+                        t("images", p.count > 10 ? "صورة" : "صور")}
                   </span>
                 )}
                 {p.slug === "gedo-nahnooh" && (
@@ -263,13 +270,13 @@ export function Grid({
                     aria-hidden="true"
                     className="backdrop"
                     loading="lazy"
-                    src={p.cover}
+                    src={cardImage(p.cover)}
                   />
                 )}
                 <img
                   loading={filter && i < 2 ? "eager" : "lazy"}
                   decoding="async"
-                  src={p.cover}
+                  src={cardImage(p.cover)}
                   alt={p[l].title}
                 />
               </a>
@@ -333,6 +340,12 @@ export function Gallery({ p, l }: { p: Project; l: Lang }) {
     t = tx(l);
   const [index, set] = useState(0),
     n = p.images.length;
+  const swipe = useRef<{ x: number; y: number } | null>(null);
+  const [enlarged, zoom] = useState(false);
+  function enlarge() {
+    zoom(true);
+    dialog.current?.showModal();
+  }
   const [interactive, setInteractive] = useState(false);
   const web = p.status === "live" && p.category === "web";
   const canPreview = web && previewSites.has(p.url);
@@ -367,7 +380,7 @@ export function Gallery({ p, l }: { p: Project; l: Lang }) {
           </button>
         )}
         {!interactive && (
-          <button onClick={() => dialog.current?.showModal()}>
+          <button onClick={enlarge}>
             {t("Enlarge", "تكبير")} <Arrow />
           </button>
         )}
@@ -406,11 +419,13 @@ export function Gallery({ p, l }: { p: Project; l: Lang }) {
               src={p.url}
             />
           ) : (
-            <button
-              className="frame"
-              onClick={() => dialog.current?.showModal()}
-            >
-              <img key={p.images[index]} src={p.images[index]} alt={alt} />
+            <button className="frame" onClick={enlarge}>
+              <img
+                key={p.images[index]}
+                {...previewImage(p.images[index])}
+                decoding="async"
+                alt={alt}
+              />
             </button>
           )}
         </div>
@@ -445,6 +460,33 @@ export function Gallery({ p, l }: { p: Project; l: Lang }) {
       )}
       <dialog
         ref={dialog}
+        onClose={() => zoom(false)}
+        onTouchStart={(e) => {
+          const point = e.touches[0];
+          swipe.current =
+            n > 1 &&
+            e.touches.length === 1 &&
+            e.target instanceof HTMLImageElement
+              ? { x: point.clientX, y: point.clientY }
+              : null;
+        }}
+        onTouchCancel={() => {
+          swipe.current = null;
+        }}
+        onTouchEnd={(e) => {
+          const start = swipe.current;
+          swipe.current = null;
+          if (
+            !start ||
+            e.touches.length ||
+            (window.visualViewport?.scale ?? 1) > 1
+          )
+            return;
+          const dx = e.changedTouches[0].clientX - start.x,
+            dy = e.changedTouches[0].clientY - start.y;
+          if (Math.abs(dx) > 55 && Math.abs(dx) > 2 * Math.abs(dy))
+            next((dx < 0 ? 1 : -1) * (l === "ar" ? -1 : 1));
+        }}
         aria-label={alt}
         onKeyDown={(e) => {
           if (e.key === "ArrowLeft") next(-1);
@@ -460,14 +502,16 @@ export function Gallery({ p, l }: { p: Project; l: Lang }) {
               <button onClick={() => next(-1)}>
                 {t("Previous", "السابق")}
               </button>
-              <span aria-live="polite">
+              <span dir="ltr" aria-live="polite">
                 {index + 1} / {n}
               </span>
               <button onClick={() => next(1)}>{t("Next", "التالي")}</button>
             </>
           )}
         </div>
-        <img key={p.images[index]} src={p.images[index]} alt={alt} />
+        {enlarged && (
+          <img key={p.images[index]} src={p.images[index]} alt={alt} />
+        )}
       </dialog>
     </div>
   );
@@ -479,7 +523,7 @@ export function Contact({
 }: {
   cloud: boolean;
   l: Lang;
-  s: Site["profile"];
+  s: Pick<Site["profile"], "phone" | "services">;
 }) {
   const t = tx(l),
     i = l === "ar" ? 1 : 0;

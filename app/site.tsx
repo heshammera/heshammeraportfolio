@@ -1,4 +1,5 @@
-import { matches, readFilters, suffix, type Search } from "./archive";
+import { cardImage } from "./variants";
+import { card, matches, readFilters, suffix, type Search } from "./archive";
 import { Fragment, type CSSProperties } from "react";
 import { accents, defaults, copy, type Section } from "./model";
 import type { Site } from "./model";
@@ -43,7 +44,7 @@ export async function SitePage({
     hidden = config.hidden;
   const contactUrl = hidden.includes("contact")
     ? "mailto:" + s.email
-    : r + "/#contact";
+    : (r || "/") + "#contact";
   const cvDownload = s.cvPath || defaultCV;
   const work = r + "/projects",
     cv = path === "/cv",
@@ -63,9 +64,7 @@ export async function SitePage({
     : [];
   const next = [...projects.slice(index + 1), ...projects.slice(0, index)].find(
     (x) =>
-      x.published &&
-      !related.includes(x) &&
-      (!query || matches(x, filters)),
+      x.published && !related.includes(x) && (!query || matches(x, filters)),
   );
   if (path && !cv && !list && !p) notFound();
   const contact = (
@@ -269,7 +268,10 @@ export async function SitePage({
                   <Arrow />
                 </a>
               </div>
-              <Grid projects={projects.filter((p) => p.featured)} l={l} />
+              <Grid
+                projects={projects.filter((p) => p.featured).map(card)}
+                l={l}
+              />
               <a className="outline" href={work}>
                 {t("Browse all projects", "تصفح كل المشاريع")} <Arrow />
               </a>
@@ -288,7 +290,7 @@ export async function SitePage({
               {systems.slice(0, 4).map((item) => (
                 <a key={item.slug} href={work + "/" + item.slug}>
                   <img
-                    src={item.cover}
+                    src={cardImage(item.cover)}
                     loading="lazy"
                     decoding="async"
                     alt=""
@@ -337,7 +339,11 @@ export async function SitePage({
                   return (
                     sample && (
                       <a key={category} href={work + "/" + sample.slug}>
-                        <img src={sample.cover} loading="lazy" alt="" />
+                        <img
+                          src={cardImage(sample.cover)}
+                          loading="lazy"
+                          alt=""
+                        />
                         <span>
                           <small>{categories[category][i]}</small>
                           <strong>{sample[l].title}</strong>
@@ -475,7 +481,11 @@ export async function SitePage({
                   ))}
                 </div>
               </div>
-              <Contact cloud={cloud && !draft} l={l} s={s} />
+              <Contact
+                cloud={cloud && !draft}
+                l={l}
+                s={{ phone: s.phone, services: s.services }}
+              />
             </section>
           </>
         ),
@@ -496,6 +506,50 @@ export async function SitePage({
       <ArchiveState initial={filters}>
         <Header lang={l} path={path} hidden={hidden} contactUrl={contactUrl} />
         {!draft && <Events page={p?.slug || path.slice(1) || "home"} />}
+        {p && !draft && (
+          <script
+            type="application/ld+json"
+            dangerouslySetInnerHTML={{
+              __html: JSON.stringify({
+                "@context": "https://schema.org",
+                "@graph": [
+                  {
+                    "@type": "CreativeWork",
+                    name: p[l].title,
+                    description: p[l].summary,
+                    inLanguage: l,
+                    url: base + r + path,
+                    image: new URL(p.cover, base).href,
+                    genre: categories[p.category][i],
+                  },
+                  {
+                    "@type": "BreadcrumbList",
+                    itemListElement: [
+                      {
+                        "@type": "ListItem",
+                        position: 1,
+                        name: t("Home", "الرئيسية"),
+                        item: base + (r || "/"),
+                      },
+                      {
+                        "@type": "ListItem",
+                        position: 2,
+                        name: t("Projects", "الأعمال"),
+                        item: base + work,
+                      },
+                      {
+                        "@type": "ListItem",
+                        position: 3,
+                        name: p[l].title,
+                        item: base + r + path,
+                      },
+                    ],
+                  },
+                ],
+              }).replace(/</g, "\\u003c"),
+            }}
+          />
+        )}
         <main id="main" className={"wrap " + (cv ? "cv" : "")}>
           {!path && (
             <>
@@ -530,7 +584,7 @@ export async function SitePage({
           {list && (
             <section className="archive">
               <h1>{t("Project archive", "معرض الأعمال")}</h1>
-              <Grid projects={projects} l={l} filter />
+              <Grid projects={projects.map(card)} l={l} filter />
             </section>
           )}
           {cv && (
@@ -715,7 +769,11 @@ export async function SitePage({
                   <div className="related-links">
                     {related.map((item) => (
                       <a key={item.slug} href={work + "/" + item.slug + query}>
-                        <img src={item.cover} alt="" loading="lazy" />
+                        <img
+                          src={cardImage(item.cover)}
+                          alt=""
+                          loading="lazy"
+                        />
                         <span>{item[l].title}</span>
                         <Arrow />
                       </a>
