@@ -1,4 +1,4 @@
-import { notify, telegramReady } from "../../alerts";
+import { sendAlert, telegramReady } from "../../alerts";
 import { db, read, save, cloud } from "../../store";
 import { schema, siteSchema } from "../../model";
 import { randomUUID } from "node:crypto";
@@ -14,7 +14,7 @@ export async function PATCH(request: Request) {
   const mode = new URL(request.url).searchParams;
   if (mode.has("telegram")) {
     if (input?.test !== true || !telegramReady()) return fail(422);
-    return fail((await notify()) ? 204 : 502);
+    return fail(await sendAlert());
   }
   if (mode.has("inbox")) {
     const data = z

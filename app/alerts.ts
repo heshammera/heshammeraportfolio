@@ -5,7 +5,10 @@ export function telegramReady() {
   );
 }
 export async function notify(id?: string, send = fetch) {
-  if (!telegramReady()) return false;
+  return (await sendAlert(id, send)) === 204;
+}
+export async function sendAlert(id?: string, send = fetch) {
+  if (!telegramReady()) return 422;
   const text =
     (id
       ? "طلب مشروع جديد · " + id.slice(0, 8).toUpperCase()
@@ -19,7 +22,7 @@ export async function notify(id?: string, send = fetch) {
       {
         method: "POST",
         redirect: "error",
-        signal: AbortSignal.timeout(3500),
+        signal: AbortSignal.timeout(id ? 3500 : 8500),
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           chat_id: process.env.TELEGRAM_CHAT_ID!.trim(),
@@ -28,8 +31,17 @@ export async function notify(id?: string, send = fetch) {
         }),
       },
     );
-    return res.ok && (await res.json()).ok === true;
+    if (res.ok) return (await res.json()).ok === true ? 204 : 502;
+    if (res.status === 401 || res.status === 404) return 424;
+    if (res.status === 403) return 403;
+    if (res.status === 429) return 429;
+    if (res.status === 400) {
+      const error = await res.json().catch(() => null);
+      if (error?.description === "Bad Request: chat not found") return 404;
+      return 400;
+    }
+    return 502;
   } catch {
-    return false;
+    return 504;
   }
 }
