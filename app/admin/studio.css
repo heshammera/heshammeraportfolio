@@ -1,0 +1,165 @@
+.admin {
+  max-width: 1120px;
+  padding-bottom: 100px;
+}
+.admin h1 {
+  font-size: clamp(32px, 5vw, 58px);
+}
+.admin h2 {
+  font-size: 28px;
+  margin: 24px 0 12px;
+}
+.admin h3 {
+  font-size: 21px;
+  margin: 18px 0;
+}
+.admin .fields,
+.metrics {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+  gap: 16px;
+  margin: 16px 0;
+}
+.admin .tile,
+.metrics div,
+.admin .login {
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 18px;
+  background: #121212;
+  overflow-wrap: anywhere;
+}
+.admin .login {
+  max-width: 460px;
+  grid-template-columns: 1fr;
+}
+.admin .login output {
+  position: static;
+}
+.admin .login output:empty {
+  display: none;
+}
+.admin .tile {
+  margin: 12px 0;
+}
+.admin .tile img {
+  display: block;
+  max-height: 108px;
+  max-width: 100%;
+  margin-bottom: 12px;
+}
+.metrics strong {
+  display: block;
+  color: var(--gold);
+  font-size: 32px;
+}
+.admin .tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding-block: 14px;
+  border-bottom: 1px solid var(--line);
+}
+.admin button {
+  padding: 10px 16px;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+.admin button:disabled {
+  opacity: 0.52;
+  cursor: default;
+}
+.admin label,
+.admin form > div {
+  min-width: 0;
+}
+.admin textarea {
+  direction: initial;
+  text-align: start;
+}
+.admin textarea[dir="rtl"],
+.admin [dir="rtl"] textarea:not([dir]) {
+  direction: rtl;
+}
+.admin [dir="ltr"] textarea {
+  direction: ltr;
+}
+.admin .actions-bar {
+  border-radius: 16px;
+  border: 1px solid var(--line);
+  max-height: 32vh;
+  overflow: auto;
+  margin-top: 20px;
+  z-index: 2;
+  overflow-wrap: anywhere;
+}
+.admin .rank {
+  display: grid;
+  gap: 10px;
+  grid-template-columns: minmax(0, 1fr) auto;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--line);
+}
+.admin .rank meter {
+  width: 100%;
+  grid-column: 1/-1;
+  accent-color: var(--gold);
+}
+.admin .thumb {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  max-width: 100%;
+  margin: 6px;
+  padding: 4px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+}
+.admin .thumb img {
+  max-width: 95px;
+  max-height: 76px;
+}
+.admin .thumb button {
+  padding: 7px;
+}
+.admin .thumb[draggable] {
+  cursor: grab;
+}
+@media (max-width: 680px) {
+  .admin .tabs button {
+    flex: 1 1 42%;
+    margin: 0;
+  }
+  .admin .actions-bar {
+    padding: 8px;
+  }
+  .admin button {
+    padding: 9px 12px;
+  }
+}
+.admin .profile-form textarea[dir="auto"] {
+  direction: inherit;
+  unicode-bidi: plaintext;
+  text-align: start;
+}
+.admin .profile-form textarea[dir="ltr"] {
+  direction: ltr;
+}
+.admin .profile-form textarea[dir="rtl"] {
+  direction: rtl;
+}
+.admin .actions-bar {
+  display: block;
+}
+.admin .actions-bar button {
+  margin: 3px;
+}
+.admin .tabs button {
+  font-size: 15px;
+}
+.admin .tile input[type="file"] {
+  font-size: 13px;
+}
+.admin .thumb[draggable] button[aria-pressed="true"] {
+  border: 2px solid var(--gold);
+}

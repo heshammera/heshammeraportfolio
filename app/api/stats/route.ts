@@ -4,7 +4,7 @@ export async function POST(req: Request) {
     return new Response(null, { status: 204 });
   const { event, path } = (await req.json().catch(() => null)) || {};
   if (
-    !["visit", "live", "cv", "whatsapp", "contact", "print"].includes(event) ||
+    !["visit", "live", "download", "whatsapp", "print"].includes(event) ||
     ![
       "home",
       "cv",

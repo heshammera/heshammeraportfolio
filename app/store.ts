@@ -21,6 +21,7 @@ export async function db() {
   ready ??= (async () => {
     await sql`CREATE TABLE IF NOT EXISTS hm_content(id integer PRIMARY KEY CHECK(id=1),revision uuid NOT NULL,body jsonb NOT NULL)`;
     await sql`CREATE TABLE IF NOT EXISTS hm_events(event text,path text,amount bigint NOT NULL DEFAULT 1,PRIMARY KEY(event,path))`;
+    await sql`CREATE TABLE IF NOT EXISTS hm_resumes(id uuid PRIMARY KEY,ext text NOT NULL,bytes bytea NOT NULL)`;
     await sql`CREATE TABLE IF NOT EXISTS hm_images(id uuid PRIMARY KEY,bytes bytea NOT NULL)`;
     await sql`CREATE TABLE IF NOT EXISTS hm_requests(id uuid PRIMARY KEY,created timestamptz DEFAULT now(),brief jsonb NOT NULL)`;
   })().catch((e) => {

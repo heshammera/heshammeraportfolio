@@ -21,7 +21,7 @@ export async function GET(request: Request) {
   if (!allowed(request)) return fail(401);
   const sql = cloud ? await db() : null;
   const counts = sql
-    ? await sql`select * from hm_events order by amount desc limit 150`
+    ? await sql`select * from hm_events order by amount desc`
     : [];
   const requests = sql
     ? await sql`select * from hm_requests order by created desc limit 100`
@@ -33,7 +33,8 @@ export async function GET(request: Request) {
 }
 export async function PUT(request: Request) {
   if (!allowed(request)) return fail(401);
-  const input = await request.json();
+  const input = await request.json().catch(() => null);
+  if (!input || typeof input.revision !== "string") return fail(400);
   const parsed = siteSchema.safeParse(input.body);
   if (!parsed.success)
     return Response.json(parsed.error.issues, { status: 422 });
@@ -45,7 +46,24 @@ export async function POST(request: Request) {
   if (Number(request.headers.get("content-length") || Infinity) > 4000000)
     return fail(413);
   const id = randomUUID();
-  const bytes = await sharp(Buffer.from(await request.arrayBuffer()), {
+  const raw = Buffer.from(await request.arrayBuffer());
+  if (raw.length > 4000000) return fail(413);
+  const ext = new URL(request.url).searchParams.get("resume");
+  if (ext !== null) {
+    const valid =
+      ext === "pdf"
+        ? raw.subarray(0, 5).toString() === "%PDF-"
+        : ext === "docx" &&
+          raw.subarray(0, 4).equals(Buffer.from([80, 75, 3, 4])) &&
+          raw.includes("word/document.xml") &&
+          raw.includes("[Content_Types].xml") &&
+          !raw.includes("vbaProject.bin");
+    if (!valid) return fail(422);
+    const sql = await db();
+    await sql`insert into hm_resumes(id,ext,bytes) values(${id},${ext},${raw})`;
+    return Response.json({ path: "/api/resume/" + id + "." + ext });
+  }
+  const bytes = await sharp(raw, {
     limitInputPixels: 24000000,
   })
     .rotate()

@@ -1,3 +1,4 @@
+import "./studio.css";
 import Editor from "./editor";
 import { local, cloud } from "../store";
 export const metadata = {
@@ -6,15 +7,15 @@ export const metadata = {
 };
 export default function Admin() {
   return (
-    <main className="wrap admin">
+    <main className="wrap admin" lang="ar" dir="rtl">
       <a href="/">← Hesham Mera</a>
-      <h1>Studio</h1>
+      <h1>إدارة الموقع</h1>
       {(local || cloud) &&
       (process.env.PORTFOLIO_ADMIN_PASSWORD?.length || 0) >= 24 ? (
         <Editor />
       ) : (
         <p>
-          Online editing is disabled.{" "}
+          التحرير المباشر غير مفعّل.{" "}
           <a className="detail" href="https://app.pagescms.org/">
             Open Pages CMS ↗
           </a>

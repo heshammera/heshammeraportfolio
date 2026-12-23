@@ -63,6 +63,14 @@ export const profileSchema = z.object({
   email: z.email(),
   phone: z.string().regex(/^\d{8,15}$/),
   second: z.string().regex(/^\d{8,15}$/),
+  portrait: asset.optional(),
+  shareImage: asset.optional(),
+  cvPath: z
+    .string()
+    .regex(/^\/api\/resume\/[a-f0-9-]{36}\.(pdf|docx)$/)
+    .optional(),
+  seoTitle: pair.optional(),
+  seoDescription: pair.optional(),
   intro: pair,
   about: pair,
   experience: z.array(row),

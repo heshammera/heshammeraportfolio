@@ -7,14 +7,16 @@ export function metadataFor(
   name = "",
   description = "",
   image = "/share.jpg",
+  customTitle?: string,
 ) {
   const t = tx(l);
   const title =
+    customTitle ||
     (name ? name + " · " : "") +
-    t(
-      "Hesham Ashraf Mera | Freelance Senior Graphic Designer",
-      "هشام أشرف ميرة | مصمم جرافيك أول مستقل",
-    );
+      t(
+        "Hesham Ashraf Mera | Freelance Senior Graphic Designer",
+        "هشام أشرف ميرة | مصمم جرافيك أول مستقل",
+      );
   const desc =
     description ||
     t(

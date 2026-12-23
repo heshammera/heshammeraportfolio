@@ -403,6 +403,11 @@ export function Contact({
           .filter((a) => a[1])
           .map((a) => a.join(" — "))
           .join("\n");
+        if (navigator.doNotTrack !== "1")
+          navigator.sendBeacon?.(
+            "/api/stats",
+            JSON.stringify({ event: "whatsapp", path: "home" }),
+          );
         window.open(
           "https://wa.me/" + s.phone + "?text=" + encodeURIComponent(msg),
           "_blank",
@@ -438,7 +443,7 @@ export function Contact({
         {t("Project brief", "وصف المشروع")}
         <textarea name="brief" maxLength={900} required rows={3} />
       </label>
-      <button data-event="contact" className="primary wide">
+      <button className="primary wide">
         {t("Review in WhatsApp", "مراجعة الرسالة في واتساب")} <Arrow />
       </button>
       {cloud && (

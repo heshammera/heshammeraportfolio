@@ -16,7 +16,7 @@ import {
   Print,
 } from "./interactive";
 import { base } from "./meta";
-const cvDownload = "/Hesham-Mera-Graphic-Designer-CV.docx";
+const defaultCV = "/Hesham-Mera-Graphic-Designer-CV.docx";
 export async function SitePage({
   l,
   path = "",
@@ -30,6 +30,7 @@ export async function SitePage({
     i = l === "ar" ? 1 : 0,
     r = root(l),
     { projects, profile: s } = await visible();
+  const cvDownload = s.cvPath || defaultCV;
   const work = r + "/projects",
     home = r + "/",
     cv = path === "/cv",
@@ -44,7 +45,7 @@ export async function SitePage({
     </a>
   );
   const resume = (
-    <a className="detail" href={r + "/cv"} data-event="cv">
+    <a className="detail" href={r + "/cv"}>
       {t("View CV", "السيرة الذاتية")} <Arrow />
     </a>
   );
@@ -152,7 +153,7 @@ export async function SitePage({
                   className="portrait"
                   width="1024"
                   height="1024"
-                  src="/generated/portrait-0.webp"
+                  src={s.portrait || "/generated/portrait-0.webp"}
                   alt={t("Hesham Mera", "هشام ميرة")}
                   fetchPriority="high"
                 />
@@ -195,7 +196,7 @@ export async function SitePage({
                   </a>
                   <a
                     className="download"
-                    data-event="cv"
+                    data-event="download"
                     download
                     href={cvDownload}
                   >
@@ -426,9 +427,11 @@ export async function SitePage({
                     className="detail"
                     download
                     href={cvDownload}
-                    data-event="cv"
+                    data-event="download"
                   >
-                    {t("Download CV · Word", "تحميل السيرة · Word بالإنجليزية")}{" "}
+                    {cvDownload.endsWith(".pdf")
+                      ? t("Download CV · PDF", "تحميل السيرة · PDF")
+                      : t("Download CV · Word", "تحميل السيرة · Word")}{" "}
                     <Arrow direction="down" />
                   </a>
                   <Print l={l} />
