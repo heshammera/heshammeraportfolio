@@ -1,4 +1,4 @@
-import { readFilters, suffix, type Search } from "./archive";
+import { matches, readFilters, suffix, type Search } from "./archive";
 import { Fragment, type CSSProperties } from "react";
 import { accents, defaults, copy, type Section } from "./model";
 import type { Site } from "./model";
@@ -49,8 +49,24 @@ export async function SitePage({
     cv = path === "/cv",
     list = path === "/projects";
   const index = projects.findIndex((p) => path === "/projects/" + p.slug);
-  const p = projects[index],
-    next = projects[(index + 1) % projects.length];
+  const p = projects[index];
+  const publicItems = projects.filter((x) => x.published);
+  const systems = publicItems.filter((x) => x.category === "systems");
+  const related = p
+    ? publicItems
+        .filter(
+          (x) =>
+            x.slug !== p.slug &&
+            (query ? matches(x, filters) : x.category === p.category),
+        )
+        .slice(0, 2)
+    : [];
+  const next = [...projects.slice(index + 1), ...projects.slice(0, index)].find(
+    (x) =>
+      x.published &&
+      !related.includes(x) &&
+      (!query || matches(x, filters)),
+  );
   if (path && !cv && !list && !p) notFound();
   const contact = (
     <a className="primary" href={contactUrl}>
@@ -259,6 +275,38 @@ export async function SitePage({
               </a>
             </section>
           </>
+        ),
+        systems: systems.length > 0 && (
+          <section id="systems" className="systems-section">
+            <div className="row">
+              <h2>{t("Systems & dashboards", "الأنظمة ولوحات التحكم")}</h2>
+              <a href={work + "?category=systems"}>
+                {t("Browse systems", "تصفح الأنظمة")} <Arrow />
+              </a>
+            </div>
+            <div className="systems-list">
+              {systems.slice(0, 4).map((item) => (
+                <a key={item.slug} href={work + "/" + item.slug}>
+                  <img
+                    src={item.cover}
+                    loading="lazy"
+                    decoding="async"
+                    alt=""
+                  />
+                  <span>
+                    <small>
+                      {item.status === "design"
+                        ? t("Interface design", "تصميم واجهة")
+                        : t("Software", "برنامج")}
+                    </small>
+                    <strong>{item[l].title}</strong>
+                    <span>{item[l].summary}</span>
+                  </span>
+                  <Arrow />
+                </a>
+              ))}
+            </div>
+          </section>
         ),
         about: (
           <>
@@ -612,7 +660,24 @@ export async function SitePage({
                     style={{ width: "100%", maxHeight: "70vh" }}
                   />
                 )}
-                <Gallery p={p} l={l} />
+                {p.images.length ? (
+                  <Gallery p={p} l={l} />
+                ) : (
+                  <p>
+                    {t(
+                      "Private draft awaiting approved images",
+                      "مسودة خاصة في انتظار صور معتمدة للنشر",
+                    )}
+                  </p>
+                )}
+                {p[l].focus && (
+                  <aside className="case-note">
+                    <strong>
+                      {t("What to look for", "تفصيلة في التصميم")}
+                    </strong>
+                    <p>{p[l].focus}</p>
+                  </aside>
+                )}
               </section>
               <div className="story">
                 {[
@@ -640,9 +705,27 @@ export async function SitePage({
                     </section>
                   ))}
               </div>
+              {!!related.length && (
+                <section className="related">
+                  <h2>
+                    {query
+                      ? t("More results", "نتائج أخرى")
+                      : t("Related work", "أعمال مشابهة")}
+                  </h2>
+                  <div className="related-links">
+                    {related.map((item) => (
+                      <a key={item.slug} href={work + "/" + item.slug + query}>
+                        <img src={item.cover} alt="" loading="lazy" />
+                        <span>{item[l].title}</span>
+                        <Arrow />
+                      </a>
+                    ))}
+                  </div>
+                </section>
+              )}
               <section className="row">
                 {contact}
-                {next !== p && (
+                {next && (
                   <a href={work + "/" + next.slug + query}>
                     {t("Next", "التالي")} · {next[l].title} <Arrow />
                   </a>

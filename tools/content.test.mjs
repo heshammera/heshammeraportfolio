@@ -69,3 +69,49 @@ test("only uploaded MP4 and https video links are accepted", () => {
     );
   }
 });
+test("Unillustrated software drafts stay unpublished and old layouts gain a systems slot", () => {
+  const draft = {
+    ...projects[0],
+    category: "systems",
+    published: false,
+    cover: "",
+    images: [],
+  };
+  const parsed = siteSchema.parse({
+    profile,
+    projects: [draft],
+    design: {
+      ...defaults,
+      order: defaults.order.filter((k) => k !== "systems"),
+    },
+  });
+  assert.deepEqual(parsed.design.order, defaults.order);
+  assert.equal(
+    siteSchema.safeParse({ profile, projects: [{ ...draft, published: true }] })
+      .success,
+    false,
+  );
+  assert.equal(
+    siteSchema.safeParse({
+      profile,
+      projects: [{ ...draft, published: true, cover: projects[0].cover }],
+    }).success,
+    false,
+  );
+});
+test("A case study can be drafted without media, but unsafe image URLs remain invalid", () => {
+  const d = {
+    ...projects[0],
+    cover: undefined,
+    images: undefined,
+    published: false,
+  };
+  assert.ok(siteSchema.safeParse({ profile, projects: [d] }).success);
+  assert.equal(
+    siteSchema.safeParse({
+      profile,
+      projects: [{ ...d, cover: "javascript:bad" }],
+    }).success,
+    false,
+  );
+});

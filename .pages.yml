@@ -14,8 +14,8 @@ content:
       - {name: featured, type: boolean, default: false}
       - {name: category, type: select, required: true, options: {values: [web, ui, graphic, systems, print, 3d, branding, packaging]}}
       - {name: status, type: select, required: true, options: {values: [live, design, private, demo]}}
-      - {name: cover, type: image, required: true}
-      - {name: images, type: image, list: true, required: true}
+      - {name: cover, type: image}
+      - {name: images, type: image, list: true}
       - {name: year, type: string}
       - {name: stack, type: string}
       - {name: url, type: string}
@@ -32,6 +32,7 @@ content:
           - {name: solution, type: text, required: true}
           - {name: features, type: text, required: true}
           - {name: role, type: text}
+          - {name: focus, type: text}
           - {name: results, type: text}
           - {name: seo, type: text}
       - name: ar
@@ -43,5 +44,6 @@ content:
           - {name: solution, type: text, required: true}
           - {name: features, type: text, required: true}
           - {name: role, type: text}
+          - {name: focus, type: text}
           - {name: results, type: text}
           - {name: seo, type: text}

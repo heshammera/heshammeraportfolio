@@ -8,6 +8,7 @@ type Payload = {
   revision: string;
   body: Site;
   cloud: boolean;
+  proposals: Project[];
   history: { revision: string; created: string }[];
   assets: { path: string }[];
   daily: Day[];
@@ -38,6 +39,7 @@ const labels: Record<string, string> = {
   solution: "الحل",
   features: "المميزات",
   role: "الدور",
+  focus: "ما الذي يلاحظه الزائر في المعرض؟",
   results: "النتائج",
   seo: "وصف محركات البحث",
   year: "السنة",
@@ -70,6 +72,7 @@ const text = {
   solution: "",
   features: "",
   role: "",
+  focus: "",
   results: "",
   seo: "",
 };
@@ -746,6 +749,33 @@ export default function Editor() {
         )}
         {tab === 1 && (
           <div className="projects-edit" dir="rtl">
+            {payload.proposals?.some(
+              (v) => !items.some((x) => x.slug === v.slug),
+            ) && (
+              <div className="tile">
+                <h3>مسودات الأنظمة الخاصة</h3>
+                <p>
+                  اختر مسودة لتحريرها. أضف صورًا مسموحًا بنشرها بعد إخفاء
+                  البيانات، وراجع دورك قبل تفعيل «منشور». يمكنك حفظ النص وحده
+                  كمسودة.
+                </p>
+                {payload.proposals
+                  .filter((v) => !items.some((x) => x.slug === v.slug))
+                  .map((v) => (
+                    <button
+                      key={v.slug}
+                      onClick={() => {
+                        replace([...items, structuredClone(v)]);
+                        select(items.length);
+                        choose("/projects/" + v.slug);
+                        say("تمت إضافة المسودة للتحرير. راجعها قبل النشر.");
+                      }}
+                    >
+                      + {v.ar.title}
+                    </button>
+                  ))}
+              </div>
+            )}
             <details open>
               <summary>المشاريع · اسحب لتغيير الترتيب</summary>
               {items.map((v, j) => (
@@ -793,12 +823,23 @@ export default function Editor() {
                 >
                   حذف المشروع
                 </button>
+                {(!p.images.some(Boolean) || !p.cover) && (
+                  <p role="status">
+                    النشر يحتاج صورة غلاف وصورة في المعرض. يمكنك استخدام نفس
+                    الصورة للاثنين.
+                  </p>
+                )}
                 <form onSubmit={(e) => e.preventDefault()}>
                   {(["published", "featured"] as const).map((k) => (
                     <label key={k}>
                       {labels[k]}
                       <input
                         type="checkbox"
+                        disabled={
+                          k === "published" &&
+                          !p.published &&
+                          (!p.cover || !p.images.some(Boolean))
+                        }
                         checked={p[k]}
                         onChange={(e) => patch({ [k]: e.target.checked })}
                       />
@@ -864,7 +905,11 @@ export default function Editor() {
                       rows={5}
                       value={p.images.join("\n")}
                       onChange={(e) =>
-                        patch({ images: e.target.value.split("\n") })
+                        patch({
+                          images: e.target.value
+                            ? e.target.value.split("\n")
+                            : [],
+                        })
                       }
                     />
                   </label>

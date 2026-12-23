@@ -22,7 +22,8 @@
       "features": "Film poster design · Photo compositing · Arabic typography",
       "role": "Poster design",
       "results": "",
-      "seo": ""
+      "seo": "Gedo Nahnooh — A comedy film poster that brings the ensemble cast together in a single hospital scene.",
+      "focus": "Cover the cast credits for a moment. The central face draws the eye first, then the surrounding expressions lead down to the white title."
     },
     "ar": {
       "title": "جدو نحنوح",
@@ -32,7 +33,8 @@
       "features": "تصميم بوستر سينمائي · دمج الصور · تنسيق العنوان العربي",
       "role": "تصميم البوستر",
       "results": "",
-      "seo": ""
+      "seo": "جدو نحنوح — بوستر فيلم كوميدي يجمع أبطال الفيلم في مشهد واحد داخل المستشفى.",
+      "focus": "غطِّ أسماء الممثلين للحظة. يبدأ مسار العين من وجه البطل في المنتصف، ثم ينتقل بين تعبيرات الوجوه إلى أن يستقر عند العنوان الأبيض."
     }
   },
   {
@@ -58,7 +60,8 @@
       "features": "Reciter directory · Map · Radio · Listening history · Downloads",
       "role": "",
       "results": "",
-      "seo": ""
+      "seo": "Quraa Archive — An Arabic audio library for exploring rare Quran recitations by reader and place.",
+      "focus": "Try finding a recording when you only remember the place. The map gives you a starting point, while the directory serves listeners who know the reciter."
     },
     "ar": {
       "title": "موسوعة القراء",
@@ -68,7 +71,8 @@
       "features": "فهرس القراء · الخريطة · الإذاعة · سجل الاستماع · التنزيلات",
       "role": "",
       "results": "",
-      "seo": ""
+      "seo": "موسوعة القراء — أرشيف صوتي عربي يتيح اكتشاف التلاوات النادرة حسب القارئ والمكان.",
+      "focus": "جرّب البحث عن تسجيل تعرف مكانه فقط. الخريطة هنا مدخل إلى الأرشيف، بينما يخدم الفهرس من يعرف اسم القارئ."
     }
   },
   {
@@ -94,7 +98,8 @@
       "features": "Product filters · Photography · Offers · Order list",
       "role": "",
       "results": "",
-      "seo": ""
+      "seo": "SemSema Store — A bakery storefront that takes visitors from a close-up of a cinnamon roll to a custom order list.",
+      "focus": "Compare the menu shortcut with the order counter on mobile. One helps shoppers browse categories, the other keeps their selections in view."
     },
     "ar": {
       "title": "متجر سمسمة",
@@ -104,7 +109,8 @@
       "features": "تصنيف المنتجات · صور الأصناف · العروض · قائمة الطلب",
       "role": "",
       "results": "",
-      "seo": ""
+      "seo": "متجر سمسمة — واجهة لمخبز تبدأ بصورة قريبة للفائف القرفة وتنتهي بقائمة طلب مخصصة.",
+      "focus": "قارن موضع اختصار المنيو بعدّاد الطلب في عرض الهاتف. الأول ينقلك بين الأصناف، والثاني يذكّرك بما اخترته أثناء التصفح."
     }
   },
   {
@@ -135,7 +141,8 @@
       "features": "Responsive layouts · Visual hierarchy · Interface system",
       "role": "Corporate website UI/UX design",
       "results": "",
-      "seo": ""
+      "seo": "Ezz Steel — An industrial web interface explored across desktop and mobile screens.",
+      "focus": "Compare the factory photograph on desktop and mobile. The crop changes, while the dark navigation and yellow accents keep the two layouts connected."
     },
     "ar": {
       "title": "حديد عز",
@@ -145,7 +152,8 @@
       "features": "تخطيطات متجاوبة · تسلسل بصري · نظام واجهات",
       "role": "تصميم واجهة وتجربة مستخدم لموقع الشركة",
       "results": "",
-      "seo": ""
+      "seo": "حديد عز — تصميم واجهة لموقع صناعي على الكمبيوتر والموبايل.",
+      "focus": "قارن مساحة صورة المصنع على الكمبيوتر بمساحتها على الهاتف. يربط الشريط الداكن واللون الأصفر بين العرضين حتى مع تغيّر اقتصاص الصورة."
     }
   },
   {
@@ -171,7 +179,8 @@
       "features": "Open library · Teachers · Learning paths · Course filters",
       "role": "",
       "results": "",
-      "seo": ""
+      "seo": "Huda Academy — A learning platform combining independent reading with guided Quran study.",
+      "focus": "Start with two different goals. A reader can open the Quran directly, while a student can explore programmes and teachers."
     },
     "ar": {
       "title": "هدى للعالمين",
@@ -181,7 +190,8 @@
       "features": "مكتبة مفتوحة · المعلمون · مسارات التعلم · تصنيف المواد",
       "role": "",
       "results": "",
-      "seo": ""
+      "seo": "هدى للعالمين — منصة تجمع بين القراءة الفردية ومسارات تعلم القرآن مع المعلمين.",
+      "focus": "ابدأ من الصفحة الرئيسية بهدفين مختلفين. قارئ المصحف يصل إلى النص مباشرة، والطالب يجد مسارًا لاختيار برنامج ومعلم."
     }
   },
   {
@@ -217,7 +227,8 @@
       "features": "Onboarding · Mobile UI · Shopping flows",
       "role": "End-to-end shopping app UI/UX design",
       "results": "",
-      "seo": ""
+      "seo": "Rocket Shopping — A mobile shopping interface covering onboarding, product discovery and account screens.",
+      "focus": "Follow the orange from the rocket illustration to the form buttons. As the artwork recedes, the action colour stays familiar."
     },
     "ar": {
       "title": "روكيت للتسوق",
@@ -227,7 +238,8 @@
       "features": "الترحيب · واجهات الهاتف · مسارات التسوق",
       "role": "تصميم واجهة وتجربة مستخدم تطبيق التسوق بالكامل",
       "results": "",
-      "seo": ""
+      "seo": "روكيت للتسوق — واجهات تسوق للهاتف تشمل البداية واكتشاف المنتجات وشاشات الحساب.",
+      "focus": "تتبّع اللون البرتقالي من رسمة الصاروخ إلى أزرار النماذج. تتغيّر مساحة الرسم بين الشاشات ويظل لون الإجراء مألوفًا."
     }
   },
   {
@@ -253,7 +265,8 @@
       "features": "Menu navigation · Family platters · Phone ordering",
       "role": "",
       "results": "",
-      "seo": ""
+      "seo": "Abu Salah — An Arabic restaurant menu for comparing individual meals and family platters.",
+      "focus": "On mobile, find the price of a meal and then switch to a family platter. Each section keeps the item name and price together."
     },
     "ar": {
       "title": "أبو صلاح",
@@ -263,7 +276,8 @@
       "features": "أقسام المنيو · صواني العائلة · الطلب بالهاتف",
       "role": "",
       "results": "",
-      "seo": ""
+      "seo": "أبو صلاح — منيو مطعم عربي لمقارنة الوجبات الفردية وصواني العائلة.",
+      "focus": "في عرض الهاتف، ابحث عن سعر وجبة ثم انتقل إلى صينية عائلية. يظل اسم الصنف وسعره معًا في كل قسم."
     }
   },
   {
@@ -289,7 +303,8 @@
       "features": "Service catalogue · Portfolio · Consultation form",
       "role": "",
       "results": "",
-      "seo": ""
+      "seo": "SYSCORE Solutions — A software company website presenting accounting, point-of-sale and e-commerce services.",
+      "focus": "Follow a shop owner looking for sales software from the service catalogue to an example project and then the consultation form."
     },
     "ar": {
       "title": "حلول سيسكور",
@@ -299,7 +314,8 @@
       "features": "دليل الخدمات · سابقة الأعمال · نموذج الاستشارة",
       "role": "",
       "results": "",
-      "seo": ""
+      "seo": "حلول سيسكور — موقع شركة برمجيات يعرض حلول المحاسبة ونقاط البيع والتجارة الإلكترونية.",
+      "focus": "اتبع مسار صاحب متجر يبحث عن برنامج مبيعات، من دليل الخدمات إلى مثال سابق ثم طلب الاستشارة."
     }
   },
   {
@@ -336,7 +352,8 @@
       "features": "Arabic UI · Doctor directory · Specialties",
       "role": "Healthcare website UI/UX design",
       "results": "",
-      "seo": ""
+      "seo": "El Tayseer Hospital — Arabic healthcare screens for browsing specialties and doctors.",
+      "focus": "Compare the specialty grid with the contact screen. Compact icons support browsing, while the form reserves its largest field for the visitor’s question."
     },
     "ar": {
       "title": "مستشفى التيسير",
@@ -346,7 +363,8 @@
       "features": "واجهات عربية · دليل الأطباء · التخصصات",
       "role": "تصميم واجهة وتجربة مستخدم لموقع المستشفى",
       "results": "",
-      "seo": ""
+      "seo": "مستشفى التيسير — واجهات طبية عربية لاستعراض التخصصات والأطباء.",
+      "focus": "قارن شبكة التخصصات بصفحة التواصل. تترك الأيقونات مساحة للاختيار السريع، فيما تمنح الحقول النصية مساحة أكبر لكتابة الاستفسار."
     }
   },
   {
@@ -372,23 +390,25 @@
     "demo": "",
     "en": {
       "title": "Social campaigns",
-      "summary": "Product-led advertising for social feeds.",
-      "challenge": "A small image competes for attention in a fast-moving feed.",
-      "solution": "Each composition centres the offer on a strong product silhouette and a short headline readable at thumbnail size.",
+      "summary": "Social ads for phone repairs, delivery and digital marketing.",
+      "challenge": "How do you photograph a service that has no physical packaging?",
+      "solution": "Each composition pairs a phone with a familiar object from the service. A single background colour leaves a clear space for the headline in a small feed preview.",
       "features": "Art direction · Compositing",
       "role": "",
       "results": "",
-      "seo": ""
+      "seo": "Social campaigns — Social ads for phone repairs, delivery and digital marketing.",
+      "focus": "The phone repair ad pairs an ambulance with a handset. In the delivery ad, a hand reaching through the screen turns ordering from home into a single visual."
     },
     "ar": {
       "title": "حملات السوشيال ميديا",
-      "summary": "إعلانات تضع المنتج في مركز التصميم.",
-      "challenge": "يتنافس الإعلان على انتباه المتصفح في مساحة محدودة.",
-      "solution": "يبرز كل تصميم المنتج بعنوان قصير يحافظ على وضوح العرض عند تصغير الصورة.",
+      "summary": "إعلانات لخدمات صيانة الهواتف والتوصيل والتسويق عبر شبكات التواصل.",
+      "challenge": "كيف نشرح خدمة لا يمكن تصويرها مثل منتج على الرف؟",
+      "solution": "يربط كل تصميم الهاتف بعنصر مألوف من الخدمة. وتمنح الخلفية ذات اللون الواحد العنوان مساحة واضحة حتى في المنشور المصغّر.",
       "features": "الإخراج الفني · الدمج",
       "role": "",
       "results": "",
-      "seo": ""
+      "seo": "حملات السوشيال ميديا — إعلانات لخدمات صيانة الهواتف والتوصيل والتسويق عبر شبكات التواصل.",
+      "focus": "في إعلان طوارئ الهاتف تجمع سيارة الإسعاف وشاشة الهاتف بين فكرة العطل وسرعة المساعدة. وفي إعلان التوصيل تختصر اليد الممتدة من الشاشة فكرة الطلب من البيت."
     }
   },
   {
@@ -412,23 +432,25 @@
     "demo": "",
     "en": {
       "title": "Outdoor advertising",
-      "summary": "Large-format billboard compositions.",
-      "challenge": "Viewers have only a moment to read a roadside message.",
-      "solution": "Large typography and a single focal point give the headline priority over secondary details.",
+      "summary": "Wide-format layouts for fitness, services and entertainment, balancing photography with headline type.",
+      "challenge": "How can a wide banner hold a group of people and still leave one clear place to read the name?",
+      "solution": "Athletes frame the gym name on both sides. The film layout groups faces around the title so the cast and the name read together.",
       "features": "Typography · Billboards",
       "role": "",
       "results": "",
-      "seo": ""
+      "seo": "Outdoor advertising — Wide-format layouts for fitness, services and entertainment, balancing photography with headline type.",
+      "focus": "View the gym banner at thumbnail size. The open space between the two groups of athletes gives the central lettering room to stand out."
     },
     "ar": {
       "title": "إعلانات الطرق",
-      "summary": "تصميمات اللوحات الإعلانية الكبيرة.",
-      "challenge": "وقت قراءة الإعلان على الطريق محدود.",
-      "solution": "تعطي الخطوط الكبيرة ونقطة التركيز الواحدة أولوية للعنوان قبل التفاصيل الثانوية.",
+      "summary": "لوحات أفقية للرياضة والخدمات والترفيه تعتمد على توازن الصور مع العنوان.",
+      "challenge": "تفرض المساحة الأفقية الطويلة توزيع الصور من دون تفكيك العنوان إلى أجزاء متباعدة.",
+      "solution": "تؤطّر الصور اسم النادي من الجانبين. وفي لوحة الفيلم تتوزّع الشخصيات حول العنوان لربط وجوه الأبطال باسم العمل.",
       "features": "الخطوط · لوحات الطرق",
       "role": "",
       "results": "",
-      "seo": ""
+      "seo": "إعلانات الطرق — لوحات أفقية للرياضة والخدمات والترفيه تعتمد على توازن الصور مع العنوان.",
+      "focus": "شاهد لوحة النادي بحجم صغير. تحتفظ الكتابة الوسطى بمساحة خالية بين مجموعتي الرياضيين، فتظل نقطة البداية واضحة."
     }
   },
   {
@@ -447,24 +469,26 @@
     "figma": "",
     "demo": "",
     "en": {
-      "title": "Offset printing",
-      "summary": "A printed restaurant menu with illustrated category headers.",
-      "challenge": "Dense price lists need a clear scanning order.",
-      "solution": "Warm headings on a dark ground break the content into sections, with food imagery anchoring the composition.",
+      "title": "Printed restaurant menu",
+      "summary": "A printed menu with a dedicated photo column alongside two price lists.",
+      "challenge": "How can diners compare similar prices without photographs breaking up the list?",
+      "solution": "A separate column holds the photographs. Illustrated headers introduce the lists, and two text colours distinguish prices from dish names on the dark page.",
       "features": "Menu design · Print",
       "role": "",
       "results": "",
-      "seo": ""
+      "seo": "Offset printing — A printed menu with a dedicated photo column alongside two price lists.",
+      "focus": "Pick an item in the right column and trace its row to the price. Orange illustrations mark the sections and aligned numbers support comparison."
     },
     "ar": {
-      "title": "طباعة الأوفست",
-      "summary": "منيو مطبوع بأقسام مرسومة.",
-      "challenge": "تحتاج قوائم الأسعار الطويلة إلى مسار قراءة واضح.",
-      "solution": "تقسم العناوين الدافئة المحتوى على خلفية داكنة وتحدد صور الأطباق نقاط التركيز.",
+      "title": "قائمة طعام مطبوعة",
+      "summary": "قائمة طعام مطبوعة تجمع صور الأطباق وأسماء الأصناف والأسعار في ثلاث مساحات متجاورة.",
+      "challenge": "يحتاج القارئ إلى مقارنة أسعار أصناف متقاربة من غير أن تقطع صور الأطباق تسلسل القراءة.",
+      "solution": "تتجمّع الصور في جانب مستقل، وتبدأ القوائم بعناوين مرسومة. يفصل اللون بين أسماء الأصناف والأسعار فوق الخلفية الداكنة.",
       "features": "تصميم المنيو · الطباعة",
       "role": "",
       "results": "",
-      "seo": ""
+      "seo": "طباعة الأوفست — قائمة طعام مطبوعة تجمع صور الأطباق وأسماء الأصناف والأسعار في ثلاث مساحات متجاورة.",
+      "focus": "اختر صنفًا من العمود الأيمن وتتبّع سطره حتى السعر. تميّز الرسوم البرتقالية الأقسام، وتبقى الأرقام مصطفّة للمقارنة."
     }
   },
   {
@@ -494,23 +518,25 @@
     "demo": "",
     "en": {
       "title": "Editorial illustration",
-      "summary": "A sequence of illustrated editorial pages.",
-      "challenge": "A story needs continuity across individual panels and page turns.",
-      "solution": "Panel boundaries and changes in framing guide the reader through each scene and establish the pace of the story.",
+      "summary": "A children’s comic shown from pencil layouts to colour pages and cover artwork.",
+      "challenge": "How can the reader move from quiet dialogue to action without losing the sequence?",
+      "solution": "Panel sizes shift between close-ups and wider scenes. The pencil layouts reserve room for dialogue balloons before colour is applied.",
       "features": "Illustration · Layout",
       "role": "",
       "results": "",
-      "seo": ""
+      "seo": "Editorial illustration — A children’s comic shown from pencil layouts to colour pages and cover artwork.",
+      "focus": "Compare the pencil page with its colour version. The panels stay in place, while clothing colours help the reader follow characters between scenes."
     },
     "ar": {
       "title": "الرسوم التحريرية",
-      "summary": "مجموعة صفحات تحريرية مصورة.",
-      "challenge": "تحتاج القصة إلى استمرارية بين المشاهد والصفحات.",
-      "solution": "توجه حدود الإطارات وتغييرات زاوية المشهد عين القارئ وتحدد إيقاع السرد.",
+      "summary": "صفحات قصة مصوّرة للأطفال تبدأ بالتخطيط بالقلم وتصل إلى التلوين والغلاف.",
+      "challenge": "كيف ننتقل من حوار هادئ إلى مشهد سريع مع الحفاظ على ترتيب القراءة؟",
+      "solution": "تتبدّل أحجام الكادرات بين اللقطات القريبة والمشاهد الواسعة. وتترك الرسوم مساحة لفقاعات الحوار قبل إضافة اللون.",
       "features": "الرسم · الإخراج",
       "role": "",
       "results": "",
-      "seo": ""
+      "seo": "الرسوم التحريرية — صفحات قصة مصوّرة للأطفال تبدأ بالتخطيط بالقلم وتصل إلى التلوين والغلاف.",
+      "focus": "قارن صفحة الرسم بالقلم بالنسخة الملوّنة. تظل حدود الكادرات ثابتة، فيما تساعد ألوان الملابس على تتبّع الشخصيات بين المشاهد."
     }
   },
   {
@@ -525,7 +551,7 @@
       "/generated/3d-4.webp"
     ],
     "url": "",
-    "stack": "",
+    "stack": "Maya, Arnold",
     "status": "design",
     "featured": false,
     "published": true,
@@ -536,23 +562,25 @@
     "demo": "",
     "en": {
       "title": "Spaces & objects",
-      "summary": "Studies in interior lighting, materials and vehicle modelling.",
-      "challenge": "Material differences need to read clearly across reflective and matte surfaces.",
-      "solution": "The renders explore how reflections, shadows and camera placement describe depth and surface texture.",
-      "features": "Maya · Arnold",
+      "summary": "Interior and landscape renders exploring how materials respond to light.",
+      "challenge": "How can fabric and hard surfaces read differently when their colours are similar?",
+      "solution": "Side lighting picks out fabric folds and reflections define furniture edges. Different viewpoints reveal how objects are spaced throughout the room.",
+      "features": "Interior lighting · Composition · Materials",
       "role": "",
       "results": "",
-      "seo": ""
+      "seo": "Spaces & objects — Interior and landscape renders exploring how materials respond to light.",
+      "focus": "Compare the bedroom views. The direction of the light and the softness of the shadows change the perceived depth between furniture and wall."
     },
     "ar": {
       "title": "مساحات ومجسمات",
-      "summary": "دراسات في إضاءة الفراغات والخامات ونمذجة المركبات.",
-      "challenge": "يتطلب إبراز الفروق بين الأسطح اللامعة والمطفية ضبط الإضاءة.",
-      "solution": "تستكشف اللقطات تأثير الانعكاسات والظلال وموضع الكاميرا على العمق وملمس الخامة.",
-      "features": "مايا · أرنولد",
+      "summary": "مشاهد ثلاثية الأبعاد لغرف داخلية وطبيعة خارجية وتجارب في إضاءة الخامات.",
+      "challenge": "كيف تظهر خامة القماش والسطح الصلب بوضوح عندما يتقاربان في اللون؟",
+      "solution": "يُظهر الضوء الجانبي طيّات الأقمشة، وتحدّد الانعكاسات حواف الأثاث. تتغيّر زاوية الكاميرا بين اللقطات لعرض توزيع الكتل في الفراغ.",
+      "features": "إضاءة داخلية · تكوين المشهد · الخامات",
       "role": "",
       "results": "",
-      "seo": ""
+      "seo": "مساحات ومجسمات — مشاهد ثلاثية الأبعاد لغرف داخلية وطبيعة خارجية وتجارب في إضاءة الخامات.",
+      "focus": "قارن لقطتي غرفة النوم. يغيّر اتجاه الضوء وحدّة الظلال إحساسك بحجم السرير وعمق المسافة بين الأثاث والجدار."
     }
   },
   {
@@ -578,7 +606,8 @@
       "features": "RTL · Data visualisation",
       "role": "",
       "results": "",
-      "seo": ""
+      "seo": "Operations dashboard — An Arabic admin interface for reviewing activity and reports.",
+      "focus": "Start with the summary cards, then compare a column in the chart with the rows beneath it. Navigation stays on the right throughout the reading path."
     },
     "ar": {
       "title": "لوحة إدارة العمليات",
@@ -588,7 +617,8 @@
       "features": "عرض البيانات · تصميم عربي",
       "role": "",
       "results": "",
-      "seo": ""
+      "seo": "لوحة إدارة العمليات — واجهة إدارة عربية لمراجعة النشاط والتقارير.",
+      "focus": "ابدأ ببطاقات الملخص، ثم تتبّع عمودًا في الرسم وقارنه بالصفوف أسفله. يبقى شريط التنقل على اليمين طوال مسار القراءة."
     }
   },
   {
@@ -614,7 +644,8 @@
       "features": "Charts · Tables",
       "role": "",
       "results": "",
-      "seo": ""
+      "seo": "Social analytics — A dashboard concept for comparing audience activity.",
+      "focus": "The line chart answers “When did activity change?” The pie chart shows each category’s share, with a table below for closer inspection."
     },
     "ar": {
       "title": "تحليل التفاعل",
@@ -624,7 +655,8 @@
       "features": "رسوم بيانية · جداول",
       "role": "",
       "results": "",
-      "seo": ""
+      "seo": "تحليل التفاعل — تصور للوحة مقارنة نشاط الجمهور.",
+      "focus": "الخط يجيب عن سؤال «متى تغيّر النشاط؟»، والدائرة تعرض حصة كل فئة. يمكن الرجوع إلى الجدول أسفلهما لقراءة التفاصيل."
     }
   }
 ]

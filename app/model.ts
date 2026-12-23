@@ -3,6 +3,7 @@ export const sections = {
   hero: "المقدمة",
   stats: "الأرقام",
   projects: "الأعمال المختارة",
+  systems: "الأنظمة ولوحات التحكم",
   about: "عنّي",
   experience: "الخبرات",
   skills: "المهارات",
@@ -58,6 +59,7 @@ const translation = z.object({
   solution: text,
   features: text,
   role: z.string().default(""),
+  focus: z.string().trim().max(600).default(""),
   results: z.string().default(""),
   seo: z.string().default(""),
 });
@@ -71,8 +73,8 @@ export const schema = z
         ...(keyof typeof categories)[],
       ],
     ),
-    cover: asset,
-    images: z.array(asset).min(1),
+    cover: asset.or(z.literal("")).default(""),
+    images: z.array(asset).default([]),
     published: z.boolean(),
     featured: z.boolean(),
     stack: z.string().default(""),
@@ -89,7 +91,11 @@ export const schema = z
   .refine(
     (p) => p.status !== "live" || p.url.length > 0,
     "Live projects need a URL",
-  );
+  )
+  .refine((p) => !p.published || Boolean(p.cover && p.images.length), {
+    path: ["cover"],
+    message: "Published projects need a cover and gallery",
+  });
 const pair = z.tuple([text, text]);
 const service = z.tuple([text, text, text]);
 const row = z.tuple([text, text, text, text]);
@@ -167,7 +173,18 @@ export const siteSchema = z.object({
     .object({
       order: z
         .array(z.enum(keys))
-        .length(keys.length)
+        .transform((order) => {
+          if (
+            order.length !== keys.length - 1 ||
+            order.includes("systems") ||
+            !order.includes("projects")
+          )
+            return order;
+          const updated = order.slice();
+          updated.splice(order.indexOf("projects") + 1, 0, "systems");
+          return updated;
+        })
+        .refine((order) => order.length === keys.length)
         .refine((a) => new Set(a).size === a.length),
       hidden: z
         .array(z.enum(keys))

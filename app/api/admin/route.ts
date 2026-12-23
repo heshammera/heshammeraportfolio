@@ -1,5 +1,5 @@
 import { db, read, save, cloud } from "../../store";
-import { siteSchema } from "../../model";
+import { schema, siteSchema } from "../../model";
 import { randomUUID } from "node:crypto";
 import sharp from "sharp";
 export const dynamic = "force-dynamic";
@@ -31,6 +31,18 @@ export async function GET(request: Request) {
       ? Response.json(row, { headers: { "Cache-Control": "no-store" } })
       : fail(404);
   }
+  const proposals = sql
+    ? (await sql`select body from hm_project_drafts order by slug`).flatMap(
+        ({ body }) => {
+          const item = schema.safeParse(body);
+          return item.success &&
+            !item.data.published &&
+            item.data.category === "systems"
+            ? [item.data]
+            : [];
+        },
+      )
+    : [];
   const history = sql
     ? await sql`select revision,created from hm_history order by created desc limit 20`
     : [];
@@ -47,7 +59,16 @@ export async function GET(request: Request) {
     ? await sql`select * from hm_requests order by created desc limit 100`
     : [];
   return Response.json(
-    { ...(await read()), counts, requests, cloud, daily, assets, history },
+    {
+      ...(await read()),
+      counts,
+      requests,
+      cloud,
+      daily,
+      assets,
+      history,
+      proposals,
+    },
     { headers: { "Cache-Control": "no-store" } },
   );
 }

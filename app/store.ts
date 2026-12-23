@@ -19,6 +19,7 @@ export async function db() {
     max: 2,
   }));
   ready ??= (async () => {
+    await sql`CREATE TABLE IF NOT EXISTS hm_project_drafts(slug text PRIMARY KEY,body jsonb NOT NULL)`;
     await sql`CREATE TABLE IF NOT EXISTS hm_access(id integer PRIMARY KEY CHECK(id=1),tag text NOT NULL,salt text NOT NULL,verifier text NOT NULL)`;
     await sql`CREATE TABLE IF NOT EXISTS hm_history(revision uuid PRIMARY KEY,created timestamptz DEFAULT now(),body jsonb NOT NULL)`;
     await sql`CREATE TABLE IF NOT EXISTS hm_daily(day date,event text,amount bigint NOT NULL DEFAULT 1,PRIMARY KEY(day,event))`;
