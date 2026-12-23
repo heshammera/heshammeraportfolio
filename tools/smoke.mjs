@@ -20,6 +20,7 @@ try {
       "/",
       "/ar",
       "/projects",
+      "/ar/projects",
       "/ar/projects/quraa",
       "/cv",
       "/ar/cv",
@@ -54,6 +55,42 @@ try {
       );
     }
   }
+  await page.goto(base + "/ar/projects?category=web");
+  await page.getByRole("searchbox").fill("موسوعة");
+  await page.locator("article").first().waitFor();
+  await page.waitForFunction(
+    () => document.querySelectorAll("article").length === 1,
+  );
+  await page.locator(".language").click();
+  await page.waitForURL(
+    (url) =>
+      url.pathname === "/projects" && url.searchParams.get("q") === "موسوعة",
+  );
+  assert.equal(await page.locator("article").count(), 1);
+  await page.locator("article .detail").click();
+  await page.locator(".language").click();
+  await page.getByText("العودة للنتائج").click();
+  assert.equal(await page.getByRole("searchbox").inputValue(), "موسوعة");
+  await page.getByText("مسح الفلاتر").click();
+  assert.equal(
+    await page.locator("article").count(),
+    projects.filter((p) => p.published).length,
+  );
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.locator(".hamburger").click();
+  await page.keyboard.press("Tab");
+  assert.ok(
+    await page
+      .locator(".menu a")
+      .first()
+      .evaluate((a) => document.activeElement === a),
+  );
+  await page.keyboard.press("Escape");
+  assert.equal(await page.locator(".menu").isVisible(), false);
+  await page.setViewportSize({ width: 1366, height: 850 });
+  const nav = await page.locator("nav").boundingBox(),
+    logo = await page.locator(".logo").boundingBox();
+  assert.ok(Math.abs(nav.x + nav.width - logo.x - logo.width) < 1);
   await page.goto(base + "/projects");
   await page.getByRole("searchbox").fill("SemSema");
   await page.waitForFunction(

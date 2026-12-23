@@ -1,3 +1,4 @@
+import { readFilters, suffix, type Search } from "./archive";
 import { Fragment, type CSSProperties } from "react";
 import { accents, defaults, copy, type Section } from "./model";
 import type { Site } from "./model";
@@ -11,6 +12,7 @@ import { visible, cloud } from "./store";
 import { Lang, root, tx, categories } from "./model";
 import {
   Header,
+  ArchiveState,
   Grid,
   Events,
   Live,
@@ -23,18 +25,20 @@ const defaultCV = "/Hesham-Mera-Graphic-Designer-CV.docx";
 export async function SitePage({
   l,
   path = "",
-  initial = "",
+  search = {},
   draft,
 }: {
   l: Lang;
   path?: string;
-  initial?: string;
+  search?: Search;
   draft?: Site;
 }) {
   const t = tx(l),
     i = l === "ar" ? 1 : 0,
     r = root(l),
     { projects, profile: s, design } = draft ?? (await visible());
+  const filters = readFilters(search, projects),
+    query = suffix(filters);
   const config = design ?? defaults,
     hidden = config.hidden;
   const contactUrl = hidden.includes("contact")
@@ -441,206 +445,213 @@ export async function SitePage({
           : undefined
       }
     >
-      <Header lang={l} path={path} hidden={hidden} contactUrl={contactUrl} />
-      {!draft && <Events page={p?.slug || path.slice(1) || "home"} />}
-      <main id="main" className={"wrap " + (cv ? "cv" : "")}>
-        {!path && (
-          <>
-            {hidden.includes("hero") && (
-              <h1>{t("Hesham Mera", "هشام ميرة")}</h1>
-            )}
-            <script
-              type="application/ld+json"
-              dangerouslySetInnerHTML={{
-                __html: JSON.stringify({
-                  "@context": "https://schema.org",
-                  "@type": "Person",
-                  name: "Hesham Ashraf Mera",
-                  image: new URL(
-                    s.portrait || "/generated/portrait-0.webp",
-                    base,
-                  ).href,
-                  alternateName: "Hesham Mera",
-                  url: base,
-                  sameAs: s.socials.map((a) => a[1]),
-                  jobTitle: (s.headline ?? copy.headline)[i],
-                }).replace(/</g, "\\u003c"),
-              }}
-            />
-            {config.order
-              .filter((k) => !hidden.includes(k))
-              .map((k) => (
-                <Fragment key={k}>{blocks[k]}</Fragment>
-              ))}
-          </>
-        )}
-        {list && (
-          <section>
-            <h1>{t("Project archive", "معرض الأعمال")}</h1>
-            <Grid projects={projects} l={l} filter initial={initial} />
-          </section>
-        )}
-        {cv && (
-          <>
-            <section>
-              <div className="row">
-                <h1>{t("Hesham Ashraf Mera", "هشام أشرف ميرة")}</h1>
-                <div className="actions print-controls">
-                  <a
-                    className="detail"
-                    download
-                    href={cvDownload}
-                    data-event="download"
-                  >
-                    {cvDownload.endsWith(".pdf")
-                      ? t("Download CV · PDF", "تحميل السيرة · PDF")
-                      : t("Download CV · Word", "تحميل السيرة · Word")}{" "}
-                    <Arrow direction="down" />
-                  </a>
-                  <Print l={l} />
+      <ArchiveState initial={filters}>
+        <Header lang={l} path={path} hidden={hidden} contactUrl={contactUrl} />
+        {!draft && <Events page={p?.slug || path.slice(1) || "home"} />}
+        <main id="main" className={"wrap " + (cv ? "cv" : "")}>
+          {!path && (
+            <>
+              {hidden.includes("hero") && (
+                <h1>{t("Hesham Mera", "هشام ميرة")}</h1>
+              )}
+              <script
+                type="application/ld+json"
+                dangerouslySetInnerHTML={{
+                  __html: JSON.stringify({
+                    "@context": "https://schema.org",
+                    "@type": "Person",
+                    name: "Hesham Ashraf Mera",
+                    image: new URL(
+                      s.portrait || "/generated/portrait-0.webp",
+                      base,
+                    ).href,
+                    alternateName: "Hesham Mera",
+                    url: base,
+                    sameAs: s.socials.map((a) => a[1]),
+                    jobTitle: (s.headline ?? copy.headline)[i],
+                  }).replace(/</g, "\\u003c"),
+                }}
+              />
+              {config.order
+                .filter((k) => !hidden.includes(k))
+                .map((k) => (
+                  <Fragment key={k}>{blocks[k]}</Fragment>
+                ))}
+            </>
+          )}
+          {list && (
+            <section className="archive">
+              <h1>{t("Project archive", "معرض الأعمال")}</h1>
+              <Grid projects={projects} l={l} filter />
+            </section>
+          )}
+          {cv && (
+            <>
+              <section>
+                <div className="row">
+                  <h1>{t("Hesham Ashraf Mera", "هشام أشرف ميرة")}</h1>
+                  <div className="actions print-controls">
+                    <a
+                      className="detail"
+                      download
+                      href={cvDownload}
+                      data-event="download"
+                    >
+                      {cvDownload.endsWith(".pdf")
+                        ? t("Download CV · PDF", "تحميل السيرة · PDF")
+                        : t("Download CV · Word", "تحميل السيرة · Word")}{" "}
+                      <Arrow direction="down" />
+                    </a>
+                    <Print l={l} />
+                  </div>
                 </div>
+                <strong>
+                  {t(
+                    "Freelance Senior Graphic Designer · Brand Identity · Packaging · UI/UX",
+                    "مصمم جرافيك أول مستقل · الهوية البصرية · التغليف · تصميم واجهات وتجربة المستخدم",
+                  )}
+                </strong>
+                <p>
+                  {s.email} · <bdi>+{s.phone}</bdi> (WhatsApp) ·{" "}
+                  <bdi>+{s.second}</bdi> · {t("Giza, Egypt", "الجيزة، مصر")}
+                </p>
+                <p>{s.about[i]}</p>
+                <div className="actions">
+                  {s.socials
+                    .filter(([label]) =>
+                      ["LinkedIn", "Behance", "GitHub"].includes(label),
+                    )
+                    .map(([label, href]) => (
+                      <a key={label} href={href}>
+                        {label} <Arrow />
+                      </a>
+                    ))}
+                </div>
+              </section>
+              {years}
+              <div className="cv-more">
+                {skills}
+                {background}
               </div>
-              <strong>
-                {t(
-                  "Freelance Senior Graphic Designer · Brand Identity · Packaging · UI/UX",
-                  "مصمم جرافيك أول مستقل · الهوية البصرية · التغليف · تصميم واجهات وتجربة المستخدم",
-                )}
-              </strong>
-              <p>
-                {s.email} · <bdi>+{s.phone}</bdi> (WhatsApp) ·{" "}
-                <bdi>+{s.second}</bdi> · {t("Giza, Egypt", "الجيزة، مصر")}
-              </p>
-              <p>{s.about[i]}</p>
-              <div className="actions">
-                {s.socials
-                  .filter(([label]) =>
-                    ["LinkedIn", "Behance", "GitHub"].includes(label),
-                  )
-                  .map(([label, href]) => (
-                    <a key={label} href={href}>
-                      {label} <Arrow />
+              <section>
+                <h2>{t("Selected work", "أعمال مختارة")}</h2>
+                {projects
+                  .filter((a) => a.featured)
+                  .map((a) => (
+                    <a key={a.slug} href={work + "/" + a.slug}>
+                      {a[l].title} <Arrow />　
                     </a>
                   ))}
-              </div>
-            </section>
-            {years}
-            <div className="cv-more">
-              {skills}
-              {background}
-            </div>
-            <section>
-              <h2>{t("Selected work", "أعمال مختارة")}</h2>
-              {projects
-                .filter((a) => a.featured)
-                .map((a) => (
-                  <a key={a.slug} href={work + "/" + a.slug}>
-                    {a[l].title} <Arrow />　
-                  </a>
-                ))}
-            </section>
-          </>
-        )}
-        {p && (
-          <>
-            <section className="case">
-              <a href={work}>
-                <Arrow direction="back" /> {t("All projects", "كل المشاريع")}
-              </a>
-              <h1>{p[l].title}</h1>
-              <div className="eyebrow">
-                {[
-                  categories[p.category][i],
-                  p.year,
-                  p.status === "design" ? t("Design study", "دراسة تصميم") : "",
-                ]
-                  .filter(Boolean)
-                  .join(" / ")}
-              </div>
-              <p className="lead">{p[l].summary}</p>
-              {(p[l].role || p.stack) && (
-                <dl className="credits">
+              </section>
+            </>
+          )}
+          {p && (
+            <>
+              <section className="case">
+                <a href={work + query}>
+                  <Arrow direction="back" />{" "}
+                  {query
+                    ? t("Back to results", "العودة للنتائج")
+                    : t("All projects", "كل المشاريع")}
+                </a>
+                <h1>{p[l].title}</h1>
+                <div className="eyebrow">
                   {[
-                    [t("My role", "دوري"), p[l].role],
-                    [t("Tools & technology", "الأدوات والتقنيات"), p.stack],
+                    categories[p.category][i],
+                    p.year,
+                    p.status === "design"
+                      ? t("Design study", "دراسة تصميم")
+                      : "",
+                  ]
+                    .filter(Boolean)
+                    .join(" / ")}
+                </div>
+                <p className="lead">{p[l].summary}</p>
+                {(p[l].role || p.stack) && (
+                  <dl className="credits">
+                    {[
+                      [t("My role", "دوري"), p[l].role],
+                      [t("Tools & technology", "الأدوات والتقنيات"), p.stack],
+                    ].map(
+                      ([key, val]) =>
+                        val && (
+                          <div key={key}>
+                            <dt>{key}</dt>
+                            <dd>{val}</dd>
+                          </div>
+                        ),
+                    )}
+                  </dl>
+                )}
+                <div className="actions">
+                  <Live p={p} l={l} />
+                  {[
+                    ["GitHub", p.github],
+                    ["Figma", p.figma],
+                    [t("Video", "فيديو"), p.video],
+                    [t("Try demo", "نسخة تجريبية"), p.demo],
                   ].map(
-                    ([key, val]) =>
-                      val && (
-                        <div key={key}>
-                          <dt>{key}</dt>
-                          <dd>{val}</dd>
-                        </div>
+                    ([name, url]) =>
+                      url && (
+                        <a
+                          href={url}
+                          key={name}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                        >
+                          {name} <Arrow />
+                        </a>
                       ),
                   )}
-                </dl>
-              )}
-              <div className="actions">
-                <Live p={p} l={l} />
-                {[
-                  ["GitHub", p.github],
-                  ["Figma", p.figma],
-                  [t("Video", "فيديو"), p.video],
-                  [t("Try demo", "نسخة تجريبية"), p.demo],
-                ].map(
-                  ([name, url]) =>
-                    url && (
-                      <a
-                        href={url}
-                        key={name}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                      >
-                        {name} <Arrow />
-                      </a>
-                    ),
+                </div>
+                {p.video.startsWith("/api/video/") && (
+                  <video
+                    controls
+                    preload="metadata"
+                    src={p.video}
+                    style={{ width: "100%", maxHeight: "70vh" }}
+                  />
                 )}
+                <Gallery p={p} l={l} />
+              </section>
+              <div className="story">
+                {[
+                  [t("Challenge", "التحدي"), p[l].challenge],
+                  [t("Approach", "الحل"), p[l].solution],
+                  [t("Highlights", "أبرز التفاصيل"), p[l].features, "list"],
+                  [t("Impact", "النتائج"), p[l].results],
+                ]
+                  .filter(([, value]) => value)
+                  .map(([name, value, kind], k) => (
+                    <section key={name}>
+                      <h2>
+                        <span>{String(k + 1).padStart(2, "0")}</span>
+                        {name}
+                      </h2>
+                      {kind === "list" ? (
+                        <ul className="tags">
+                          {value.split("·").map((part, j) => (
+                            <li key={j}>{part.trim()}</li>
+                          ))}
+                        </ul>
+                      ) : (
+                        <p>{value}</p>
+                      )}
+                    </section>
+                  ))}
               </div>
-              {p.video.startsWith("/api/video/") && (
-                <video
-                  controls
-                  preload="metadata"
-                  src={p.video}
-                  style={{ width: "100%", maxHeight: "70vh" }}
-                />
-              )}
-              <Gallery p={p} l={l} />
-            </section>
-            <div className="story">
-              {[
-                [t("Challenge", "التحدي"), p[l].challenge],
-                [t("Approach", "الحل"), p[l].solution],
-                [t("Highlights", "أبرز التفاصيل"), p[l].features, "list"],
-                [t("Impact", "النتائج"), p[l].results],
-              ]
-                .filter(([, value]) => value)
-                .map(([name, value, kind], k) => (
-                  <section key={name}>
-                    <h2>
-                      <span>{String(k + 1).padStart(2, "0")}</span>
-                      {name}
-                    </h2>
-                    {kind === "list" ? (
-                      <ul className="tags">
-                        {value.split("·").map((part, j) => (
-                          <li key={j}>{part.trim()}</li>
-                        ))}
-                      </ul>
-                    ) : (
-                      <p>{value}</p>
-                    )}
-                  </section>
-                ))}
-            </div>
-            <section className="row">
-              {contact}
-              {next !== p && (
-                <a href={work + "/" + next.slug}>
-                  {t("Next", "التالي")} · {next[l].title} <Arrow />
-                </a>
-              )}
-            </section>
-          </>
-        )}
-      </main>
+              <section className="row">
+                {contact}
+                {next !== p && (
+                  <a href={work + "/" + next.slug + query}>
+                    {t("Next", "التالي")} · {next[l].title} <Arrow />
+                  </a>
+                )}
+              </section>
+            </>
+          )}
+        </main>
+      </ArchiveState>
       <footer className="wrap row">
         © {new Date().getFullYear()} Hesham Mera{" "}
         <a href="#main">

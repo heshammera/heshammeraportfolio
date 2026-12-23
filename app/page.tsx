@@ -13,10 +13,6 @@ export async function generateMetadata() {
     profile.seoTitle?.[0],
   );
 }
-export default async function Page({
-  searchParams,
-}: {
-  searchParams: Promise<{ category?: string }>;
-}) {
-  return <SitePage l={l} path="" initial={(await searchParams).category} />;
+export default function Page() {
+  return <SitePage l={l} path="" />;
 }

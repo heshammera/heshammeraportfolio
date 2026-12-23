@@ -1,3 +1,4 @@
+import type { Search } from "../../archive";
 import { SitePage } from "../../site";
 import { metadataFor } from "../../meta";
 const l = "en";
@@ -16,6 +17,15 @@ export async function generateMetadata({ params }: Props) {
       )
     : {};
 }
-export default async function Page({ params }: Props) {
-  return <SitePage l={l} path={"/projects/" + (await params).slug} />;
+export default async function Page({
+  params,
+  searchParams,
+}: Props & { searchParams: Promise<Search> }) {
+  return (
+    <SitePage
+      l={l}
+      search={await searchParams}
+      path={"/projects/" + (await params).slug}
+    />
+  );
 }

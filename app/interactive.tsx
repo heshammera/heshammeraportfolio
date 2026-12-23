@@ -1,7 +1,35 @@
 "use client";
 import { Arrow } from "./arrow";
-import { useEffect, useRef, useState } from "react";
+import {
+  createContext,
+  useContext,
+  useEffect,
+  useRef,
+  useState,
+  type ReactNode,
+} from "react";
 import { categories, Lang, Project, root, Site, tx } from "./model";
+import { suffix, matches, type Filters } from "./archive";
+const Archive = createContext<{
+  filters: Filters;
+  change: (value: Filters) => void;
+}>({ filters: { category: "", q: "" }, change: () => {} });
+export function ArchiveState({
+  initial,
+  children,
+}: {
+  initial: Filters;
+  children: ReactNode;
+}) {
+  const [filters, set] = useState(initial);
+  function change(value: Filters) {
+    set(value);
+    history.replaceState(null, "", location.pathname + suffix(value));
+  }
+  return (
+    <Archive.Provider value={{ filters, change }}>{children}</Archive.Provider>
+  );
+}
 export function Events({ page }: { page: string }) {
   useEffect(() => {
     const hit = (event: string, path: string) => {
@@ -32,26 +60,60 @@ export function Header({
   const t = tx(lang),
     home = root(lang) + "/";
   const [open, toggle] = useState(false);
+  const { filters } = useContext(Archive),
+    query = suffix(filters);
+  const menuButton = useRef<HTMLButtonElement>(null),
+    nav = useRef<HTMLElement>(null);
+  useEffect(() => {
+    if (!open) return;
+    function outside(e: Event) {
+      if (!nav.current?.contains(e.target as Node)) toggle(false);
+    }
+    document.addEventListener("pointerdown", outside);
+    document.addEventListener("focusin", outside);
+    return () => {
+      document.removeEventListener("pointerdown", outside);
+      document.removeEventListener("focusin", outside);
+    };
+  }, [open]);
   return (
     <header
       onKeyDown={(e) => {
-        if (e.key === "Escape") toggle(false);
+        if (e.key === "Escape" && open) {
+          toggle(false);
+          menuButton.current?.focus();
+        }
       }}
     >
       <a className="skip" href="#main">
         {t("Skip to content", "انتقل للمحتوى")}
       </a>
-      <nav className="wrap">
+      <nav className="wrap" ref={nav}>
         <a className="logo" href={home} aria-label="Hesham Mera">
           <img src="/icon.svg" width="44" height="44" alt="" />
           Hesham Mera
         </a>
+        <button
+          ref={menuButton}
+          aria-expanded={open}
+          aria-controls="navigation"
+          className="hamburger"
+          onClick={() => toggle(!open)}
+          aria-label={t("Menu", "القائمة")}
+        >
+          {open ? "×" : "☰"}
+        </button>
         <div
           className={"menu " + (open ? "open" : "")}
           id="navigation"
           onClick={() => toggle(false)}
         >
-          <a href={home + "projects"}>{t("Work", "الأعمال")}</a>
+          <a
+            href={home + "projects" + query}
+            aria-current={path === "/projects" ? "page" : undefined}
+          >
+            {t("Work", "الأعمال")}
+          </a>
           {!hidden.includes("about") && (
             <a href={home + "#about"}>{t("About", "عنّي")}</a>
           )}
@@ -63,7 +125,7 @@ export function Header({
           )}
         </div>
         <a
-          href={(lang === "en" ? "/ar" : "") + (path || "/")}
+          href={(lang === "en" ? "/ar" : "") + (path || "/") + query}
           className="language"
         >
           {t("عربي", "EN")}
@@ -71,15 +133,6 @@ export function Header({
         <a href={contactUrl} className="talk" onClick={() => toggle(false)}>
           {t("Let’s talk", "تواصل معي")} <Arrow />
         </a>
-        <button
-          aria-expanded={open}
-          aria-controls="navigation"
-          className="hamburger"
-          onClick={() => toggle(!open)}
-          aria-label={t("Menu", "القائمة")}
-        >
-          {open ? "×" : "☰"}
-        </button>
       </nav>
     </header>
   );
@@ -102,66 +155,79 @@ export function Grid({
   projects,
   l,
   filter = false,
-  initial = "",
 }: {
   projects: Project[];
   l: Lang;
   filter?: boolean;
-  initial?: string;
 }) {
   const t = tx(l),
     cats = [...new Set(projects.map((p) => p.category))];
-  const [cat, set] = useState<string>(
-    cats.some((k) => k === initial) ? initial : "",
-  );
-  const [q, search] = useState("");
-  const shown = projects.filter(
-    (p) =>
-      (!cat || cat === p.category) &&
-      [p[l].title, p[l].summary, p.stack, p[l].features, p.en.title, p.ar.title]
-        .join(" ")
-        .toLowerCase()
-        .includes(q.toLowerCase().trim()),
-  );
+  const { filters, change } = useContext(Archive);
+  const { category: cat, q } = filters;
+  const query = filter ? suffix(filters) : "";
+  const shown = filter ? projects.filter((p) => matches(p, filters)) : projects;
   return (
     <>
       {filter && (
-        <div className="filters">
-          {["", ...cats].map((c) => (
-            <button
-              key={c}
-              aria-pressed={cat === c}
-              onClick={() => {
-                set(c);
-                history.replaceState(
-                  null,
-                  "",
-                  location.pathname + (c ? "?category=" + c : ""),
-                );
-              }}
+        <div className="archive-controls">
+          <div className="filters">
+            <label className="search-field">
+              <svg
+                width="19"
+                height="19"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="1.8"
+                aria-hidden="true"
+              >
+                <circle cx="10" cy="10" r="7" />
+                <path d="m15 15 6 6" />
+              </svg>
+              <input
+                type="search"
+                value={q}
+                maxLength={100}
+                placeholder={t("Search projects", "بحث في المشاريع")}
+                aria-label={t("Search projects", "بحث في المشاريع")}
+                onChange={(e) => change({ ...filters, q: e.target.value })}
+              />
+            </label>
+            <div
+              className="categories"
+              role="group"
+              aria-label={t("Filter by category", "تصفية حسب التصنيف")}
             >
-              {c
-                ? t(
-                    ...(categories[c as Project["category"]] as [
-                      string,
-                      string,
-                    ]),
-                  )
-                : t("All", "الكل")}
-            </button>
-          ))}
-          <input
-            type="search"
-            value={q}
-            placeholder={t("Search projects", "بحث في المشاريع")}
-            aria-label={t("Search projects", "بحث في المشاريع")}
-            onChange={(e) => search(e.target.value)}
-          />
+              {["", ...cats].map((c) => (
+                <button
+                  key={c}
+                  aria-pressed={cat === c}
+                  onClick={() => change({ ...filters, category: c })}
+                >
+                  {c
+                    ? categories[c as Project["category"]][l === "ar" ? 1 : 0]
+                    : t("All", "الكل")}
+                </button>
+              ))}
+            </div>
+          </div>
+          <div className="result-summary">
+            <span role="status">
+              {t("Showing", "عرض")} <strong>{shown.length}</strong>{" "}
+              {t("of", "من")} {projects.length}
+            </span>
+            {query && (
+              <button onClick={() => change({ category: "", q: "" })}>
+                {t("Clear filters", "مسح الفلاتر")}{" "}
+                <span aria-hidden="true">×</span>
+              </button>
+            )}
+          </div>
         </div>
       )}
       <div className="grid">
         {shown.map((p, i) => {
-          const url = root(l) + "/projects/" + p.slug;
+          const url = root(l) + "/projects/" + p.slug + query;
           return (
             <article key={p.slug}>
               <a
@@ -172,7 +238,23 @@ export function Grid({
               >
                 {p.images.length > 1 && (
                   <span className="media-count">
-                    {p.images.length} {t("views", "لقطات")}
+                    <svg
+                      width="15"
+                      height="15"
+                      viewBox="0 0 20 20"
+                      stroke="currentColor"
+                      strokeWidth="1.4"
+                      fill="none"
+                      aria-hidden="true"
+                    >
+                      <rect x="5" y="3" width="12" height="12" rx="2" />
+                      <path d="M2 6v10q0 2 2 2h10M6 12l4-4 3 3 2-2 2 2" />
+                    </svg>
+                    {l === "ar" && p.images.length === 2
+                      ? "صورتان"
+                      : p.images.length +
+                        " " +
+                        t("images", p.images.length > 10 ? "صورة" : "صور")}
                   </span>
                 )}
                 {p.slug === "gedo-nahnooh" && (
@@ -191,12 +273,9 @@ export function Grid({
                   alt={p[l].title}
                 />
               </a>
-              <div className="row">
-                <span className="eyebrow">
-                  {categories[p.category][l === "ar" ? 1 : 0]}{" "}
-                  {p.stack && " / " + p.stack}
-                </span>
-                <Live p={p} l={l} />
+              <div className="card-meta">
+                <span>{categories[p.category][l === "ar" ? 1 : 0]}</span>
+                {p.stack && <bdi>{p.stack}</bdi>}
               </div>
               <h3>
                 <a href={url}>{p[l].title}</a>
@@ -212,12 +291,21 @@ export function Grid({
                     ))}
                 </ul>
               )}
-              <a href={url} className="detail">
-                {t("View case study", "تفاصيل المشروع")}{" "}
-                <span>
-                  <Arrow />
-                </span>
-              </a>
+              <div className="card-actions">
+                <a
+                  href={url}
+                  className="detail"
+                  aria-label={
+                    t("View case study", "تفاصيل المشروع") + " · " + p[l].title
+                  }
+                >
+                  {t("View case study", "تفاصيل المشروع")}{" "}
+                  <span>
+                    <Arrow />
+                  </span>
+                </a>
+                <Live p={p} l={l} />
+              </div>
             </article>
           );
         })}
@@ -322,7 +410,7 @@ export function Gallery({ p, l }: { p: Project; l: Lang }) {
               className="frame"
               onClick={() => dialog.current?.showModal()}
             >
-              <img src={p.images[index]} alt={alt} />
+              <img key={p.images[index]} src={p.images[index]} alt={alt} />
             </button>
           )}
         </div>
@@ -379,7 +467,7 @@ export function Gallery({ p, l }: { p: Project; l: Lang }) {
             </>
           )}
         </div>
-        <img src={p.images[index]} alt={alt} />
+        <img key={p.images[index]} src={p.images[index]} alt={alt} />
       </dialog>
     </div>
   );
