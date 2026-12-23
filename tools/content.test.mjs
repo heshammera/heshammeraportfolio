@@ -29,3 +29,43 @@ test("preserve the original 49 images and valid uploaded paths", () => {
       if (file.startsWith("/work/"))
         assert.ok(existsSync("public" + file), file);
 });
+import { defaults } from "../app/model.ts";
+test("custom order, visibility and theme validation", () => {
+  const check = (patch) =>
+    siteSchema.safeParse({
+      profile,
+      projects,
+      design: { ...defaults, ...patch },
+    }).success;
+  assert.ok(
+    check({
+      order: [...defaults.order].reverse(),
+      hidden: ["hero", "skills"],
+      accent: "mint",
+    }),
+  );
+  for (const invalid of [
+    { order: ["hero"] },
+    { order: defaults.order.map(() => "hero") },
+    { hidden: defaults.order },
+    { hidden: ["unknown"] },
+    { accent: "red;" },
+    { weight: 0 },
+    { size: 120 },
+  ])
+    assert.equal(check(invalid), false);
+});
+test("only uploaded MP4 and https video links are accepted", () => {
+  for (const video of [
+    "/api/video/76f15b0b-d562-42ec-a442-6da3f2219209.mp4",
+    "https://example.org/a.mp4",
+    "/api/video/../demo.mp4",
+    "javascript:bad",
+  ]) {
+    assert.equal(
+      siteSchema.safeParse({ profile, projects: [{ ...projects[0], video }] })
+        .success,
+      !video.includes("..") && !video.startsWith("javascript"),
+    );
+  }
+});

@@ -1,3 +1,6 @@
+import { Fragment, type CSSProperties } from "react";
+import { accents, defaults, copy, type Section } from "./model";
+import type { Site } from "./model";
 import { Specialties } from "./specialties";
 import "./hero.css";
 import "./work.css";
@@ -21,18 +24,24 @@ export async function SitePage({
   l,
   path = "",
   initial = "",
+  draft,
 }: {
   l: Lang;
   path?: string;
   initial?: string;
+  draft?: Site;
 }) {
   const t = tx(l),
     i = l === "ar" ? 1 : 0,
     r = root(l),
-    { projects, profile: s } = await visible();
+    { projects, profile: s, design } = draft ?? (await visible());
+  const config = design ?? defaults,
+    hidden = config.hidden;
+  const contactUrl = hidden.includes("contact")
+    ? "mailto:" + s.email
+    : r + "/#contact";
   const cvDownload = s.cvPath || defaultCV;
   const work = r + "/projects",
-    home = r + "/",
     cv = path === "/cv",
     list = path === "/projects";
   const index = projects.findIndex((p) => path === "/projects/" + p.slug);
@@ -40,7 +49,7 @@ export async function SitePage({
     next = projects[(index + 1) % projects.length];
   if (path && !cv && !list && !p) notFound();
   const contact = (
-    <a className="primary" href={home + "#contact"}>
+    <a className="primary" href={contactUrl}>
       {t("Discuss a project", "ناقش مشروعك معي")} <Arrow />
     </a>
   );
@@ -122,27 +131,11 @@ export async function SitePage({
       )}
     </>
   );
-  return (
-    <>
-      <Header lang={l} path={path} />
-      <Events page={p?.slug || path.slice(1) || "home"} />
-      <main id="main" className={"wrap " + (cv ? "cv" : "")}>
-        {!path && (
+  const blocks: Partial<Record<Section, React.ReactNode>> = path
+    ? {}
+    : {
+        hero: (
           <>
-            <script
-              type="application/ld+json"
-              dangerouslySetInnerHTML={{
-                __html: JSON.stringify({
-                  "@context": "https://schema.org",
-                  "@type": "Person",
-                  name: "Hesham Ashraf Mera",
-                  alternateName: "Hesham Mera",
-                  url: base,
-                  sameAs: s.socials.map((a) => a[1]),
-                  jobTitle: "Freelance Senior Graphic Designer",
-                }).replace(/</g, "\\u003c"),
-              }}
-            />
             <div className="hero">
               <div className="sky" aria-hidden="true">
                 <div className="stars" />
@@ -155,7 +148,13 @@ export async function SitePage({
                   height="1024"
                   src={s.portrait || "/generated/portrait-0.webp"}
                   alt={t("Hesham Mera", "هشام ميرة")}
-                  fetchPriority="high"
+                  fetchPriority={
+                    config.order.filter((x) => !hidden.includes(x))[0] ===
+                    "hero"
+                      ? "high"
+                      : "auto"
+                  }
+                  decoding="async"
                 />
                 <div className="location">
                   <svg
@@ -181,16 +180,14 @@ export async function SitePage({
                     <i aria-hidden="true" />
                   </em>
                 </h1>
-                <strong>
-                  {t(
-                    "Freelance Senior Graphic Designer",
-                    "مصمم جرافيك أول مستقل",
-                  )}
-                </strong>
+                <strong>{(s.headline ?? copy.headline)[i]}</strong>
                 <Specialties l={l} />
                 <p>{s.intro[i]}</p>
                 <div className="actions">
-                  <a className="primary" href="#projects">
+                  <a
+                    className="primary"
+                    href={hidden.includes("projects") ? work : "#projects"}
+                  >
                     {t("Explore work", "تصفح الأعمال")}{" "}
                     <Arrow direction="down" />
                   </a>
@@ -213,15 +210,22 @@ export async function SitePage({
                       <path d="M10 2v11m-4-4 4 4 4-4M3 13v4h14v-4" />
                     </svg>
                   </a>
-                  <a className="talk-link" href="#contact">
+                  <a
+                    className="talk-link"
+                    href={hidden.includes("contact") ? contactUrl : "#contact"}
+                  >
                     {t("Let’s talk", "تواصل معي")} <Arrow />
                   </a>
                 </div>
               </div>
             </div>
+          </>
+        ),
+        stats: (
+          <>
             <div className="stats">
               {[
-                ["15", t("Years in design", "سنة في التصميم")],
+                [s.years ?? "15", t("Years in design", "سنة في التصميم")],
                 [projects.length, t("Project collections", "مجموعة أعمال")],
                 [
                   projects.filter((x) => x.status === "live").length,
@@ -233,6 +237,10 @@ export async function SitePage({
                 </div>
               ))}
             </div>
+          </>
+        ),
+        projects: (
+          <>
             <section id="projects">
               <div className="row">
                 <h2>{t("Selected work", "أعمال مختارة")}</h2>
@@ -246,6 +254,10 @@ export async function SitePage({
                 {t("Browse all projects", "تصفح كل المشاريع")} <Arrow />
               </a>
             </section>
+          </>
+        ),
+        about: (
+          <>
             <section id="about" className="bio">
               <div>
                 <small>{t("About me", "عنّي")}</small>
@@ -253,12 +265,16 @@ export async function SitePage({
                 <p className="lead">{s.about[i]}</p>
                 <div className="actions">
                   {resume}
-                  <a className="detail" href="#experience">
-                    {t("Experience", "الخبرات")} <Arrow direction="down" />
-                  </a>
-                  <a className="detail" href="#skills">
-                    {t("Skills", "المهارات")} <Arrow direction="down" />
-                  </a>
+                  {!hidden.includes("experience") && (
+                    <a className="detail" href="#experience">
+                      {t("Experience", "الخبرات")} <Arrow direction="down" />
+                    </a>
+                  )}
+                  {!hidden.includes("skills") && (
+                    <a className="detail" href="#skills">
+                      {t("Skills", "المهارات")} <Arrow direction="down" />
+                    </a>
+                  )}
                 </div>
               </div>
               <div className="samples">
@@ -281,9 +297,13 @@ export async function SitePage({
                 })}
               </div>
             </section>
-            {years}
-            {skills}
-            {background}
+          </>
+        ),
+        experience: <>{years}</>,
+        skills: <>{skills}</>,
+        background: <>{background}</>,
+        services: (
+          <>
             <section id="services">
               <h2>{t("Services", "الخدمات")}</h2>
               <div className="cols">
@@ -295,29 +315,14 @@ export async function SitePage({
                 ))}
               </div>
             </section>
+          </>
+        ),
+        process: (
+          <>
             <section>
               <h2>{t("How I work", "طريقة العمل")}</h2>
               <div className="cols">
-                {[
-                  [
-                    "Discover",
-                    "فهم الاحتياج",
-                    "Agree on the audience, constraints and definition of success.",
-                    "نحدد الجمهور والقيود ومعيار نجاح المشروع.",
-                  ],
-                  [
-                    "Design",
-                    "التصميم",
-                    "Review the visual direction and prototype the main journey.",
-                    "نراجع الاتجاه البصري ونجرب المسار الرئيسي.",
-                  ],
-                  [
-                    "Deliver",
-                    "التسليم",
-                    "Test the details and hand over the agreed files or working site.",
-                    "نختبر التفاصيل ونسلّم الملفات أو الموقع المتفق عليه.",
-                  ],
-                ].map((a) => (
+                {(s.process ?? copy.process).map((a) => (
                   <div key={a[0]}>
                     <h3>{a[i]}</h3>
                     <p>{a[i + 2]}</p>
@@ -325,12 +330,20 @@ export async function SitePage({
                 ))}
               </div>
             </section>
+          </>
+        ),
+        clients: (
+          <>
             {!!s.clients.length && (
               <section>
                 <h2>{t("Clients", "العملاء")}</h2>
                 {s.clients.join(" · ")}
               </section>
             )}
+          </>
+        ),
+        testimonials: (
+          <>
             {!!s.testimonials.length && (
               <section>
                 <h2>{t("Client feedback", "آراء العملاء")}</h2>
@@ -341,6 +354,10 @@ export async function SitePage({
                 ))}
               </section>
             )}
+          </>
+        ),
+        certificates: (
+          <>
             {!!s.certificates.length && (
               <section>
                 <h2>{t("Certificates", "الشهادات")}</h2>
@@ -351,6 +368,10 @@ export async function SitePage({
                 ))}
               </section>
             )}
+          </>
+        ),
+        articles: (
+          <>
             {!!s.articles.length && (
               <section>
                 <h2>{t("Notes", "مقالات")}</h2>
@@ -362,28 +383,23 @@ export async function SitePage({
                 ))}
               </section>
             )}
+          </>
+        ),
+        faq: (
+          <>
             <section>
               <h2>{t("Common questions", "أسئلة شائعة")}</h2>
-              {[
-                [
-                  "What should I send first?",
-                  "ماذا أرسل في البداية؟",
-                  "Share your goal, target audience, timing and any examples you like.",
-                  "أرسل هدف المشروع والجمهور والموعد وأمثلة قريبة من ذوقك.",
-                ],
-                [
-                  "Can you handle both design and development?",
-                  "هل يمكن الجمع بين التصميم والتطوير؟",
-                  "Yes. We can plan the identity, interface and implementation together or focus on a single stage.",
-                  "نعم، يمكن التخطيط للهوية والواجهات والتنفيذ معًا أو التركيز على مرحلة واحدة.",
-                ],
-              ].map((a) => (
+              {(s.faq ?? copy.faq).map((a) => (
                 <details key={a[0]}>
                   <summary>{a[i]}</summary>
                   <p>{a[i + 2]}</p>
                 </details>
               ))}
             </section>
+          </>
+        ),
+        contact: (
+          <>
             <section id="contact" className="split">
               <div>
                 <h2>{t("Let’s talk", "تواصل معي")}</h2>
@@ -407,8 +423,55 @@ export async function SitePage({
                   ))}
                 </div>
               </div>
-              <Contact cloud={cloud} l={l} s={s} />
+              <Contact cloud={cloud && !draft} l={l} s={s} />
             </section>
+          </>
+        ),
+      };
+  return (
+    <div
+      className={"portfolio" + (design ? " customized" : "")}
+      style={
+        design
+          ? ({
+              "--gold": accents[config.accent][1],
+              "--weight": config.weight,
+              fontSize: config.size,
+            } as CSSProperties)
+          : undefined
+      }
+    >
+      <Header lang={l} path={path} hidden={hidden} contactUrl={contactUrl} />
+      {!draft && <Events page={p?.slug || path.slice(1) || "home"} />}
+      <main id="main" className={"wrap " + (cv ? "cv" : "")}>
+        {!path && (
+          <>
+            {hidden.includes("hero") && (
+              <h1>{t("Hesham Mera", "هشام ميرة")}</h1>
+            )}
+            <script
+              type="application/ld+json"
+              dangerouslySetInnerHTML={{
+                __html: JSON.stringify({
+                  "@context": "https://schema.org",
+                  "@type": "Person",
+                  name: "Hesham Ashraf Mera",
+                  image: new URL(
+                    s.portrait || "/generated/portrait-0.webp",
+                    base,
+                  ).href,
+                  alternateName: "Hesham Mera",
+                  url: base,
+                  sameAs: s.socials.map((a) => a[1]),
+                  jobTitle: (s.headline ?? copy.headline)[i],
+                }).replace(/</g, "\\u003c"),
+              }}
+            />
+            {config.order
+              .filter((k) => !hidden.includes(k))
+              .map((k) => (
+                <Fragment key={k}>{blocks[k]}</Fragment>
+              ))}
           </>
         )}
         {list && (
@@ -531,6 +594,14 @@ export async function SitePage({
                     ),
                 )}
               </div>
+              {p.video.startsWith("/api/video/") && (
+                <video
+                  controls
+                  preload="metadata"
+                  src={p.video}
+                  style={{ width: "100%", maxHeight: "70vh" }}
+                />
+              )}
               <Gallery p={p} l={l} />
             </section>
             <div className="story">
@@ -576,7 +647,7 @@ export async function SitePage({
           {t("Back to top", "للأعلى")} <Arrow direction="up" />
         </a>
       </footer>
-      {!cv && (
+      {!cv && !hidden.includes("contact") && (
         <a
           className="wa"
           aria-label="WhatsApp"
@@ -595,6 +666,6 @@ export async function SitePage({
           </svg>
         </a>
       )}
-    </>
+    </div>
   );
 }

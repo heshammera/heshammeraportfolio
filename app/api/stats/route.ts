@@ -14,6 +14,6 @@ export async function POST(req: Request) {
   )
     return new Response(null, { status: 400 });
   const sql = await db();
-  await sql`insert into hm_events(event,path) values(${event},${path}) on conflict(event,path) do update set amount=hm_events.amount+1`;
+  await sql`with daily as (insert into hm_daily(day,event) values((now() at time zone 'Africa/Cairo')::date,${event}) on conflict(day,event) do update set amount=hm_daily.amount+1) insert into hm_events(event,path) values(${event},${path}) on conflict(event,path) do update set amount=hm_events.amount+1`;
   return new Response(null, { status: 204 });
 }

@@ -630,3 +630,10 @@ body:has(dialog[open]) {
   height: 92%;
   box-shadow: 0 10px 32px #0009;
 }
+
+.portfolio.customized :is(h1, h2, h3) {
+  font-weight: var(--weight);
+}
+.portfolio.customized :is(.lead, .identity p, section p) {
+  font-size: 1.06em;
+}

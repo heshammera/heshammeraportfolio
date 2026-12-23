@@ -75,18 +75,18 @@ try {
   }
   await tab(1);
   await page
-    .locator('button[aria-label="Later image 1"]')
+    .locator('button[aria-label="تأخير الصورة 1"]')
     .first()
     .waitFor({ state: "attached" });
   await page.locator("details button").nth(1).click();
-  await page.locator('button[aria-label="Later image 1"]').click();
+  await page.locator('button[aria-label="تأخير الصورة 1"]').click();
   await tab(2);
   await page.getByLabel("البريد").first().fill("studio@example.org");
   await page
-    .getByLabel("عنوان الرئيسية لمحركات البحث · EN")
+    .getByLabel("عنوان الرئيسية لمحركات البحث · الإنجليزية")
     .fill("Studio preview");
   await page
-    .getByLabel("عنوان الرئيسية لمحركات البحث · AR")
+    .getByLabel("عنوان الرئيسية لمحركات البحث · العربية")
     .fill("تجربة المعاينة");
   await page
     .locator(".profile-form input[type=file]")

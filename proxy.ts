@@ -3,7 +3,7 @@ export function proxy(request: NextRequest) {
   const headers = new Headers(request.headers);
   headers.set(
     "x-language",
-    /^\/ar(\/|$)/.test(request.nextUrl.pathname) ? "ar" : "en",
+    /^\/(ar|admin)(\/|$)/.test(request.nextUrl.pathname) ? "ar" : "en",
   );
   return NextResponse.next({ request: { headers } });
 }

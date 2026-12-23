@@ -1,7 +1,23 @@
-import { categories, type Site } from "../model";
+import { copy, categories, type Site } from "../model";
 type Profile = Site["profile"];
 type Media = "portrait" | "shareImage" | "cvPath";
 const lists = [
+  [
+    "process",
+    "طريقة العمل",
+    "العنوان بالإنجليزية",
+    "العنوان بالعربية",
+    "الوصف بالإنجليزية",
+    "الوصف بالعربية",
+  ],
+  [
+    "faq",
+    "الأسئلة الشائعة",
+    "السؤال بالإنجليزية",
+    "السؤال بالعربية",
+    "الإجابة بالإنجليزية",
+    "الإجابة بالعربية",
+  ],
   [
     "experience",
     "الخبرات",
@@ -13,28 +29,28 @@ const lists = [
   [
     "skills",
     "المهارات",
-    "English",
+    "الإنجليزية",
     "العربية",
     "الأدوات بفواصل إنجليزية",
     "التصنيف",
   ],
-  ["services", "الخدمات", "English", "العربية", "التصنيف"],
+  ["services", "الخدمات", "الإنجليزية", "العربية", "التصنيف"],
   [
     "qualifications",
     "التعليم واللغات والتفرغ",
-    "English",
+    "الإنجليزية",
     "العربية",
     "الوصف بالإنجليزية",
     "الوصف بالعربية",
   ],
-  ["clientWork", "مشاريع العملاء", "English", "العربية"],
+  ["clientWork", "مشاريع العملاء", "الإنجليزية", "العربية"],
   ["socials", "روابط التواصل", "الاسم", "الرابط"],
   ["certificates", "الشهادات", "الاسم", "الرابط"],
-  ["testimonials", "آراء العملاء", "English", "العربية", "الاسم"],
+  ["testimonials", "آراء العملاء", "الإنجليزية", "العربية", "الاسم"],
   [
     "articles",
     "المقالات",
-    "English",
+    "الإنجليزية",
     "العربية",
     "المحتوى بالإنجليزية",
     "المحتوى بالعربية",
@@ -72,6 +88,7 @@ export default function ProfileForm({
       </div>
       {(
         [
+          ["headline", "المسمى المهني في المقدمة"],
           ["intro", "مقدمة الصفحة"],
           ["about", "نبذة عني"],
           ["seoTitle", "عنوان الرئيسية لمحركات البحث"],
@@ -79,15 +96,20 @@ export default function ProfileForm({
         ] as const
       ).map(([key, title]) => (
         <div className="fields" key={key}>
-          {["EN", "AR"].map((lang, i) => (
+          {["الإنجليزية", "العربية"].map((lang, i) => (
             <label key={lang}>
               {title} · {lang}
               <textarea
                 dir={i ? "rtl" : "ltr"}
                 rows={key === "about" ? 6 : 3}
-                value={p[key]?.[i] || ""}
+                value={
+                  (p[key] ?? (key === "headline" ? copy.headline : []))[i] || ""
+                }
                 onChange={(e) => {
-                  const pair = [...(p[key] || ["", ""])];
+                  const pair = [
+                    ...(p[key] ??
+                      (key === "headline" ? copy.headline : ["", ""])),
+                  ];
                   pair[i] = e.target.value;
                   change({ [key]: pair.some(Boolean) ? pair : undefined });
                 }}
@@ -96,6 +118,15 @@ export default function ProfileForm({
           ))}
         </div>
       ))}
+      <label>
+        سنوات الخبرة في الرئيسية
+        <input
+          dir="ltr"
+          maxLength={3}
+          value={p.years ?? "15"}
+          onChange={(e) => change({ years: e.target.value })}
+        />
+      </label>
       <h3>الصور والسيرة الذاتية</h3>
       <p>
         الملفات المرفوعة عامة لمن لديه الرابط. الحد ٤ ملايين بايت للملف. احفظ
@@ -156,7 +187,8 @@ export default function ProfileForm({
         ))}
       </div>
       {lists.map(([key, title, ...fields]) => {
-        const rows = p[key] || [];
+        const rows: string[][] =
+          p[key] ?? (key === "process" || key === "faq" ? copy[key] : []);
         function set(next: string[][]) {
           change({ [key]: next });
         }
@@ -214,6 +246,10 @@ export default function ProfileForm({
                   نقل لأعلى
                 </button>
                 <button
+                  disabled={
+                    rows.length === 1 &&
+                    ["process", "faq", "services"].includes(key)
+                  }
                   onClick={() =>
                     confirm("إزالة هذا الصف؟") &&
                     set(rows.filter((_, k) => i !== k))

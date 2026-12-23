@@ -1,4 +1,38 @@
 import { z } from "zod";
+export const sections = {
+  hero: "المقدمة",
+  stats: "الأرقام",
+  projects: "الأعمال المختارة",
+  about: "عنّي",
+  experience: "الخبرات",
+  skills: "المهارات",
+  background: "المؤهلات وأعمال العملاء",
+  services: "الخدمات",
+  process: "طريقة العمل",
+  clients: "العملاء",
+  testimonials: "آراء العملاء",
+  certificates: "الشهادات",
+  articles: "المقالات",
+  faq: "الأسئلة الشائعة",
+  contact: "التواصل",
+};
+export type Section = keyof typeof sections;
+export const keys = Object.keys(sections) as Section[];
+export const accents = {
+  gold: ["ذهبي", "#e2c38c"],
+  mint: ["نعناعي", "#81e3bf"],
+  blue: ["سماوي", "#98ceff"],
+  rose: ["وردي", "#ffacbf"],
+  lilac: ["بنفسجي", "#c8b4ff"],
+};
+export const defaults = {
+  order: keys,
+  hidden: [] as Section[],
+  accent: "gold" as keyof typeof accents,
+  weight: 700,
+  size: 16,
+};
+
 export const categories = {
   web: ["Web", "الويب"],
   ui: ["UI/UX", "واجهات"],
@@ -47,7 +81,7 @@ export const schema = z
     url: optional,
     github: optional,
     figma: optional,
-    video: optional,
+    video: optional.or(z.string().regex(/^\/api\/video\/[a-f0-9-]{36}\.mp4$/)),
     demo: optional,
     en: translation,
     ar: translation,
@@ -59,7 +93,51 @@ export const schema = z
 const pair = z.tuple([text, text]);
 const service = z.tuple([text, text, text]);
 const row = z.tuple([text, text, text, text]);
+export const copy = {
+  headline: ["Freelance Senior Graphic Designer", "مصمم جرافيك أول مستقل"],
+  process: [
+    [
+      "Discover",
+      "فهم الاحتياج",
+      "Agree on the audience, constraints and definition of success.",
+      "نحدد الجمهور والقيود ومعيار نجاح المشروع.",
+    ],
+    [
+      "Design",
+      "التصميم",
+      "Review the visual direction and prototype the main journey.",
+      "نراجع الاتجاه البصري ونجرب المسار الرئيسي.",
+    ],
+    [
+      "Deliver",
+      "التسليم",
+      "Test the details and hand over the agreed files or working site.",
+      "نختبر التفاصيل ونسلّم الملفات أو الموقع المتفق عليه.",
+    ],
+  ],
+  faq: [
+    [
+      "What should I send first?",
+      "ماذا أرسل في البداية؟",
+      "Share your goal, target audience, timing and any examples you like.",
+      "أرسل هدف المشروع والجمهور والموعد وأمثلة قريبة من ذوقك.",
+    ],
+    [
+      "Can you handle both design and development?",
+      "هل يمكن الجمع بين التصميم والتطوير؟",
+      "Yes. We can plan the identity, interface and implementation together or focus on a single stage.",
+      "نعم، يمكن التخطيط للهوية والواجهات والتنفيذ معًا أو التركيز على مرحلة واحدة.",
+    ],
+  ],
+};
 export const profileSchema = z.object({
+  headline: pair.optional(),
+  years: z
+    .string()
+    .regex(/^\d{1,2}\+?$/)
+    .optional(),
+  process: z.array(row).min(1).optional(),
+  faq: z.array(row).min(1).optional(),
   email: z.email(),
   phone: z.string().regex(/^\d{8,15}$/),
   second: z.string().regex(/^\d{8,15}$/),
@@ -85,6 +163,21 @@ export const profileSchema = z.object({
   articles: z.array(row),
 });
 export const siteSchema = z.object({
+  design: z
+    .object({
+      order: z
+        .array(z.enum(keys))
+        .length(keys.length)
+        .refine((a) => new Set(a).size === a.length),
+      hidden: z
+        .array(z.enum(keys))
+        .max(keys.length - 1)
+        .refine((a) => new Set(a).size === a.length),
+      accent: z.enum(Object.keys(accents) as (keyof typeof accents)[]),
+      weight: z.number().int().min(500).max(900),
+      size: z.number().int().min(15).max(20),
+    })
+    .optional(),
   profile: profileSchema,
   projects: z
     .array(schema)

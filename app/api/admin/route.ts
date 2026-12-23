@@ -1,25 +1,45 @@
-import { db, read, save, local, cloud } from "../../store";
+import { db, read, save, cloud } from "../../store";
 import { siteSchema } from "../../model";
-import { timingSafeEqual, randomUUID, createHash } from "node:crypto";
+import { randomUUID } from "node:crypto";
 import sharp from "sharp";
 export const dynamic = "force-dynamic";
-const digest = (s: string) => createHash("sha256").update(s).digest();
-function allowed(request: Request) {
-  const secret = process.env.PORTFOLIO_ADMIN_PASSWORD;
-  return (
-    (local || cloud) &&
-    secret &&
-    secret.length >= 24 &&
-    timingSafeEqual(
-      digest(request.headers.get("authorization") || ""),
-      digest("Bearer " + secret),
-    )
-  );
+import { access, rotate } from "../../access";
+import { z } from "zod";
+const allowed = (r: Request) => access(r.headers.get("authorization"));
+export async function PATCH(request: Request) {
+  const auth = await allowed(request);
+  if (!auth || !cloud) return fail(401);
+  const input = await request.json().catch(() => null);
+  if (
+    typeof input?.next !== "string" ||
+    !/^[!-~]{24,128}$/.test(input.next) ||
+    input.next === process.env.PORTFOLIO_ADMIN_PASSWORD ||
+    "Bearer " + input.next === request.headers.get("authorization")
+  )
+    return fail(422);
+  return fail((await rotate(auth, input.next)) ? 204 : 409);
 }
 const fail = (status: number) => new Response(null, { status });
 export async function GET(request: Request) {
-  if (!allowed(request)) return fail(401);
+  if (!(await allowed(request))) return fail(401);
   const sql = cloud ? await db() : null;
+  const rev = new URL(request.url).searchParams.get("revision");
+  if (rev !== null) {
+    if (!sql || !z.uuid().safeParse(rev).success) return fail(400);
+    const [row] = await sql`select body from hm_history where revision=${rev}`;
+    return row
+      ? Response.json(row, { headers: { "Cache-Control": "no-store" } })
+      : fail(404);
+  }
+  const history = sql
+    ? await sql`select revision,created from hm_history order by created desc limit 20`
+    : [];
+  const assets = sql
+    ? await sql`select '/api/media/'||id||'.webp' as path from hm_images union all select '/api/resume/'||id||'.'||ext from hm_resumes union all select '/api/video/'||id||'.mp4' from hm_videos`
+    : [];
+  const daily = sql
+    ? await sql`select day::text,event,amount from hm_daily where day>=(now() at time zone 'Africa/Cairo')::date-29 order by day`
+    : [];
   const counts = sql
     ? await sql`select * from hm_events order by amount desc`
     : [];
@@ -27,12 +47,12 @@ export async function GET(request: Request) {
     ? await sql`select * from hm_requests order by created desc limit 100`
     : [];
   return Response.json(
-    { ...(await read()), counts, requests, cloud },
+    { ...(await read()), counts, requests, cloud, daily, assets, history },
     { headers: { "Cache-Control": "no-store" } },
   );
 }
 export async function PUT(request: Request) {
-  if (!allowed(request)) return fail(401);
+  if (!(await allowed(request))) return fail(401);
   const input = await request.json().catch(() => null);
   if (!input || typeof input.revision !== "string") return fail(400);
   const parsed = siteSchema.safeParse(input.body);
@@ -42,12 +62,24 @@ export async function PUT(request: Request) {
   return revision ? Response.json({ revision }) : fail(409);
 }
 export async function POST(request: Request) {
-  if (!allowed(request) || !cloud) return fail(403);
+  if (!(await allowed(request)) || !cloud) return fail(403);
   if (Number(request.headers.get("content-length") || Infinity) > 4000000)
     return fail(413);
   const id = randomUUID();
   const raw = Buffer.from(await request.arrayBuffer());
   if (raw.length > 4000000) return fail(413);
+  if (new URL(request.url).searchParams.has("video")) {
+    if (
+      raw.length < 16 ||
+      raw.toString("ascii", 4, 8) !== "ftyp" ||
+      !raw.includes("moov") ||
+      !raw.includes("mdat")
+    )
+      return fail(422);
+    const sql = await db();
+    await sql`insert into hm_videos(id,bytes) values(${id},${raw})`;
+    return Response.json({ path: "/api/video/" + id + ".mp4" });
+  }
   const ext = new URL(request.url).searchParams.get("resume");
   if (ext !== null) {
     const valid =
@@ -77,7 +109,7 @@ export async function POST(request: Request) {
   return Response.json({ path: "/api/media/" + id + ".webp" });
 }
 export async function DELETE(request: Request) {
-  if (!allowed(request) || !cloud) return fail(403);
+  if (!(await allowed(request)) || !cloud) return fail(403);
   const sql = await db();
   const { id } = await request.json();
   await sql`delete from hm_requests where id=${id}`;

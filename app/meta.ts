@@ -29,12 +29,19 @@ export function metadataFor(
     description: desc,
     alternates: {
       canonical: url,
-      languages: { en: base + path, ar: base + "/ar" + path },
+      languages: {
+        "x-default": base + path,
+        en: base + path,
+        ar: base + "/ar" + path,
+      },
     },
     openGraph: {
       title,
       description: desc,
       url,
+      locale: l === "ar" ? "ar_EG" : "en_US",
+      siteName: "Hesham Mera",
+      type: "website",
       images: [image.startsWith("/") ? base + image : image],
     },
     twitter: { card: "summary_large_image" as const, title, description: desc },

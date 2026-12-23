@@ -1,3 +1,6 @@
+import "../hero.css";
+import "../career.css";
+import "../work.css";
 import "./studio.css";
 import Editor from "./editor";
 import { local, cloud } from "../store";
@@ -17,7 +20,7 @@ export default function Admin() {
         <p>
           التحرير المباشر غير مفعّل.{" "}
           <a className="detail" href="https://app.pagescms.org/">
-            Open Pages CMS ↗
+            فتح Pages CMS ↗
           </a>
         </p>
       )}

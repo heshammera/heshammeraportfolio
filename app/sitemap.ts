@@ -9,6 +9,15 @@ export default async function sitemap() {
       "/projects",
       "/cv",
       ...projects.map((p) => "/projects/" + p.slug),
-    ].map((path) => ({ url: base + lang + path })),
+    ].map((path) => ({
+      url: base + lang + path,
+      alternates: {
+        languages: {
+          en: base + path,
+          ar: base + "/ar" + path,
+          "x-default": base + path,
+        },
+      },
+    })),
   );
 }

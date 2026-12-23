@@ -1,4 +1,6 @@
 "use client";
+import { Appearance, Trend, Password, Draft, type Day } from "./panels";
+import { preview } from "./preview";
 import ProfileForm from "./profile";
 import { useState, useRef, useEffect } from "react";
 import { Project, Site, siteSchema, categories } from "../model";
@@ -6,8 +8,60 @@ type Payload = {
   revision: string;
   body: Site;
   cloud: boolean;
+  history: { revision: string; created: string }[];
+  assets: { path: string }[];
+  daily: Day[];
   counts: { path: string; event: string; amount: string }[];
   requests: { id: string; created: string; brief: Record<string, string> }[];
+};
+const labels: Record<string, string> = {
+  years: "سنوات الخبرة",
+  faq: "الأسئلة الشائعة",
+  process: "طريقة العمل",
+  headline: "المسمى المهني",
+  intro: "المقدمة",
+  about: "النبذة",
+  experience: "الخبرات",
+  skills: "المهارات",
+  services: "الخدمات",
+  seoTitle: "عنوان البحث",
+  seoDescription: "وصف البحث",
+  name: "الاسم",
+  phone: "الهاتف",
+  email: "البريد",
+  service: "الخدمة",
+  brief: "تفاصيل الطلب",
+  budget: "الميزانية",
+  title: "العنوان",
+  summary: "الملخص",
+  challenge: "التحدي",
+  solution: "الحل",
+  features: "المميزات",
+  role: "الدور",
+  results: "النتائج",
+  seo: "وصف محركات البحث",
+  year: "السنة",
+  slug: "مسار المشروع بالإنجليزية",
+  stack: "التقنيات",
+  url: "رابط الموقع",
+  demo: "رابط التجربة",
+  video: "رابط الفيديو",
+  github: "رابط GitHub",
+  figma: "رابط Figma",
+  cover: "صورة الغلاف",
+  published: "منشور",
+  featured: "مميز",
+  live: "موقع مباشر",
+  design: "تصميم",
+  private: "خاص",
+  demoStatus: "تجريبي",
+  projects: "المشاريع",
+  profile: "الملف",
+  images: "صور المعرض",
+  en: "الإنجليزية",
+  ar: "العربية",
+  category: "التصنيف",
+  status: "الحالة",
 };
 const text = {
   title: "",
@@ -39,6 +93,10 @@ const fresh: Project = {
 };
 export default function Editor() {
   const key = useRef("");
+  const [view, display] = useState<React.ReactNode>(null),
+    [lang, language] = useState("ar"),
+    [route, choose] = useState("");
+
   const [payload, load] = useState<Payload>(),
     [site, edit] = useState<Site>(),
     [message, say] = useState(""),
@@ -70,8 +128,16 @@ export default function Editor() {
           ? "تم حفظ تعديلات أحدث. صدّر نسختك ثم أعد تحميل الصفحة."
           : res.status === 401
             ? "تعذّر تسجيل الدخول."
-            : "Request failed (" + res.status + ")",
+            : res.status === 413
+              ? "حجم الملف أكبر من المسموح"
+              : res.status === 422
+                ? "راجع نوع الملف أو البيانات المدخلة"
+                : "تعذر تنفيذ الطلب (" + res.status + ")",
       );
+    if (method === "POST" && payload) {
+      const { path } = await res.clone().json();
+      load({ ...payload, assets: [{ path }, ...payload.assets] });
+    }
     return res;
   }
   async function run(task: () => Promise<void>) {
@@ -81,7 +147,11 @@ export default function Editor() {
     try {
       await task();
     } catch (e) {
-      say(String(e));
+      say(
+        e instanceof Error && /[\u0600-\u06ff]/.test(e.message)
+          ? e.message
+          : "تعذّر تنفيذ العملية. راجع البيانات والاتصال وحاول مرة أخرى.",
+      );
     } finally {
       lock(false);
     }
@@ -124,7 +194,13 @@ export default function Editor() {
     );
   }
   function move(from: number, to: number) {
-    if (to < 0 || to >= items.length || from < 0 || from >= items.length)
+    if (
+      !Number.isInteger(from) ||
+      to < 0 ||
+      to >= items.length ||
+      from < 0 ||
+      from >= items.length
+    )
       return;
     const copy = [...items];
     copy.splice(to, 0, ...copy.splice(from, 1));
@@ -138,7 +214,21 @@ export default function Editor() {
     if (!result.success)
       throw Error(
         result.error.issues
-          .map((i) => i.path.join(".") + " " + i.message)
+          .map(
+            (i) =>
+              i.path
+                .map((x) =>
+                  typeof x === "number"
+                    ? x + 1
+                    : labels[String(x)] || String(x),
+                )
+                .join(" ← ") +
+              (i.message === "Duplicate slug"
+                ? " · مسار مكرر"
+                : i.message === "Live projects need a URL"
+                  ? " · أضف رابط الموقع"
+                  : " · تحقق من القيمة المطلوبة أو تنسيق الرابط"),
+          )
           .join(" · "),
       );
     return result.data;
@@ -177,6 +267,8 @@ export default function Editor() {
           onClick={() => {
             if (dirty && !confirm("تجاهل التعديلات غير المحفوظة؟")) return;
             key.current = "";
+            choose("");
+            display(null);
             load(undefined);
             edit(undefined);
             select(0);
@@ -198,6 +290,10 @@ export default function Editor() {
             "الملف والإعدادات",
             "الرسائل (" + payload.requests.length + ")",
             "النسخ الاحتياطي",
+            "المظهر والأقسام",
+            "مكتبة الملفات",
+            "المعاينة",
+            ...(payload.cloud ? ["كلمة المرور"] : []),
           ].map((name, id) => (
             <button key={id} aria-pressed={tab === id} onClick={() => show(id)}>
               {name}
@@ -230,6 +326,7 @@ export default function Editor() {
                 ? "العدادات تراكمية وتشمل الزيارات المتكررة. الضغط لا يؤكد اكتمال التنزيل أو إرسال رسالة."
                 : "وضع محلي دون إحصائيات أو رفع ملفات."}
             </p>
+            {payload.cloud && <Trend daily={payload.daily} />}
             <h2>المشاريع الأكثر مشاهدة</h2>
             {ranked.length ? (
               ranked.map((x) => (
@@ -250,8 +347,17 @@ export default function Editor() {
             <button
               onClick={() =>
                 run(async () => {
-                  const { counts, requests } = await (await api("GET")).json();
-                  load({ ...payload, counts, requests });
+                  const { counts, requests, daily, assets, history } = await (
+                    await api("GET")
+                  ).json();
+                  load({
+                    ...payload,
+                    counts,
+                    requests,
+                    daily,
+                    assets,
+                    history,
+                  });
                 })
               }
             >
@@ -268,7 +374,7 @@ export default function Editor() {
                 {new Date(a.created).toLocaleString()}
                 {Object.entries(a.brief).map(([k, v]) => (
                   <p key={k}>
-                    {k} · {v}
+                    {labels[k] || k} · {v}
                   </p>
                 ))}
                 <button
@@ -323,6 +429,48 @@ export default function Editor() {
         )}
         {tab === 4 && (
           <>
+            {payload.cloud && (
+              <>
+                <h2>الإصدارات السابقة</h2>
+                <p>
+                  نحتفظ بآخر ٢٠ نسخة قبل الحفظ. استرجاع نسخة يغيّر المسودة فقط
+                  حتى تحفظها.
+                </p>
+                {payload.history.length === 0 && (
+                  <p>ستظهر أول نسخة بعد حفظ التعديلات.</p>
+                )}
+                {payload.history.map((h) => (
+                  <div className="tile row" key={h.revision}>
+                    <span>
+                      {new Date(h.created).toLocaleString("ar-EG", {
+                        timeZone: "Africa/Cairo",
+                      })}{" "}
+                      · {h.revision.slice(0, 7)}
+                    </span>
+                    <button
+                      onClick={() =>
+                        run(async () => {
+                          if (!confirm("استبدال المسودة بهذه النسخة؟")) return;
+                          const data = await (
+                            await api(
+                              "GET",
+                              undefined,
+                              "?revision=" + h.revision,
+                            )
+                          ).json();
+                          edit(siteSchema.parse(data.body));
+                          select(0);
+                          choose("");
+                          say("تم تحميل المسودة للمراجعة");
+                        })
+                      }
+                    >
+                      استرجاع للمراجعة
+                    </button>
+                  </div>
+                ))}
+              </>
+            )}
             <h2>استعادة نسخة المحتوى</h2>
             <p>
               زر التصدير يحفظ البيانات وروابط الملفات فقط، دون الرسائل
@@ -360,27 +508,266 @@ export default function Editor() {
             </label>
           </>
         )}
+        {tab === 5 && (
+          <Appearance
+            value={site.design}
+            set={(design) => edit({ ...site, design })}
+          />
+        )}
+        {tab === 6 && (
+          <>
+            <h2>مكتبة الملفات</h2>
+            <p>
+              الملفات المرفوعة عامة فور الرفع. استخدم الصور للمشروع المحدد أو
+              للملف الشخصي. الفيديوهات الأكبر من ٤ ملايين بايت يمكن إضافتها
+              برابط خارجي في المشروع.
+            </p>
+            <label>
+              المشروع المحدد
+              <select value={index} onChange={(e) => select(+e.target.value)}>
+                {items.map((v, i) => (
+                  <option value={i} key={i}>
+                    {v.ar.title || "مشروع جديد"}
+                  </option>
+                ))}
+              </select>
+            </label>
+            {payload.cloud && (
+              <label>
+                رفع صورة أو فيديو MP4 أو سيرة PDF أو Word
+                <input
+                  type="file"
+                  accept=".webp,.png,.jpg,.jpeg,.mp4,.pdf,.docx"
+                  onChange={(e) => {
+                    const f = e.target.files?.[0];
+                    e.target.value = "";
+                    if (f)
+                      run(async () => {
+                        if (f.size > 4000000)
+                          throw Error("حجم الملف أكبر من المسموح");
+                        const ext = f.name.split(".").pop()?.toLowerCase();
+                        const query =
+                          ext === "mp4"
+                            ? "?video=1"
+                            : ext === "docx" || ext === "pdf"
+                              ? "?resume=" + ext
+                              : "";
+                        await api("POST", f, query);
+                        say("تم رفع الملف للمكتبة");
+                      });
+                  }}
+                />
+              </label>
+            )}
+            <div className="fields">
+              {Array.from(
+                new Set([
+                  ...payload.assets.map((a) => a.path),
+                  site.profile.portrait,
+                  site.profile.shareImage,
+                  site.profile.cvPath,
+                  ...items.flatMap((x) => [x.cover, ...x.images, x.video]),
+                ]),
+              )
+                .filter(
+                  (src): src is string =>
+                    !!src && /^(https:\/\/|\/(generated|work|api)\/)/.test(src),
+                )
+                .map((src) => {
+                  const resume = src.startsWith("/api/resume/"),
+                    movie =
+                      src.startsWith("/api/video/") ||
+                      items.some((x) => x.video === src);
+                  return (
+                    <div className="tile asset" key={src}>
+                      {movie ? (
+                        src.startsWith("/api/video/") ? (
+                          <video src={src} controls preload="none" />
+                        ) : (
+                          <p>فيديو خارجي</p>
+                        )
+                      ) : resume ? (
+                        <p>ملف السيرة الذاتية</p>
+                      ) : (
+                        <img loading="lazy" src={src} alt="صورة من المكتبة" />
+                      )}
+                      <a href={src} target="_blank" rel="noreferrer">
+                        <bdi>
+                          {src.split("/").pop()?.slice(0, 44) || "فتح الملف"}
+                        </bdi>
+                      </a>
+                      <br />
+                      <button
+                        onClick={() =>
+                          run(async () => {
+                            await navigator.clipboard.writeText(
+                              new URL(src, location.origin).href,
+                            );
+                            say("تم نسخ الرابط");
+                          })
+                        }
+                      >
+                        نسخ الرابط
+                      </button>
+                      {resume ? (
+                        <button
+                          onClick={() => {
+                            edit({
+                              ...site,
+                              profile: { ...site.profile, cvPath: src },
+                            });
+                            say("تم اختيار ملف السيرة");
+                          }}
+                        >
+                          استخدام للسيرة
+                        </button>
+                      ) : movie ? (
+                        <button
+                          disabled={!p}
+                          onClick={() => {
+                            patch({ video: src });
+                            say("تم تحديد الفيديو");
+                          }}
+                        >
+                          استخدام للمشروع
+                        </button>
+                      ) : (
+                        <>
+                          <button
+                            disabled={!p || p.images.includes(src)}
+                            onClick={() => {
+                              patch({
+                                images: [...p.images.filter(Boolean), src],
+                                cover: p.cover || src,
+                              });
+                              say("أضيفت للمعرض");
+                            }}
+                          >
+                            إضافة للمعرض
+                          </button>
+                          <button
+                            onClick={() => {
+                              edit({
+                                ...site,
+                                profile: { ...site.profile, portrait: src },
+                              });
+                              say("تم اختيار الصورة الشخصية");
+                            }}
+                          >
+                            صورة شخصية
+                          </button>
+                          <button
+                            onClick={() => {
+                              edit({
+                                ...site,
+                                profile: { ...site.profile, shareImage: src },
+                              });
+                              say("تم اختيار صورة المشاركة");
+                            }}
+                          >
+                            صورة المشاركة
+                          </button>
+                        </>
+                      )}
+                    </div>
+                  );
+                })}
+            </div>
+          </>
+        )}
+        {tab === 7 && (
+          <>
+            <h2>معاينة المسودة</h2>
+            <p>
+              المعاينة للعرض فقط. يمكنك اختيار مشروع غير منشور لمراجعته منفردًا،
+              ولن يظهر ضمن المعرض قبل نشره.
+            </p>
+            <div className="fields">
+              <label>
+                اللغة
+                <select value={lang} onChange={(e) => language(e.target.value)}>
+                  <option value="ar">العربية</option>
+                  <option value="en">الإنجليزية</option>
+                </select>
+              </label>
+              <label>
+                الصفحة
+                <select value={route} onChange={(e) => choose(e.target.value)}>
+                  <option value="">الرئيسية</option>
+                  <option value="/projects">المعرض</option>
+                  <option value="/cv">السيرة الذاتية</option>
+                  {items.map((x, i) => (
+                    <option key={i} value={"/projects/" + x.slug}>
+                      {x.ar.title}
+                      {!x.published ? " · مسودة" : ""}
+                    </option>
+                  ))}
+                </select>
+              </label>
+            </div>
+            <button
+              onClick={() =>
+                run(async () => {
+                  const result = await preview(
+                    key.current,
+                    validate(),
+                    lang,
+                    route,
+                  );
+                  if (!result)
+                    throw Error(
+                      "راجع اختيار الصفحة وأعد تسجيل الدخول عند الحاجة.",
+                    );
+                  display(result);
+                })
+              }
+            >
+              فتح المعاينة
+            </button>
+            {view && (
+              <Draft lang={lang} close={() => display(null)}>
+                {view}
+              </Draft>
+            )}
+          </>
+        )}
+        {tab === 8 && payload.cloud && (
+          <Password
+            update={(old, next) =>
+              run(async () => {
+                if (old !== key.current)
+                  throw Error("كلمة المرور الحالية غير صحيحة");
+                await api("PATCH", JSON.stringify({ next }));
+                key.current = next;
+                say("تم تغيير كلمة المرور. استخدم الكلمة الجديدة عند الدخول.");
+              })
+            }
+          />
+        )}
         {tab === 1 && (
-          <div dir="ltr">
+          <div className="projects-edit" dir="rtl">
             <details open>
-              <summary>Projects · drag to reorder</summary>
+              <summary>المشاريع · اسحب لتغيير الترتيب</summary>
               {items.map((v, j) => (
                 <button
                   key={j}
                   draggable
                   onDragStart={(e) =>
-                    e.dataTransfer.setData("text/plain", String(j))
+                    e.dataTransfer.setData("application/x-project", String(j))
                   }
                   onDragOver={(e) => e.preventDefault()}
                   onDrop={(e) => {
                     e.preventDefault();
-                    move(Number(e.dataTransfer.getData("text/plain")), j);
+                    const from = e.dataTransfer.getData(
+                      "application/x-project",
+                    );
+                    if (from) move(Number(from), j);
                   }}
                   aria-pressed={index === j}
                   onClick={() => select(j)}
                 >
-                  {j + 1}. {v.en.title || "New"}
-                  {!v.published ? " (draft)" : ""}
+                  {j + 1}. {v.ar.title || "جديد"}
+                  {!v.published ? " (مسودة)" : ""}
                 </button>
               ))}
             </details>
@@ -390,26 +777,26 @@ export default function Editor() {
                 select(items.length);
               }}
             >
-              + Project
+              + إضافة مشروع
             </button>
             {p && (
               <>
-                <button onClick={() => move(index, index - 1)}>Earlier</button>
-                <button onClick={() => move(index, index + 1)}>Later</button>
+                <button onClick={() => move(index, index - 1)}>تقديم</button>
+                <button onClick={() => move(index, index + 1)}>تأخير</button>
                 <button
                   onClick={() => {
-                    if (confirm("Remove project from this edit?")) {
+                    if (confirm("حذف المشروع من المسودة؟")) {
                       replace(items.filter((_, j) => index !== j));
                       select(0);
                     }
                   }}
                 >
-                  Remove
+                  حذف المشروع
                 </button>
                 <form onSubmit={(e) => e.preventDefault()}>
                   {(["published", "featured"] as const).map((k) => (
                     <label key={k}>
-                      {k}
+                      {labels[k]}
                       <input
                         type="checkbox"
                         checked={p[k]}
@@ -431,7 +818,7 @@ export default function Editor() {
                     ] as const
                   ).map((k) => (
                     <label key={k}>
-                      {k}
+                      {labels[k]}
                       <input
                         value={p[k]}
                         onChange={(e) => patch({ [k]: e.target.value })}
@@ -439,7 +826,7 @@ export default function Editor() {
                     </label>
                   ))}
                   <label>
-                    Category
+                    التصنيف
                     <select
                       value={p.category}
                       onChange={(e) =>
@@ -449,12 +836,14 @@ export default function Editor() {
                       }
                     >
                       {Object.keys(categories).map((c) => (
-                        <option key={c}>{c}</option>
+                        <option key={c} value={c}>
+                          {categories[c as keyof typeof categories][1]}
+                        </option>
                       ))}
                     </select>
                   </label>
                   <label>
-                    Status
+                    الحالة
                     <select
                       value={p.status}
                       onChange={(e) =>
@@ -462,13 +851,16 @@ export default function Editor() {
                       }
                     >
                       {["live", "design", "private", "demo"].map((c) => (
-                        <option key={c}>{c}</option>
+                        <option key={c} value={c}>
+                          {labels[c === "demo" ? "demoStatus" : c]}
+                        </option>
                       ))}
                     </select>
                   </label>
                   <label>
-                    Gallery · one URL per line
+                    صور المعرض · رابط في كل سطر
                     <textarea
+                      dir="ltr"
                       rows={5}
                       value={p.images.join("\n")}
                       onChange={(e) =>
@@ -478,7 +870,7 @@ export default function Editor() {
                   </label>
                   {payload.cloud && (
                     <label>
-                      Upload a public image (under 4 MB)
+                      رفع صورة عامة حتى ٤ ملايين بايت
                       <input
                         type="file"
                         accept="image/png,image/jpeg,image/webp"
@@ -493,7 +885,7 @@ export default function Editor() {
                                 images: [...p.images.filter(Boolean), path],
                                 cover: p.cover || path,
                               });
-                              say("Uploaded. Save to confirm changes.");
+                              say("تم الرفع. احفظ لنشر التعديل.");
                             });
                         }}
                       />
@@ -525,14 +917,14 @@ export default function Editor() {
                             <button
                               type="button"
                               aria-pressed={p.cover === url}
-                              title="Use as cover"
+                              title="تعيين غلاف"
                               onClick={() => patch({ cover: url })}
                             >
-                              <img src={url} alt={"Image " + (j + 1)} />
+                              <img src={url} alt={"صورة " + (j + 1)} />
                             </button>
                             <button
                               type="button"
-                              aria-label={"Earlier image " + (j + 1)}
+                              aria-label={"تقديم الصورة " + (j + 1)}
                               disabled={!j}
                               onClick={() => movePhoto(j, j - 1)}
                             >
@@ -540,7 +932,7 @@ export default function Editor() {
                             </button>
                             <button
                               type="button"
-                              aria-label={"Later image " + (j + 1)}
+                              aria-label={"تأخير الصورة " + (j + 1)}
                               disabled={j === p.images.length - 1}
                               onClick={() => movePhoto(j, j + 1)}
                             >
@@ -548,7 +940,7 @@ export default function Editor() {
                             </button>
                             <button
                               type="button"
-                              aria-label={"Remove image " + (j + 1)}
+                              aria-label={"حذف الصورة " + (j + 1)}
                               onClick={() => {
                                 const images = p.images.filter(
                                   (_, k) => j !== k,
@@ -568,11 +960,12 @@ export default function Editor() {
                   </div>
                   {(["en", "ar"] as const).map((l) => (
                     <div key={l} dir={l === "ar" ? "rtl" : "ltr"}>
-                      <h3>{l}</h3>
+                      <h3>{labels[l]}</h3>
                       {(Object.keys(text) as (keyof typeof text)[]).map((k) => (
                         <label key={k}>
-                          {k}
+                          {labels[k]}
                           <textarea
+                            dir={l === "ar" ? "rtl" : "ltr"}
                             value={p[l][k]}
                             rows={k === "solution" ? 6 : 3}
                             onChange={(e) =>
@@ -604,11 +997,23 @@ export default function Editor() {
               ).json();
               edit(body);
               load({ ...payload, body, revision });
+              if (payload.cloud) {
+                try {
+                  const info = await (await api("GET")).json();
+                  load({ ...payload, body, revision, history: info.history });
+                } catch {
+                  say("تم الحفظ. أعد تحميل قائمة الإصدارات من نظرة عامة.");
+                  return;
+                }
+              }
               say("تم الحفظ");
             })
           }
         >
-          حفظ التعديلات
+          حفظ ونشر
+        </button>
+        <button disabled={busy} onClick={() => show(7)}>
+          معاينة
         </button>
         <button
           onClick={() =>

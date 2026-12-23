@@ -19,6 +19,10 @@ export async function db() {
     max: 2,
   }));
   ready ??= (async () => {
+    await sql`CREATE TABLE IF NOT EXISTS hm_access(id integer PRIMARY KEY CHECK(id=1),tag text NOT NULL,salt text NOT NULL,verifier text NOT NULL)`;
+    await sql`CREATE TABLE IF NOT EXISTS hm_history(revision uuid PRIMARY KEY,created timestamptz DEFAULT now(),body jsonb NOT NULL)`;
+    await sql`CREATE TABLE IF NOT EXISTS hm_daily(day date,event text,amount bigint NOT NULL DEFAULT 1,PRIMARY KEY(day,event))`;
+    await sql`CREATE TABLE IF NOT EXISTS hm_videos(id uuid PRIMARY KEY,bytes bytea NOT NULL)`;
     await sql`CREATE TABLE IF NOT EXISTS hm_content(id integer PRIMARY KEY CHECK(id=1),revision uuid NOT NULL,body jsonb NOT NULL)`;
     await sql`CREATE TABLE IF NOT EXISTS hm_events(event text,path text,amount bigint NOT NULL DEFAULT 1,PRIMARY KEY(event,path))`;
     await sql`CREATE TABLE IF NOT EXISTS hm_resumes(id uuid PRIMARY KEY,ext text NOT NULL,bytes bytea NOT NULL)`;
@@ -61,11 +65,19 @@ export async function save(body: Site, expected: string) {
   const record = { revision: randomUUID(), body };
   if (cloud) {
     const sql = await db();
-    const rows =
-      expected === "initial"
-        ? await sql`insert into hm_content(id,revision,body) values(1,${record.revision},${sql.json(body)}) on conflict do nothing returning revision`
-        : await sql`update hm_content set revision=${record.revision},body=${sql.json(body)} where id=1 and revision=${expected} returning revision`;
-    if (!rows.length) return null;
+    const ok = await sql.begin(async (tx) => {
+      const [prior] =
+        await tx`select revision,body from hm_content where id=1 for update`;
+      if ((prior?.revision ?? "initial") !== expected) return false;
+      const rows = prior
+        ? await tx`update hm_content set revision=${record.revision},body=${tx.json(body)} where id=1 returning id`
+        : await tx`insert into hm_content(id,revision,body) values(1,${record.revision},${tx.json(body)}) on conflict do nothing returning id`;
+      if (!rows.length) return false;
+      await tx`insert into hm_history(revision,body) values(${prior?.revision ?? randomUUID()},${tx.json(prior?.body ?? seed)})`;
+      await tx`delete from hm_history where revision in (select revision from hm_history order by created desc offset 20)`;
+      return true;
+    });
+    if (!ok) return null;
   } else if (local) {
     if ((await read()).revision !== expected) return null;
     await mkdir(".local", { recursive: true });

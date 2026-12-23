@@ -18,7 +18,17 @@ export function Events({ page }: { page: string }) {
   }, [page]);
   return null;
 }
-export function Header({ lang, path }: { lang: Lang; path: string }) {
+export function Header({
+  lang,
+  path,
+  hidden,
+  contactUrl,
+}: {
+  lang: Lang;
+  path: string;
+  hidden: string[];
+  contactUrl: string;
+}) {
   const t = tx(lang),
     home = root(lang) + "/";
   const [open, toggle] = useState(false);
@@ -42,9 +52,15 @@ export function Header({ lang, path }: { lang: Lang; path: string }) {
           onClick={() => toggle(false)}
         >
           <a href={home + "projects"}>{t("Work", "الأعمال")}</a>
-          <a href={home + "#about"}>{t("About", "عنّي")}</a>
-          <a href={home + "#services"}>{t("Services", "الخدمات")}</a>
-          <a href={home + "#experience"}>{t("Experience", "الخبرات")}</a>
+          {!hidden.includes("about") && (
+            <a href={home + "#about"}>{t("About", "عنّي")}</a>
+          )}
+          {!hidden.includes("services") && (
+            <a href={home + "#services"}>{t("Services", "الخدمات")}</a>
+          )}
+          {!hidden.includes("experience") && (
+            <a href={home + "#experience"}>{t("Experience", "الخبرات")}</a>
+          )}
         </div>
         <a
           href={(lang === "en" ? "/ar" : "") + (path || "/")}
@@ -52,11 +68,7 @@ export function Header({ lang, path }: { lang: Lang; path: string }) {
         >
           {t("عربي", "EN")}
         </a>
-        <a
-          href={home + "#contact"}
-          className="talk"
-          onClick={() => toggle(false)}
-        >
+        <a href={contactUrl} className="talk" onClick={() => toggle(false)}>
           {t("Let’s talk", "تواصل معي")} <Arrow />
         </a>
         <button
@@ -168,11 +180,13 @@ export function Grid({
                     alt=""
                     aria-hidden="true"
                     className="backdrop"
+                    loading="lazy"
                     src={p.cover}
                   />
                 )}
                 <img
-                  loading={i < 2 ? "eager" : "lazy"}
+                  loading={filter && i < 2 ? "eager" : "lazy"}
+                  decoding="async"
                   src={p.cover}
                   alt={p[l].title}
                 />
@@ -322,7 +336,21 @@ export function Gallery({ p, l }: { p: Project; l: Lang }) {
               aria-pressed={index === i}
               onClick={() => set(i)}
             >
-              <img loading="lazy" src={src} alt="" />
+              <img
+                loading="lazy"
+                decoding="async"
+                src={
+                  /^\/generated\/[\w-]+-\d+\.webp$/.test(src) &&
+                  !src.startsWith("/generated/portrait-")
+                    ? src.replace(".webp", "-thumb.webp")
+                    : src
+                }
+                onError={(e) => {
+                  if (e.currentTarget.getAttribute("src") !== src)
+                    e.currentTarget.src = src;
+                }}
+                alt=""
+              />
             </button>
           ))}
         </div>

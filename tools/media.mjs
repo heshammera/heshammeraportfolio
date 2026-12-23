@@ -13,6 +13,17 @@ for (const [slug, group] of Object.entries({
       .resize({ width: 1680, withoutEnlargement: true })
       .webp({ quality: 87 })
       .toFile(base + ".webp");
+    if (slug !== "portrait")
+      await sharp(file)
+        .rotate()
+        .resize({
+          width: 200,
+          height: 148,
+          fit: "inside",
+          withoutEnlargement: true,
+        })
+        .webp({ quality: 76 })
+        .toFile(base + "-thumb.webp");
     if (i === 0)
       await sharp(file)
         .rotate()
